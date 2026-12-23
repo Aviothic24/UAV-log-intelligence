@@ -1,0 +1,4 @@
+pytest
+httpx
+jsonschema
+pymavlink==2.4.50

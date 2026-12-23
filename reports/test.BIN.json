@@ -1,0 +1,8966 @@
+{
+ "contract_version": "1.1",
+ "engine_version": "0.2.0",
+ "ruleset_version": "0.1.0",
+ "file": {
+  "sha256": "a51f040b2ad7f55185c1da5705f226f51469b86562c4ff76d05c99e0e52c2bf4",
+  "size_bytes": 65536
+ },
+ "firmware": {
+  "vehicle": "ArduPlane",
+  "version": "3.8.2-dev",
+  "certainty": "recorded",
+  "candidates": [
+   [
+    "ArduPlane",
+    "3.8.2-dev"
+   ]
+  ],
+  "frame": []
+ },
+ "quality": {
+  "status": "degraded",
+  "records": 1731,
+  "skipped_bytes": 0,
+  "truncated": true,
+  "unknown_ids": {},
+  "undecodable": {},
+  "backward_timestamps": {},
+  "time_gaps": 0,
+  "warnings": [
+   "final record truncated"
+  ],
+  "checksum_available": false
+ },
+ "duration_s": 0.97576,
+ "events": [],
+ "modes": [
+  {
+   "time_us": 82020997,
+   "number": 0,
+   "name": "MANUAL"
+  }
+ ],
+ "errors": [],
+ "sensors": {
+  "imu": true,
+  "gps": true,
+  "compass": true,
+  "barometer": true,
+  "battery": true,
+  "esc": false,
+  "rc_input": true
+ },
+ "messages": {
+  "FMT": 132,
+  "PARM": 809,
+  "IMU": 45,
+  "IMU2": 45,
+  "ATT": 24,
+  "PIDR": 24,
+  "PIDP": 24,
+  "PIDY": 24,
+  "PIDS": 24,
+  "NKF1": 24,
+  "NKF2": 24,
+  "NKF3": 24,
+  "NKF4": 24,
+  "NKF5": 24,
+  "NKQ1": 24,
+  "NKF6": 24,
+  "NKF7": 24,
+  "NKF8": 24,
+  "NKF9": 24,
+  "NKQ2": 24,
+  "AHR2": 23,
+  "POS": 23,
+  "AOA": 23,
+  "CTUN": 23,
+  "NTUN": 23,
+  "RCIN": 23,
+  "RCOU": 23,
+  "RSSI": 23,
+  "AETR": 23,
+  "VIBE": 23,
+  "GPS": 5,
+  "GPA": 5,
+  "MAG": 8,
+  "MAG2": 8,
+  "MAG3": 8,
+  "BARO": 8,
+  "BAT": 8,
+  "POWR": 8,
+  "MSG": 6,
+  "CMD": 12,
+  "STRT": 1,
+  "MODE": 1,
+  "ORGN": 2,
+  "STAT": 3,
+  "TERR": 1,
+  "PM": 1,
+  "RAD": 1
+ },
+ "missing_messages": [
+  "FMTU",
+  "ERR",
+  "EV",
+  "RATE",
+  "MOT",
+  "XKF",
+  "DSF"
+ ],
+ "definitions": {
+  "FMT": {
+   "type": 128,
+   "length": 89,
+   "format": "BBnNZ",
+   "fields": [
+    "Type",
+    "Length",
+    "Name",
+    "Format",
+    "Columns"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PARM": {
+   "type": 129,
+   "length": 31,
+   "format": "QNf",
+   "fields": [
+    "TimeUS",
+    "Name",
+    "Value"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GPS": {
+   "type": 130,
+   "length": 46,
+   "format": "QBIHBcLLefffB",
+   "fields": [
+    "TimeUS",
+    "Status",
+    "GMS",
+    "GWk",
+    "NSats",
+    "HDop",
+    "Lat",
+    "Lng",
+    "Alt",
+    "Spd",
+    "GCrs",
+    "VZ",
+    "U"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GPS2": {
+   "type": 131,
+   "length": 46,
+   "format": "QBIHBcLLefffB",
+   "fields": [
+    "TimeUS",
+    "Status",
+    "GMS",
+    "GWk",
+    "NSats",
+    "HDop",
+    "Lat",
+    "Lng",
+    "Alt",
+    "Spd",
+    "GCrs",
+    "VZ",
+    "U"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GPSB": {
+   "type": 132,
+   "length": 46,
+   "format": "QBIHBcLLefffB",
+   "fields": [
+    "TimeUS",
+    "Status",
+    "GMS",
+    "GWk",
+    "NSats",
+    "HDop",
+    "Lat",
+    "Lng",
+    "Alt",
+    "Spd",
+    "GCrs",
+    "VZ",
+    "U"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GPA": {
+   "type": 195,
+   "length": 26,
+   "format": "QCCCCBIH",
+   "fields": [
+    "TimeUS",
+    "VDop",
+    "HAcc",
+    "VAcc",
+    "SAcc",
+    "VV",
+    "SMS",
+    "Delta"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GPA2": {
+   "type": 196,
+   "length": 26,
+   "format": "QCCCCBIH",
+   "fields": [
+    "TimeUS",
+    "VDop",
+    "HAcc",
+    "VAcc",
+    "SAcc",
+    "VV",
+    "SMS",
+    "Delta"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GPAB": {
+   "type": 197,
+   "length": 26,
+   "format": "QCCCCBIH",
+   "fields": [
+    "TimeUS",
+    "VDop",
+    "HAcc",
+    "VAcc",
+    "SAcc",
+    "VV",
+    "SMS",
+    "Delta"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "IMU": {
+   "type": 133,
+   "length": 53,
+   "format": "QffffffIIfBBHH",
+   "fields": [
+    "TimeUS",
+    "GyrX",
+    "GyrY",
+    "GyrZ",
+    "AccX",
+    "AccY",
+    "AccZ",
+    "EG",
+    "EA",
+    "T",
+    "GH",
+    "AH",
+    "GHz",
+    "AHz"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "MSG": {
+   "type": 134,
+   "length": 75,
+   "format": "QZ",
+   "fields": [
+    "TimeUS",
+    "Message"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "RCIN": {
+   "type": 135,
+   "length": 39,
+   "format": "QHHHHHHHHHHHHHH",
+   "fields": [
+    "TimeUS",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "RCOU": {
+   "type": 136,
+   "length": 39,
+   "format": "QHHHHHHHHHHHHHH",
+   "fields": [
+    "TimeUS",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "RSSI": {
+   "type": 137,
+   "length": 15,
+   "format": "Qf",
+   "fields": [
+    "TimeUS",
+    "RXRSSI"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "BARO": {
+   "type": 139,
+   "length": 37,
+   "format": "QffcfIff",
+   "fields": [
+    "TimeUS",
+    "Alt",
+    "Press",
+    "Temp",
+    "CRt",
+    "SMS",
+    "Offset",
+    "GndTemp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "POWR": {
+   "type": 140,
+   "length": 21,
+   "format": "QffH",
+   "fields": [
+    "TimeUS",
+    "Vcc",
+    "VServo",
+    "Flags"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "CMD": {
+   "type": 143,
+   "length": 45,
+   "format": "QHHHfffffff",
+   "fields": [
+    "TimeUS",
+    "CTot",
+    "CNum",
+    "CId",
+    "Prm1",
+    "Prm2",
+    "Prm3",
+    "Prm4",
+    "Lat",
+    "Lng",
+    "Alt"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "RAD": {
+   "type": 144,
+   "length": 20,
+   "format": "QBBBBBHH",
+   "fields": [
+    "TimeUS",
+    "RSSI",
+    "RemRSSI",
+    "TxBuf",
+    "Noise",
+    "RemNoise",
+    "RxErrors",
+    "Fixed"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "CAM": {
+   "type": 146,
+   "length": 43,
+   "format": "QIHLLeeeccC",
+   "fields": [
+    "TimeUS",
+    "GPSTime",
+    "GPSWeek",
+    "Lat",
+    "Lng",
+    "Alt",
+    "RelAlt",
+    "GPSAlt",
+    "Roll",
+    "Pitch",
+    "Yaw"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "TRIG": {
+   "type": 236,
+   "length": 43,
+   "format": "QIHLLeeeccC",
+   "fields": [
+    "TimeUS",
+    "GPSTime",
+    "GPSWeek",
+    "Lat",
+    "Lng",
+    "Alt",
+    "RelAlt",
+    "GPSAlt",
+    "Roll",
+    "Pitch",
+    "Yaw"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ARSP": {
+   "type": 162,
+   "length": 30,
+   "format": "QffcffB",
+   "fields": [
+    "TimeUS",
+    "Airspeed",
+    "DiffPress",
+    "Temp",
+    "RawPress",
+    "Offset",
+    "U"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "BAT": {
+   "type": 164,
+   "length": 33,
+   "format": "Qffffcf",
+   "fields": [
+    "TimeUS",
+    "Volt",
+    "VoltR",
+    "Curr",
+    "CurrTot",
+    "Temp",
+    "Res"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "BAT2": {
+   "type": 165,
+   "length": 33,
+   "format": "Qffffcf",
+   "fields": [
+    "TimeUS",
+    "Volt",
+    "VoltR",
+    "Curr",
+    "CurrTot",
+    "Temp",
+    "Res"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "BCL": {
+   "type": 166,
+   "length": 35,
+   "format": "QfHHHHHHHHHH",
+   "fields": [
+    "TimeUS",
+    "Volt",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "BCL2": {
+   "type": 167,
+   "length": 35,
+   "format": "QfHHHHHHHHHH",
+   "fields": [
+    "TimeUS",
+    "Volt",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ATT": {
+   "type": 163,
+   "length": 27,
+   "format": "QccccCCCC",
+   "fields": [
+    "TimeUS",
+    "DesRoll",
+    "Roll",
+    "DesPitch",
+    "Pitch",
+    "DesYaw",
+    "Yaw",
+    "ErrRP",
+    "ErrYaw"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "MAG": {
+   "type": 168,
+   "length": 34,
+   "format": "QhhhhhhhhhBI",
+   "fields": [
+    "TimeUS",
+    "MagX",
+    "MagY",
+    "MagZ",
+    "OfsX",
+    "OfsY",
+    "OfsZ",
+    "MOfsX",
+    "MOfsY",
+    "MOfsZ",
+    "Health",
+    "S"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "MODE": {
+   "type": 171,
+   "length": 14,
+   "format": "QMBB",
+   "fields": [
+    "TimeUS",
+    "Mode",
+    "ModeNum",
+    "Rsn"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "RFND": {
+   "type": 198,
+   "length": 17,
+   "format": "QCBCB",
+   "fields": [
+    "TimeUS",
+    "Dist1",
+    "Orient1",
+    "Dist2",
+    "Orient2"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "DMS": {
+   "type": 227,
+   "length": 33,
+   "format": "IIIIIBBBBBBBBBB",
+   "fields": [
+    "TimeMS",
+    "N",
+    "Dp",
+    "RT",
+    "RS",
+    "Er",
+    "Fa",
+    "Fmn",
+    "Fmx",
+    "Pa",
+    "Pmn",
+    "Pmx",
+    "Sa",
+    "Smn",
+    "Smx"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "BCN": {
+   "type": 244,
+   "length": 41,
+   "format": "QBBfffffff",
+   "fields": [
+    "TimeUS",
+    "Health",
+    "Cnt",
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "PosX",
+    "PosY",
+    "PosZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PRX": {
+   "type": 245,
+   "length": 56,
+   "format": "QBfffffffffff",
+   "fields": [
+    "TimeUS",
+    "Health",
+    "D0",
+    "D45",
+    "D90",
+    "D135",
+    "D180",
+    "D225",
+    "D270",
+    "D315",
+    "DUp",
+    "CAn",
+    "CDis"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "SRTL": {
+   "type": 247,
+   "length": 29,
+   "format": "QBHHBfff",
+   "fields": [
+    "TimeUS",
+    "Active",
+    "NumPts",
+    "MaxPts",
+    "Action",
+    "N",
+    "E",
+    "D"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "IMU2": {
+   "type": 138,
+   "length": 53,
+   "format": "QffffffIIfBBHH",
+   "fields": [
+    "TimeUS",
+    "GyrX",
+    "GyrY",
+    "GyrZ",
+    "AccX",
+    "AccY",
+    "AccZ",
+    "EG",
+    "EA",
+    "T",
+    "GH",
+    "AH",
+    "GHz",
+    "AHz"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "IMU3": {
+   "type": 147,
+   "length": 53,
+   "format": "QffffffIIfBBHH",
+   "fields": [
+    "TimeUS",
+    "GyrX",
+    "GyrY",
+    "GyrZ",
+    "AccX",
+    "AccY",
+    "AccZ",
+    "EG",
+    "EA",
+    "T",
+    "GH",
+    "AH",
+    "GHz",
+    "AHz"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "AHR2": {
+   "type": 141,
+   "length": 45,
+   "format": "QccCfLLffff",
+   "fields": [
+    "TimeUS",
+    "Roll",
+    "Pitch",
+    "Yaw",
+    "Alt",
+    "Lat",
+    "Lng",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "POS": {
+   "type": 182,
+   "length": 31,
+   "format": "QLLfff",
+   "fields": [
+    "TimeUS",
+    "Lat",
+    "Lng",
+    "Alt",
+    "RelHomeAlt",
+    "RelOriginAlt"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "SIM": {
+   "type": 142,
+   "length": 45,
+   "format": "QccCfLLffff",
+   "fields": [
+    "TimeUS",
+    "Roll",
+    "Pitch",
+    "Yaw",
+    "Alt",
+    "Lat",
+    "Lng",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF1": {
+   "type": 200,
+   "length": 55,
+   "format": "QccCfffffffccce",
+   "fields": [
+    "TimeUS",
+    "Roll",
+    "Pitch",
+    "Yaw",
+    "VN",
+    "VE",
+    "VD",
+    "dPD",
+    "PN",
+    "PE",
+    "PD",
+    "GX",
+    "GY",
+    "GZ",
+    "OH"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF2": {
+   "type": 201,
+   "length": 35,
+   "format": "QbccccchhhhhhB",
+   "fields": [
+    "TimeUS",
+    "AZbias",
+    "GSX",
+    "GSY",
+    "GSZ",
+    "VWN",
+    "VWE",
+    "MN",
+    "ME",
+    "MD",
+    "MX",
+    "MY",
+    "MZ",
+    "MI"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF3": {
+   "type": 202,
+   "length": 33,
+   "format": "Qcccccchhhcc",
+   "fields": [
+    "TimeUS",
+    "IVN",
+    "IVE",
+    "IVD",
+    "IPN",
+    "IPE",
+    "IPD",
+    "IMX",
+    "IMY",
+    "IMZ",
+    "IYAW",
+    "IVT"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF4": {
+   "type": 203,
+   "length": 35,
+   "format": "QcccccfbbHBHHb",
+   "fields": [
+    "TimeUS",
+    "SV",
+    "SP",
+    "SH",
+    "SM",
+    "SVT",
+    "errRP",
+    "OFN",
+    "OFE",
+    "FS",
+    "TS",
+    "SS",
+    "GPS",
+    "PI"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF5": {
+   "type": 204,
+   "length": 40,
+   "format": "QBhhhcccCCfff",
+   "fields": [
+    "TimeUS",
+    "NI",
+    "FIX",
+    "FIY",
+    "AFI",
+    "HAGL",
+    "offset",
+    "RI",
+    "rng",
+    "Herr",
+    "eAng",
+    "eVel",
+    "ePos"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF6": {
+   "type": 205,
+   "length": 55,
+   "format": "QccCfffffffccce",
+   "fields": [
+    "TimeUS",
+    "Roll",
+    "Pitch",
+    "Yaw",
+    "VN",
+    "VE",
+    "VD",
+    "dPD",
+    "PN",
+    "PE",
+    "PD",
+    "GX",
+    "GY",
+    "GZ",
+    "OH"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF7": {
+   "type": 206,
+   "length": 35,
+   "format": "QbccccchhhhhhB",
+   "fields": [
+    "TimeUS",
+    "AZbias",
+    "GSX",
+    "GSY",
+    "GSZ",
+    "VWN",
+    "VWE",
+    "MN",
+    "ME",
+    "MD",
+    "MX",
+    "MY",
+    "MZ",
+    "MI"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF8": {
+   "type": 207,
+   "length": 33,
+   "format": "Qcccccchhhcc",
+   "fields": [
+    "TimeUS",
+    "IVN",
+    "IVE",
+    "IVD",
+    "IPN",
+    "IPE",
+    "IPD",
+    "IMX",
+    "IMY",
+    "IMZ",
+    "IYAW",
+    "IVT"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF9": {
+   "type": 208,
+   "length": 35,
+   "format": "QcccccfbbHBHHb",
+   "fields": [
+    "TimeUS",
+    "SV",
+    "SP",
+    "SH",
+    "SM",
+    "SVT",
+    "errRP",
+    "OFN",
+    "OFE",
+    "FS",
+    "TS",
+    "SS",
+    "GPS",
+    "PI"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKF0": {
+   "type": 209,
+   "length": 36,
+   "format": "QBccCCcccccccc",
+   "fields": [
+    "TimeUS",
+    "ID",
+    "rng",
+    "innov",
+    "SIV",
+    "TR",
+    "BPN",
+    "BPE",
+    "BPD",
+    "OFH",
+    "OFL",
+    "OFN",
+    "OFE",
+    "OFD"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKQ1": {
+   "type": 210,
+   "length": 27,
+   "format": "Qffff",
+   "fields": [
+    "TimeUS",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKQ2": {
+   "type": 211,
+   "length": 27,
+   "format": "Qffff",
+   "fields": [
+    "TimeUS",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF1": {
+   "type": 212,
+   "length": 55,
+   "format": "QccCfffffffccce",
+   "fields": [
+    "TimeUS",
+    "Roll",
+    "Pitch",
+    "Yaw",
+    "VN",
+    "VE",
+    "VD",
+    "dPD",
+    "PN",
+    "PE",
+    "PD",
+    "GX",
+    "GY",
+    "GZ",
+    "OH"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF2": {
+   "type": 213,
+   "length": 34,
+   "format": "QccccchhhhhhB",
+   "fields": [
+    "TimeUS",
+    "AX",
+    "AY",
+    "AZ",
+    "VWN",
+    "VWE",
+    "MN",
+    "ME",
+    "MD",
+    "MX",
+    "MY",
+    "MZ",
+    "MI"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF3": {
+   "type": 214,
+   "length": 33,
+   "format": "Qcccccchhhcc",
+   "fields": [
+    "TimeUS",
+    "IVN",
+    "IVE",
+    "IVD",
+    "IPN",
+    "IPE",
+    "IPD",
+    "IMX",
+    "IMY",
+    "IMZ",
+    "IYAW",
+    "IVT"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF4": {
+   "type": 215,
+   "length": 35,
+   "format": "QcccccfbbHBHHb",
+   "fields": [
+    "TimeUS",
+    "SV",
+    "SP",
+    "SH",
+    "SM",
+    "SVT",
+    "errRP",
+    "OFN",
+    "OFE",
+    "FS",
+    "TS",
+    "SS",
+    "GPS",
+    "PI"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF5": {
+   "type": 216,
+   "length": 40,
+   "format": "QBhhhcccCCfff",
+   "fields": [
+    "TimeUS",
+    "NI",
+    "FIX",
+    "FIY",
+    "AFI",
+    "HAGL",
+    "offset",
+    "RI",
+    "rng",
+    "Herr",
+    "eAng",
+    "eVel",
+    "ePos"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF6": {
+   "type": 217,
+   "length": 55,
+   "format": "QccCfffffffccce",
+   "fields": [
+    "TimeUS",
+    "Roll",
+    "Pitch",
+    "Yaw",
+    "VN",
+    "VE",
+    "VD",
+    "dPD",
+    "PN",
+    "PE",
+    "PD",
+    "GX",
+    "GY",
+    "GZ",
+    "OH"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF7": {
+   "type": 218,
+   "length": 34,
+   "format": "QccccchhhhhhB",
+   "fields": [
+    "TimeUS",
+    "AX",
+    "AY",
+    "AZ",
+    "VWN",
+    "VWE",
+    "MN",
+    "ME",
+    "MD",
+    "MX",
+    "MY",
+    "MZ",
+    "MI"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF8": {
+   "type": 219,
+   "length": 33,
+   "format": "Qcccccchhhcc",
+   "fields": [
+    "TimeUS",
+    "IVN",
+    "IVE",
+    "IVD",
+    "IPN",
+    "IPE",
+    "IPD",
+    "IMX",
+    "IMY",
+    "IMZ",
+    "IYAW",
+    "IVT"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF9": {
+   "type": 220,
+   "length": 35,
+   "format": "QcccccfbbHBHHb",
+   "fields": [
+    "TimeUS",
+    "SV",
+    "SP",
+    "SH",
+    "SM",
+    "SVT",
+    "errRP",
+    "OFN",
+    "OFE",
+    "FS",
+    "TS",
+    "SS",
+    "GPS",
+    "PI"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKF0": {
+   "type": 221,
+   "length": 36,
+   "format": "QBccCCcccccccc",
+   "fields": [
+    "TimeUS",
+    "ID",
+    "rng",
+    "innov",
+    "SIV",
+    "TR",
+    "BPN",
+    "BPE",
+    "BPD",
+    "OFH",
+    "OFL",
+    "OFN",
+    "OFE",
+    "OFD"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKQ1": {
+   "type": 222,
+   "length": 27,
+   "format": "Qffff",
+   "fields": [
+    "TimeUS",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKQ2": {
+   "type": 223,
+   "length": 27,
+   "format": "Qffff",
+   "fields": [
+    "TimeUS",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKFD": {
+   "type": 224,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "IX",
+    "IY",
+    "IZ",
+    "IVX",
+    "IVY",
+    "IVZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKV1": {
+   "type": 225,
+   "length": 59,
+   "format": "Qffffffffffff",
+   "fields": [
+    "TimeUS",
+    "V00",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09",
+    "V10",
+    "V11"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "XKV2": {
+   "type": 226,
+   "length": 59,
+   "format": "Qffffffffffff",
+   "fields": [
+    "TimeUS",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "TERR": {
+   "type": 148,
+   "length": 34,
+   "format": "QBLLHffHH",
+   "fields": [
+    "TimeUS",
+    "Status",
+    "Lat",
+    "Lng",
+    "Spacing",
+    "TerrH",
+    "CHeight",
+    "Pending",
+    "Loaded"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "UBX1": {
+   "type": 149,
+   "length": 22,
+   "format": "QBHBBHI",
+   "fields": [
+    "TimeUS",
+    "Instance",
+    "noisePerMS",
+    "jamInd",
+    "aPower",
+    "agcCnt",
+    "config"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "UBX2": {
+   "type": 150,
+   "length": 16,
+   "format": "QBbBbB",
+   "fields": [
+    "TimeUS",
+    "Instance",
+    "ofsI",
+    "magI",
+    "ofsQ",
+    "magQ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "UBY1": {
+   "type": 151,
+   "length": 22,
+   "format": "QBHBBHI",
+   "fields": [
+    "TimeUS",
+    "Instance",
+    "noisePerMS",
+    "jamInd",
+    "aPower",
+    "agcCnt",
+    "config"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "UBY2": {
+   "type": 152,
+   "length": 16,
+   "format": "QBbBbB",
+   "fields": [
+    "TimeUS",
+    "Instance",
+    "ofsI",
+    "magI",
+    "ofsQ",
+    "magQ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GRAW": {
+   "type": 172,
+   "length": 42,
+   "format": "QIHBBddfBbB",
+   "fields": [
+    "TimeUS",
+    "WkMS",
+    "Week",
+    "numSV",
+    "sv",
+    "cpMes",
+    "prMes",
+    "doMes",
+    "mesQI",
+    "cno",
+    "lli"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GRXH": {
+   "type": 173,
+   "length": 24,
+   "format": "QdHbBB",
+   "fields": [
+    "TimeUS",
+    "rcvTime",
+    "week",
+    "leapS",
+    "numMeas",
+    "recStat"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GRXS": {
+   "type": 174,
+   "length": 41,
+   "format": "QddfBBBHBBBBB",
+   "fields": [
+    "TimeUS",
+    "prMes",
+    "cpMes",
+    "doMes",
+    "gnss",
+    "sv",
+    "freq",
+    "lock",
+    "cno",
+    "prD",
+    "cpD",
+    "doD",
+    "trk"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "SBFE": {
+   "type": 175,
+   "length": 63,
+   "format": "QIHBBdddfffff",
+   "fields": [
+    "TimeUS",
+    "TOW",
+    "WN",
+    "Mode",
+    "Err",
+    "Lat",
+    "Lng",
+    "Height",
+    "Undul",
+    "Vn",
+    "Ve",
+    "Vu",
+    "COG"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ESC1": {
+   "type": 153,
+   "length": 19,
+   "format": "Qcccc",
+   "fields": [
+    "TimeUS",
+    "RPM",
+    "Volt",
+    "Curr",
+    "Temp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ESC2": {
+   "type": 154,
+   "length": 19,
+   "format": "Qcccc",
+   "fields": [
+    "TimeUS",
+    "RPM",
+    "Volt",
+    "Curr",
+    "Temp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ESC3": {
+   "type": 155,
+   "length": 19,
+   "format": "Qcccc",
+   "fields": [
+    "TimeUS",
+    "RPM",
+    "Volt",
+    "Curr",
+    "Temp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ESC4": {
+   "type": 156,
+   "length": 19,
+   "format": "Qcccc",
+   "fields": [
+    "TimeUS",
+    "RPM",
+    "Volt",
+    "Curr",
+    "Temp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ESC5": {
+   "type": 157,
+   "length": 19,
+   "format": "Qcccc",
+   "fields": [
+    "TimeUS",
+    "RPM",
+    "Volt",
+    "Curr",
+    "Temp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ESC6": {
+   "type": 158,
+   "length": 19,
+   "format": "Qcccc",
+   "fields": [
+    "TimeUS",
+    "RPM",
+    "Volt",
+    "Curr",
+    "Temp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ESC7": {
+   "type": 159,
+   "length": 19,
+   "format": "Qcccc",
+   "fields": [
+    "TimeUS",
+    "RPM",
+    "Volt",
+    "Curr",
+    "Temp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ESC8": {
+   "type": 160,
+   "length": 19,
+   "format": "Qcccc",
+   "fields": [
+    "TimeUS",
+    "RPM",
+    "Volt",
+    "Curr",
+    "Temp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "MAG2": {
+   "type": 169,
+   "length": 34,
+   "format": "QhhhhhhhhhBI",
+   "fields": [
+    "TimeUS",
+    "MagX",
+    "MagY",
+    "MagZ",
+    "OfsX",
+    "OfsY",
+    "OfsZ",
+    "MOfsX",
+    "MOfsY",
+    "MOfsZ",
+    "Health",
+    "S"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "MAG3": {
+   "type": 170,
+   "length": 34,
+   "format": "QhhhhhhhhhBI",
+   "fields": [
+    "TimeUS",
+    "MagX",
+    "MagY",
+    "MagZ",
+    "OfsX",
+    "OfsY",
+    "OfsZ",
+    "MOfsX",
+    "MOfsY",
+    "MOfsZ",
+    "Health",
+    "S"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ACC1": {
+   "type": 176,
+   "length": 31,
+   "format": "QQfff",
+   "fields": [
+    "TimeUS",
+    "SampleUS",
+    "AccX",
+    "AccY",
+    "AccZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ACC2": {
+   "type": 177,
+   "length": 31,
+   "format": "QQfff",
+   "fields": [
+    "TimeUS",
+    "SampleUS",
+    "AccX",
+    "AccY",
+    "AccZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ACC3": {
+   "type": 178,
+   "length": 31,
+   "format": "QQfff",
+   "fields": [
+    "TimeUS",
+    "SampleUS",
+    "AccX",
+    "AccY",
+    "AccZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GYR1": {
+   "type": 179,
+   "length": 31,
+   "format": "QQfff",
+   "fields": [
+    "TimeUS",
+    "SampleUS",
+    "GyrX",
+    "GyrY",
+    "GyrZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GYR2": {
+   "type": 180,
+   "length": 31,
+   "format": "QQfff",
+   "fields": [
+    "TimeUS",
+    "SampleUS",
+    "GyrX",
+    "GyrY",
+    "GyrZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GYR3": {
+   "type": 181,
+   "length": 31,
+   "format": "QQfff",
+   "fields": [
+    "TimeUS",
+    "SampleUS",
+    "GyrX",
+    "GyrY",
+    "GyrZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PIDR": {
+   "type": 183,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "Des",
+    "P",
+    "I",
+    "D",
+    "FF",
+    "AFF"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PIDP": {
+   "type": 184,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "Des",
+    "P",
+    "I",
+    "D",
+    "FF",
+    "AFF"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PIDY": {
+   "type": 185,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "Des",
+    "P",
+    "I",
+    "D",
+    "FF",
+    "AFF"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PIDA": {
+   "type": 186,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "Des",
+    "P",
+    "I",
+    "D",
+    "FF",
+    "AFF"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PIDS": {
+   "type": 187,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "Des",
+    "P",
+    "I",
+    "D",
+    "FF",
+    "AFF"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "DSTL": {
+   "type": 188,
+   "length": 56,
+   "format": "QBfLLeccfeffff",
+   "fields": [
+    "TimeUS",
+    "Stg",
+    "THdg",
+    "Lat",
+    "Lng",
+    "Alt",
+    "XT",
+    "Travel",
+    "L1I",
+    "Loiter",
+    "Des",
+    "P",
+    "I",
+    "D"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "BAR2": {
+   "type": 161,
+   "length": 37,
+   "format": "QffcfIff",
+   "fields": [
+    "TimeUS",
+    "Alt",
+    "Press",
+    "Temp",
+    "CRt",
+    "SMS",
+    "Offset",
+    "GndTemp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "BAR3": {
+   "type": 199,
+   "length": 37,
+   "format": "QffcfIff",
+   "fields": [
+    "TimeUS",
+    "Alt",
+    "Press",
+    "Temp",
+    "CRt",
+    "SMS",
+    "Offset",
+    "GndTemp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "VIBE": {
+   "type": 189,
+   "length": 35,
+   "format": "QfffIII",
+   "fields": [
+    "TimeUS",
+    "VibeX",
+    "VibeY",
+    "VibeZ",
+    "Clip0",
+    "Clip1",
+    "Clip2"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "IMT": {
+   "type": 190,
+   "length": 47,
+   "format": "Qfffffffff",
+   "fields": [
+    "TimeUS",
+    "DelT",
+    "DelvT",
+    "DelaT",
+    "DelAX",
+    "DelAY",
+    "DelAZ",
+    "DelVX",
+    "DelVY",
+    "DelVZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "IMT2": {
+   "type": 191,
+   "length": 47,
+   "format": "Qfffffffff",
+   "fields": [
+    "TimeUS",
+    "DelT",
+    "DelvT",
+    "DelaT",
+    "DelAX",
+    "DelAY",
+    "DelAZ",
+    "DelVX",
+    "DelVY",
+    "DelVZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "IMT3": {
+   "type": 192,
+   "length": 47,
+   "format": "Qfffffffff",
+   "fields": [
+    "TimeUS",
+    "DelT",
+    "DelvT",
+    "DelaT",
+    "DelAX",
+    "DelAY",
+    "DelAZ",
+    "DelVX",
+    "DelVY",
+    "DelVZ"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ORGN": {
+   "type": 193,
+   "length": 24,
+   "format": "QBLLe",
+   "fields": [
+    "TimeUS",
+    "Type",
+    "Lat",
+    "Lng",
+    "Alt"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "DSF": {
+   "type": 246,
+   "length": 34,
+   "format": "QIBHIIII",
+   "fields": [
+    "TimeUS",
+    "Dp",
+    "IErr",
+    "Blk",
+    "Bytes",
+    "FMn",
+    "FMx",
+    "FAv"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "RPM": {
+   "type": 194,
+   "length": 19,
+   "format": "Qff",
+   "fields": [
+    "TimeUS",
+    "rpm1",
+    "rpm2"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GMB1": {
+   "type": 237,
+   "length": 47,
+   "format": "Iffffffffff",
+   "fields": [
+    "TimeMS",
+    "dt",
+    "dax",
+    "day",
+    "daz",
+    "dvx",
+    "dvy",
+    "dvz",
+    "jx",
+    "jy",
+    "jz"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GMB2": {
+   "type": 238,
+   "length": 44,
+   "format": "IBfffffffff",
+   "fields": [
+    "TimeMS",
+    "es",
+    "ex",
+    "ey",
+    "ez",
+    "rx",
+    "ry",
+    "rz",
+    "tx",
+    "ty",
+    "tz"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "GMB3": {
+   "type": 239,
+   "length": 13,
+   "format": "Ihhh",
+   "fields": [
+    "TimeMS",
+    "rl_torque_cmd",
+    "el_torque_cmd",
+    "az_torque_cmd"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "RATE": {
+   "type": 240,
+   "length": 59,
+   "format": "Qffffffffffff",
+   "fields": [
+    "TimeUS",
+    "RDes",
+    "R",
+    "ROut",
+    "PDes",
+    "P",
+    "POut",
+    "YDes",
+    "Y",
+    "YOut",
+    "ADes",
+    "A",
+    "AOut"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "RALY": {
+   "type": 241,
+   "length": 23,
+   "format": "QBBLLh",
+   "fields": [
+    "TimeUS",
+    "Tot",
+    "Seq",
+    "Lat",
+    "Lng",
+    "Alt"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "VISO": {
+   "type": 242,
+   "length": 43,
+   "format": "Qffffffff",
+   "fields": [
+    "TimeUS",
+    "dt",
+    "AngDX",
+    "AngDY",
+    "AngDZ",
+    "PosDX",
+    "PosDY",
+    "PosDZ",
+    "conf"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "SBPH": {
+   "type": 228,
+   "length": 23,
+   "format": "QIII",
+   "fields": [
+    "TimeUS",
+    "CrcError",
+    "LastInject",
+    "IARhyp"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "SBRH": {
+   "type": 233,
+   "length": 67,
+   "format": "QQQQQQQQ",
+   "fields": [
+    "TimeUS",
+    "msg_flag",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "SBRM": {
+   "type": 234,
+   "length": 123,
+   "format": "QQQQQQQQQQQQQQQ",
+   "fields": [
+    "TimeUS",
+    "msg_flag",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "SBRE": {
+   "type": 235,
+   "length": 23,
+   "format": "QHIiBB",
+   "fields": [
+    "TimeUS",
+    "GWk",
+    "GMS",
+    "ns_residual",
+    "level",
+    "quality"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PM": {
+   "type": 2,
+   "length": 31,
+   "format": "QHHIIII",
+   "fields": [
+    "TimeUS",
+    "NLon",
+    "NLoop",
+    "MaxT",
+    "MinT",
+    "LogDrop",
+    "Mem"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "STRT": {
+   "type": 3,
+   "length": 14,
+   "format": "QBH",
+   "fields": [
+    "TimeUS",
+    "SType",
+    "CTot"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "CTUN": {
+   "type": 0,
+   "length": 25,
+   "format": "Qcccchhh",
+   "fields": [
+    "TimeUS",
+    "NavRoll",
+    "Roll",
+    "NavPitch",
+    "Pitch",
+    "ThrOut",
+    "RdrOut",
+    "ThrDem"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NTUN": {
+   "type": 1,
+   "length": 33,
+   "format": "Qfcccfff",
+   "fields": [
+    "TimeUS",
+    "WpDist",
+    "TargBrg",
+    "NavBrg",
+    "AltErr",
+    "XT",
+    "XTi",
+    "ArspdErr"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "SONR": {
+   "type": 7,
+   "length": 24,
+   "format": "QffBf",
+   "fields": [
+    "TimeUS",
+    "Dist",
+    "Volt",
+    "Cnt",
+    "Corr"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ARM": {
+   "type": 8,
+   "length": 14,
+   "format": "QBH",
+   "fields": [
+    "TimeUS",
+    "ArmState",
+    "ArmChecks"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "ATRP": {
+   "type": 145,
+   "length": 27,
+   "format": "QBBcfff",
+   "fields": [
+    "TimeUS",
+    "Type",
+    "State",
+    "Servo",
+    "Demanded",
+    "Achieved",
+    "P"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "STAT": {
+   "type": 9,
+   "length": 22,
+   "format": "QBfBBBBBB",
+   "fields": [
+    "TimeUS",
+    "isFlying",
+    "isFlyProb",
+    "Armed",
+    "Safety",
+    "Crash",
+    "Still",
+    "Stage",
+    "Hit"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "QTUN": {
+   "type": 11,
+   "length": 51,
+   "format": "Qffffhhfffff",
+   "fields": [
+    "TimeUS",
+    "AngBst",
+    "ThrOut",
+    "DAlt",
+    "Alt",
+    "DCRt",
+    "CRt",
+    "DVx",
+    "DVy",
+    "DAx",
+    "DAy",
+    "TMix"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "AOA": {
+   "type": 243,
+   "length": 19,
+   "format": "Qff",
+   "fields": [
+    "TimeUS",
+    "AOA",
+    "SSA"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "OF": {
+   "type": 10,
+   "length": 28,
+   "format": "QBffff",
+   "fields": [
+    "TimeUS",
+    "Qual",
+    "flowX",
+    "flowY",
+    "bodyX",
+    "bodyY"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PIQR": {
+   "type": 15,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "Des",
+    "P",
+    "I",
+    "D",
+    "FF",
+    "AFF"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PIQP": {
+   "type": 16,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "Des",
+    "P",
+    "I",
+    "D",
+    "FF",
+    "AFF"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PIQY": {
+   "type": 17,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "Des",
+    "P",
+    "I",
+    "D",
+    "FF",
+    "AFF"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "PIQA": {
+   "type": 18,
+   "length": 35,
+   "format": "Qffffff",
+   "fields": [
+    "TimeUS",
+    "Des",
+    "P",
+    "I",
+    "D",
+    "FF",
+    "AFF"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "AETR": {
+   "type": 19,
+   "length": 21,
+   "format": "Qhhhhh",
+   "fields": [
+    "TimeUS",
+    "Ail",
+    "Elev",
+    "Thr",
+    "Rudd",
+    "Flap"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKT1": {
+   "type": 254,
+   "length": 47,
+   "format": "QIffffffff",
+   "fields": [
+    "TimeUS",
+    "Cnt",
+    "IMUMin",
+    "IMUMax",
+    "EKFMin",
+    "EKFMax",
+    "AngMin",
+    "AngMax",
+    "VelMin",
+    "VelM"
+   ],
+   "units": {},
+   "multipliers": {}
+  },
+  "NKT2": {
+   "type": 253,
+   "length": 47,
+   "format": "QIffffffff",
+   "fields": [
+    "TimeUS",
+    "Cnt",
+    "IMUMin",
+    "IMUMax",
+    "EKFMin",
+    "EKFMax",
+    "AngMin",
+    "AngMax",
+    "VelMin",
+    "VelM"
+   ],
+   "units": {},
+   "multipliers": {}
+  }
+ },
+ "parameters": {
+  "source": "recorded_in_log",
+  "values": {
+   "FORMAT_VERSION": 13.0,
+   "SYSID_SW_TYPE": 0.0,
+   "SYSID_THISMAV": 1.0,
+   "SYSID_MYGCS": 255.0,
+   "SERIAL0_BAUD": 115.0,
+   "SERIAL0_PROTOCOL": 1.0,
+   "SERIAL1_PROTOCOL": 1.0,
+   "SERIAL1_BAUD": 57.0,
+   "SERIAL2_PROTOCOL": 1.0,
+   "SERIAL2_BAUD": 57.0,
+   "SERIAL3_PROTOCOL": 5.0,
+   "SERIAL3_BAUD": 38.0,
+   "SERIAL4_PROTOCOL": 5.0,
+   "SERIAL4_BAUD": 38.0,
+   "SERIAL5_PROTOCOL": 1.0,
+   "SERIAL5_BAUD": 921600.0,
+   "AUTOTUNE_LEVEL": 6.0,
+   "TELEM_DELAY": 0.0,
+   "GCS_PID_MASK": 2.0,
+   "KFF_RDDRMIX": 0.5,
+   "KFF_THR2PTCH": 0.0,
+   "STAB_PITCH_DOWN": 2.0,
+   "GLIDE_SLOPE_MIN": 15.0,
+   "GLIDE_SLOPE_THR": 5.0,
+   "STICK_MIXING": 1.0,
+   "AUTO_FBW_STEER": 0.0,
+   "TKOFF_THR_MINSPD": 0.0,
+   "TKOFF_THR_MINACC": 0.0,
+   "TKOFF_THR_DELAY": 2.0,
+   "TKOFF_TDRAG_ELEV": 0.0,
+   "TKOFF_TDRAG_SPD1": 0.0,
+   "TKOFF_ROTATE_SPD": 0.0,
+   "TKOFF_THR_SLEW": 0.0,
+   "TKOFF_PLIM_SEC": 2.0,
+   "TKOFF_FLAP_PCNT": 0.0,
+   "FBWA_TDRAG_CHAN": 0.0,
+   "LEVEL_ROLL_LIMIT": 5.0,
+   "USE_REV_THRUST": 2.0,
+   "NAV_CONTROLLER": 1.0,
+   "ALT_CTRL_ALG": 0.0,
+   "ALT_OFFSET": 0.0,
+   "WP_RADIUS": 90.0,
+   "WP_MAX_RADIUS": 0.0,
+   "WP_LOITER_RAD": 60.0,
+   "RTL_RADIUS": 0.0,
+   "FENCE_ACTION": 0.0,
+   "FENCE_TOTAL": 0.0,
+   "FENCE_CHANNEL": 0.0,
+   "FENCE_MINALT": 0.0,
+   "FENCE_MAXALT": 0.0,
+   "FENCE_RETALT": 0.0,
+   "FENCE_AUTOENABLE": 0.0,
+   "FENCE_RET_RALLY": 0.0,
+   "STALL_PREVENTION": 1.0,
+   "ARSPD_FBW_MIN": 9.0,
+   "ARSPD_FBW_MAX": 22.0,
+   "FBWB_ELEV_REV": 0.0,
+   "TERRAIN_FOLLOW": 0.0,
+   "TERRAIN_LOOKAHD": 2000.0,
+   "FBWB_CLIMB_RATE": 2.0,
+   "THR_MIN": 0.0,
+   "THR_MAX": 100.0,
+   "TKOFF_THR_MAX": 0.0,
+   "THR_SLEWRATE": 100.0,
+   "FLAP_SLEWRATE": 75.0,
+   "THR_SUPP_MAN": 0.0,
+   "THR_PASS_STAB": 0.0,
+   "THR_FAILSAFE": 1.0,
+   "THR_FS_VALUE": 950.0,
+   "TRIM_THROTTLE": 45.0,
+   "THROTTLE_NUDGE": 1.0,
+   "FS_SHORT_ACTN": 0.0,
+   "FS_SHORT_TIMEOUT": 1.5,
+   "FS_LONG_ACTN": 0.0,
+   "FS_LONG_TIMEOUT": 5.0,
+   "FS_BATT_VOLTAGE": 0.0,
+   "FS_BATT_MAH": 0.0,
+   "FS_GCS_ENABL": 0.0,
+   "FLTMODE_CH": 8.0,
+   "FLTMODE1": 10.0,
+   "FLTMODE2": 11.0,
+   "FLTMODE3": 10.0,
+   "FLTMODE4": 8.0,
+   "FLTMODE5": 5.0,
+   "FLTMODE6": 0.0,
+   "INITIAL_MODE": 0.0,
+   "LIM_ROLL_CD": 6000.0,
+   "LIM_PITCH_MAX": 3000.0,
+   "LIM_PITCH_MIN": -3000.0,
+   "ACRO_ROLL_RATE": 180.0,
+   "ACRO_PITCH_RATE": 180.0,
+   "ACRO_LOCKING": 0.0,
+   "GROUND_STEER_ALT": 0.0,
+   "GROUND_STEER_DPS": 90.0,
+   "TRIM_AUTO": 0.0,
+   "MIXING_GAIN": 0.5,
+   "RUDDER_ONLY": 0.0,
+   "MIXING_OFFSET": 0.0,
+   "DSPOILR_RUD_RATE": 100.0,
+   "SYS_NUM_RESETS": 23.0,
+   "LOG_BITMASK": 65535.0,
+   "RST_SWITCH_CH": 0.0,
+   "RST_MISSION_CH": 0.0,
+   "TRIM_ARSPD_CM": 1200.0,
+   "SCALING_SPEED": 15.0,
+   "MIN_GNDSPD_CM": 0.0,
+   "TRIM_PITCH_CD": 0.0,
+   "ALT_HOLD_RTL": 10000.0,
+   "ALT_HOLD_FBWCM": 0.0,
+   "MAG_ENABLE": 1.0,
+   "FLAP_IN_CHANNEL": 5.0,
+   "FLAP_1_PERCNT": 0.0,
+   "FLAP_1_SPEED": 0.0,
+   "FLAP_2_PERCNT": 0.0,
+   "FLAP_2_SPEED": 0.0,
+   "INVERTEDFLT_CH": 0.0,
+   "HIL_MODE": 0.0,
+   "HIL_SERVOS": 0.0,
+   "HIL_ERR_LIMIT": 5.0,
+   "RTL_AUTOLAND": 2.0,
+   "CRASH_ACC_THRESH": 0.0,
+   "CRASH_DETECT": 0.0,
+   "GND_ABS_PRESS": 94144.53125,
+   "GND_TEMP": 0.0,
+   "GND_ALT_OFFSET": 0.0,
+   "GND_PRIMARY": 0.0,
+   "GND_EXT_BUS": -1.0,
+   "GND_ABS_PRESS2": 0.0,
+   "GND_ABS_PRESS3": 0.0,
+   "GPS_TYPE": 1.0,
+   "GPS_TYPE2": 0.0,
+   "GPS_NAVFILTER": 8.0,
+   "GPS_AUTO_SWITCH": 1.0,
+   "GPS_MIN_DGPS": 100.0,
+   "GPS_SBAS_MODE": 2.0,
+   "GPS_MIN_ELEV": -100.0,
+   "GPS_INJECT_TO": 127.0,
+   "GPS_SBP_LOGMASK": -256.0,
+   "GPS_RAW_DATA": 0.0,
+   "GPS_GNSS_MODE": 0.0,
+   "GPS_SAVE_CFG": 0.0,
+   "GPS_GNSS_MODE2": 0.0,
+   "GPS_AUTO_CONFIG": 1.0,
+   "GPS_RATE_MS": 200.0,
+   "GPS_RATE_MS2": 200.0,
+   "GPS_POS1_X": 0.0,
+   "GPS_POS1_Y": 0.0,
+   "GPS_POS1_Z": 0.0,
+   "GPS_POS2_X": 0.0,
+   "GPS_POS2_Y": 0.0,
+   "GPS_POS2_Z": 0.0,
+   "GPS_DELAY_MS": 0.0,
+   "GPS_DELAY_MS2": 0.0,
+   "GPS_BLEND_MASK": 5.0,
+   "GPS_BLEND_TC": 10.0,
+   "CAM_TRIGG_TYPE": 0.0,
+   "CAM_DURATION": 10.0,
+   "CAM_SERVO_ON": 1300.0,
+   "CAM_SERVO_OFF": 1100.0,
+   "CAM_TRIGG_DIST": 0.0,
+   "CAM_RELAY_ON": 1.0,
+   "CAM_MIN_INTERVAL": 0.0,
+   "CAM_MAX_ROLL": 0.0,
+   "CAM_FEEDBACK_PIN": -1.0,
+   "CAM_FEEDBACK_POL": 1.0,
+   "ARMING_REQUIRE": 1.0,
+   "ARMING_CHECK": 8191.0,
+   "ARMING_ACCTHRESH": 0.75,
+   "ARMING_VOLT_MIN": 0.0,
+   "ARMING_VOLT2_MIN": 0.0,
+   "ARMING_RUDDER": 1.0,
+   "RELAY_PIN": -1.0,
+   "RELAY_PIN2": -1.0,
+   "RELAY_PIN3": -1.0,
+   "RELAY_PIN4": -1.0,
+   "RELAY_DEFAULT": 0.0,
+   "CHUTE_ENABLED": 0.0,
+   "CHUTE_CHAN": 0.0,
+   "RNGFND_TYPE": 0.0,
+   "RNGFND_PIN": -1.0,
+   "RNGFND_SCALING": 3.0,
+   "RNGFND_OFFSET": 0.0,
+   "RNGFND_FUNCTION": 0.0,
+   "RNGFND_MIN_CM": 20.0,
+   "RNGFND_MAX_CM": 700.0,
+   "RNGFND_STOP_PIN": -1.0,
+   "RNGFND_SETTLE": 0.0,
+   "RNGFND_RMETRIC": 1.0,
+   "RNGFND_PWRRNG": 0.0,
+   "RNGFND_GNDCLEAR": 10.0,
+   "RNGFND_ADDR": 0.0,
+   "RNGFND_POS_X": 0.0,
+   "RNGFND_POS_Y": 0.0,
+   "RNGFND_POS_Z": 0.0,
+   "RNGFND_ORIENT": 25.0,
+   "RNGFND2_TYPE": 0.0,
+   "RNGFND2_PIN": -1.0,
+   "RNGFND2_SCALING": 3.0,
+   "RNGFND2_OFFSET": 0.0,
+   "RNGFND2_FUNCTION": 0.0,
+   "RNGFND2_MIN_CM": 20.0,
+   "RNGFND2_MAX_CM": 700.0,
+   "RNGFND2_STOP_PIN": -1.0,
+   "RNGFND2_SETTLE": 0.0,
+   "RNGFND2_RMETRIC": 1.0,
+   "RNGFND2_GNDCLEAR": 10.0,
+   "RNGFND2_ADDR": 0.0,
+   "RNGFND2_POS_X": 0.0,
+   "RNGFND2_POS_Y": 0.0,
+   "RNGFND2_POS_Z": 0.0,
+   "RNGFND2_ORIENT": 25.0,
+   "RNGFND_LANDING": 0.0,
+   "TERRAIN_ENABLE": 1.0,
+   "TERRAIN_SPACING": 100.0,
+   "ADSB_ENABLE": 0.0,
+   "AVD_ENABLE": 0.0,
+   "Q_ENABLE": 0.0,
+   "TUNE_PARAM": 0.0,
+   "TUNE_CHAN": 0.0,
+   "TUNE_CHAN_MIN": 1000.0,
+   "TUNE_CHAN_MAX": 2000.0,
+   "TUNE_SELECTOR": 0.0,
+   "TUNE_RANGE": 2.0,
+   "TUNE_MODE_REVERT": 1.0,
+   "TUNE_ERR_THRESH": 0.15000000596046448,
+   "RLL2SRV_TCONST": 0.44999998807907104,
+   "RLL2SRV_P": 1.600000023841858,
+   "RLL2SRV_D": 0.05988609418272972,
+   "RLL2SRV_I": 0.20000000298023224,
+   "RLL2SRV_RMAX": 75.0,
+   "RLL2SRV_IMAX": 3000.0,
+   "RLL2SRV_FF": 0.0,
+   "PTCH2SRV_TCONST": 0.44999998807907104,
+   "PTCH2SRV_P": 0.8809988498687744,
+   "PTCH2SRV_D": 0.0660749152302742,
+   "PTCH2SRV_I": 0.10000000149011612,
+   "PTCH2SRV_RMAX_UP": 75.0,
+   "PTCH2SRV_RMAX_DN": 75.0,
+   "PTCH2SRV_RLL": 1.0,
+   "PTCH2SRV_IMAX": 3000.0,
+   "PTCH2SRV_FF": 0.0,
+   "YAW2SRV_SLIP": 0.0,
+   "YAW2SRV_INT": 0.0,
+   "YAW2SRV_DAMP": 0.0,
+   "YAW2SRV_RLL": 1.0,
+   "YAW2SRV_IMAX": 1500.0,
+   "STEER2SRV_TCONST": 0.75,
+   "STEER2SRV_P": 1.7999999523162842,
+   "STEER2SRV_I": 0.20000000298023224,
+   "STEER2SRV_D": 0.004999999888241291,
+   "STEER2SRV_IMAX": 1500.0,
+   "STEER2SRV_MINSPD": 1.0,
+   "STEER2SRV_FF": 0.0,
+   "STEER2SRV_DRTSPD": 0.0,
+   "STEER2SRV_DRTFCT": 10.0,
+   "STEER2SRV_DRTMIN": 4500.0,
+   "COMPASS_OFS_X": -58.51350402832031,
+   "COMPASS_OFS_Y": 57.09157180786133,
+   "COMPASS_OFS_Z": 90.30577087402344,
+   "COMPASS_DEC": 0.2061450481414795,
+   "COMPASS_LEARN": 0.0,
+   "COMPASS_USE": 1.0,
+   "COMPASS_AUTODEC": 1.0,
+   "COMPASS_MOTCT": 0.0,
+   "COMPASS_MOT_X": 0.0,
+   "COMPASS_MOT_Y": 0.0,
+   "COMPASS_MOT_Z": 0.0,
+   "COMPASS_ORIENT": 0.0,
+   "COMPASS_EXTERNAL": 1.0,
+   "COMPASS_OFS2_X": -171.87391662597656,
+   "COMPASS_OFS2_Y": 546.2582397460938,
+   "COMPASS_OFS2_Z": -565.5618286132812,
+   "COMPASS_MOT2_X": 0.0,
+   "COMPASS_MOT2_Y": 0.0,
+   "COMPASS_MOT2_Z": 0.0,
+   "COMPASS_PRIMARY": 0.0,
+   "COMPASS_OFS3_X": -78.1209716796875,
+   "COMPASS_OFS3_Y": 316.3206787109375,
+   "COMPASS_OFS3_Z": -241.25311279296875,
+   "COMPASS_MOT3_X": 0.0,
+   "COMPASS_MOT3_Y": 0.0,
+   "COMPASS_MOT3_Z": 0.0,
+   "COMPASS_DEV_ID": 466441.0,
+   "COMPASS_DEV_ID2": 460042.0,
+   "COMPASS_DEV_ID3": 263178.0,
+   "COMPASS_USE2": 1.0,
+   "COMPASS_ORIENT2": 0.0,
+   "COMPASS_EXTERN2": 0.0,
+   "COMPASS_USE3": 1.0,
+   "COMPASS_ORIENT3": 0.0,
+   "COMPASS_EXTERN3": 0.0,
+   "COMPASS_DIA_X": 1.0176981687545776,
+   "COMPASS_DIA_Y": 0.9811005592346191,
+   "COMPASS_DIA_Z": 1.139333963394165,
+   "COMPASS_ODI_X": -0.009979741647839546,
+   "COMPASS_ODI_Y": 0.006699814926832914,
+   "COMPASS_ODI_Z": 0.014479503035545349,
+   "COMPASS_DIA2_X": 1.0,
+   "COMPASS_DIA2_Y": 1.0,
+   "COMPASS_DIA2_Z": 1.0,
+   "COMPASS_ODI2_X": 0.0,
+   "COMPASS_ODI2_Y": 0.0,
+   "COMPASS_ODI2_Z": 0.0,
+   "COMPASS_DIA3_X": 1.0,
+   "COMPASS_DIA3_Y": 1.0,
+   "COMPASS_DIA3_Z": 1.0,
+   "COMPASS_ODI3_X": 0.0,
+   "COMPASS_ODI3_Y": 0.0,
+   "COMPASS_ODI3_Z": 0.0,
+   "COMPASS_CAL_FIT": 16.0,
+   "COMPASS_OFFS_MAX": 850.0,
+   "COMPASS_TYPEMASK": 0.0,
+   "SCHED_DEBUG": 0.0,
+   "SCHED_LOOP_RATE": 50.0,
+   "RCMAP_ROLL": 1.0,
+   "RCMAP_PITCH": 2.0,
+   "RCMAP_THROTTLE": 3.0,
+   "RCMAP_YAW": 4.0,
+   "SR0_RAW_SENS": 4.0,
+   "SR0_EXT_STAT": 4.0,
+   "SR0_RC_CHAN": 4.0,
+   "SR0_RAW_CTRL": 4.0,
+   "SR0_POSITION": 4.0,
+   "SR0_EXTRA1": 4.0,
+   "SR0_EXTRA2": 4.0,
+   "SR0_EXTRA3": 4.0,
+   "SR0_PARAMS": 10.0,
+   "SR0_ADSB": 5.0,
+   "SR1_RAW_SENS": 4.0,
+   "SR1_EXT_STAT": 4.0,
+   "SR1_RC_CHAN": 4.0,
+   "SR1_RAW_CTRL": 4.0,
+   "SR1_POSITION": 4.0,
+   "SR1_EXTRA1": 4.0,
+   "SR1_EXTRA2": 4.0,
+   "SR1_EXTRA3": 4.0,
+   "SR1_PARAMS": 10.0,
+   "SR1_ADSB": 5.0,
+   "SR2_RAW_SENS": 1.0,
+   "SR2_EXT_STAT": 1.0,
+   "SR2_RC_CHAN": 1.0,
+   "SR2_RAW_CTRL": 1.0,
+   "SR2_POSITION": 1.0,
+   "SR2_EXTRA1": 1.0,
+   "SR2_EXTRA2": 1.0,
+   "SR2_EXTRA3": 1.0,
+   "SR2_PARAMS": 10.0,
+   "SR2_ADSB": 5.0,
+   "SR3_RAW_SENS": 1.0,
+   "SR3_EXT_STAT": 1.0,
+   "SR3_RC_CHAN": 1.0,
+   "SR3_RAW_CTRL": 1.0,
+   "SR3_POSITION": 1.0,
+   "SR3_EXTRA1": 1.0,
+   "SR3_EXTRA2": 1.0,
+   "SR3_EXTRA3": 1.0,
+   "SR3_PARAMS": 10.0,
+   "SR3_ADSB": 5.0,
+   "INS_PRODUCT_ID": 0.0,
+   "INS_GYROFFS_X": -0.07990042120218277,
+   "INS_GYROFFS_Y": -0.005997729022055864,
+   "INS_GYROFFS_Z": 0.00634012371301651,
+   "INS_GYR2OFFS_X": 0.0170903280377388,
+   "INS_GYR2OFFS_Y": 0.012941292487084866,
+   "INS_GYR2OFFS_Z": 0.006737963296473026,
+   "INS_GYR3OFFS_X": 0.0,
+   "INS_GYR3OFFS_Y": 0.0,
+   "INS_GYR3OFFS_Z": 0.0,
+   "INS_ACCSCAL_X": 0.999653160572052,
+   "INS_ACCSCAL_Y": 0.9025073051452637,
+   "INS_ACCSCAL_Z": 1.0012799501419067,
+   "INS_ACCOFFS_X": -0.03169693425297737,
+   "INS_ACCOFFS_Y": 2.4852089881896973,
+   "INS_ACCOFFS_Z": -0.29318252205848694,
+   "INS_ACC2SCAL_X": 0.9992037415504456,
+   "INS_ACC2SCAL_Y": 1.0004595518112183,
+   "INS_ACC2SCAL_Z": 0.9905006885528564,
+   "INS_ACC2OFFS_X": 0.04508588835597038,
+   "INS_ACC2OFFS_Y": 0.24372582137584686,
+   "INS_ACC2OFFS_Z": 0.07323608547449112,
+   "INS_ACC3SCAL_X": 0.0,
+   "INS_ACC3SCAL_Y": 0.0,
+   "INS_ACC3SCAL_Z": 0.0,
+   "INS_ACC3OFFS_X": 0.0,
+   "INS_ACC3OFFS_Y": 0.0,
+   "INS_ACC3OFFS_Z": 0.0,
+   "INS_GYRO_FILTER": 20.0,
+   "INS_ACCEL_FILTER": 20.0,
+   "INS_USE": 1.0,
+   "INS_USE2": 1.0,
+   "INS_USE3": 0.0,
+   "INS_STILL_THRESH": 0.10000000149011612,
+   "INS_GYR_CAL": 1.0,
+   "INS_TRIM_OPTION": 1.0,
+   "INS_ACC_BODYFIX": 2.0,
+   "INS_POS1_X": 0.0,
+   "INS_POS1_Y": 0.0,
+   "INS_POS1_Z": 0.0,
+   "INS_POS2_X": 0.0,
+   "INS_POS2_Y": 0.0,
+   "INS_POS2_Z": 0.0,
+   "INS_POS3_X": 0.0,
+   "INS_POS3_Y": 0.0,
+   "INS_POS3_Z": 0.0,
+   "INS_GYR_ID": 2164234.0,
+   "INS_GYR2_ID": 2360330.0,
+   "INS_GYR3_ID": 0.0,
+   "INS_ACC_ID": 1246730.0,
+   "INS_ACC2_ID": 1442826.0,
+   "INS_ACC3_ID": 0.0,
+   "INS_FAST_SAMPLE": 3.0,
+   "INS_NOTCH_ENABLE": 0.0,
+   "AHRS_GPS_GAIN": 1.0,
+   "AHRS_GPS_USE": 1.0,
+   "AHRS_YAW_P": 0.20000000298023224,
+   "AHRS_RP_P": 0.20000000298023224,
+   "AHRS_WIND_MAX": 0.0,
+   "AHRS_TRIM_X": 0.04817604646086693,
+   "AHRS_TRIM_Y": -0.0030614794231951237,
+   "AHRS_TRIM_Z": 0.0,
+   "AHRS_ORIENTATION": 8.0,
+   "AHRS_COMP_BETA": 0.10000000149011612,
+   "AHRS_GPS_MINSATS": 6.0,
+   "AHRS_EKF_TYPE": 2.0,
+   "ARSPD_TYPE": 0.0,
+   "NAVL1_PERIOD": 20.0,
+   "NAVL1_DAMPING": 0.75,
+   "NAVL1_XTRACK_I": 0.019999999552965164,
+   "NAVL1_LIM_BANK": 0.0,
+   "TECS_CLMB_MAX": 5.0,
+   "TECS_SINK_MIN": 2.0,
+   "TECS_TIME_CONST": 5.0,
+   "TECS_THR_DAMP": 0.5,
+   "TECS_INTEG_GAIN": 0.10000000149011612,
+   "TECS_VERT_ACC": 7.0,
+   "TECS_HGT_OMEGA": 3.0,
+   "TECS_SPD_OMEGA": 2.0,
+   "TECS_RLL2THR": 10.0,
+   "TECS_SPDWEIGHT": 1.0,
+   "TECS_PTCH_DAMP": 0.0,
+   "TECS_SINK_MAX": 5.0,
+   "TECS_LAND_ARSPD": -1.0,
+   "TECS_LAND_THR": -1.0,
+   "TECS_LAND_SPDWGT": -1.0,
+   "TECS_PITCH_MAX": 0.0,
+   "TECS_PITCH_MIN": 0.0,
+   "TECS_LAND_SINK": 0.25,
+   "TECS_LAND_TCONST": 2.0,
+   "TECS_LAND_DAMP": 0.5,
+   "TECS_LAND_PMAX": 10.0,
+   "TECS_APPR_SMAX": 0.0,
+   "TECS_LAND_SRC": 0.0,
+   "TECS_LAND_TDAMP": 0.0,
+   "TECS_LAND_IGAIN": 0.0,
+   "TECS_TKOFF_IGAIN": 0.0,
+   "TECS_LAND_PDAMP": 0.0,
+   "TECS_SYNAIRSPEED": 0.0,
+   "MNT_DEFLT_MODE": 3.0,
+   "MNT_RETRACT_X": 0.0,
+   "MNT_RETRACT_Y": 0.0,
+   "MNT_RETRACT_Z": 0.0,
+   "MNT_NEUTRAL_X": 0.0,
+   "MNT_NEUTRAL_Y": 0.0,
+   "MNT_NEUTRAL_Z": 0.0,
+   "MNT_STAB_ROLL": 0.0,
+   "MNT_STAB_TILT": 0.0,
+   "MNT_STAB_PAN": 0.0,
+   "MNT_RC_IN_ROLL": 0.0,
+   "MNT_ANGMIN_ROL": -4500.0,
+   "MNT_ANGMAX_ROL": 4500.0,
+   "MNT_RC_IN_TILT": 0.0,
+   "MNT_ANGMIN_TIL": -4500.0,
+   "MNT_ANGMAX_TIL": 4500.0,
+   "MNT_RC_IN_PAN": 0.0,
+   "MNT_ANGMIN_PAN": -4500.0,
+   "MNT_ANGMAX_PAN": 4500.0,
+   "MNT_JSTICK_SPD": 0.0,
+   "MNT_LEAD_RLL": 0.0,
+   "MNT_LEAD_PTCH": 0.0,
+   "MNT_TYPE": 0.0,
+   "LOG_BACKEND_TYPE": 1.0,
+   "LOG_FILE_BUFSIZE": 16.0,
+   "LOG_DISARMED": 0.0,
+   "LOG_REPLAY": 0.0,
+   "LOG_FILE_DSRMROT": 0.0,
+   "BATT_MONITOR": 4.0,
+   "BATT_VOLT_PIN": 3.0,
+   "BATT_CURR_PIN": 2.0,
+   "BATT_VOLT_MULT": 10.220000267028809,
+   "BATT_AMP_PERVOLT": 22.0,
+   "BATT_AMP_OFFSET": -0.05299999937415123,
+   "BATT_CAPACITY": 3300.0,
+   "BATT_WATT_MAX": 0.0,
+   "BATT_SERIAL_NUM": -1.0,
+   "BATT2_MONITOR": 0.0,
+   "BATT2_VOLT_PIN": 2.0,
+   "BATT2_CURR_PIN": 3.0,
+   "BATT2_VOLT_MULT": 10.100000381469727,
+   "BATT2_AMP_PERVOL": 17.0,
+   "BATT2_AMP_OFFSET": 0.0,
+   "BATT2_CAPACITY": 3300.0,
+   "BATT2_WATT_MAX": 0.0,
+   "BATT2_SERIAL_NUM": -1.0,
+   "BATT_LOW_TIMER": 10.0,
+   "BATT_LOW_TYPE": 0.0,
+   "BRD_PWM_COUNT": 6.0,
+   "BRD_SER1_RTSCTS": 2.0,
+   "BRD_SER2_RTSCTS": 2.0,
+   "BRD_SAFETYENABLE": 1.0,
+   "BRD_SBUS_OUT": 0.0,
+   "BRD_SERIAL_NUM": 0.0,
+   "BRD_SAFETY_MASK": 0.0,
+   "BRD_TYPE": 4.0,
+   "CAN_P1_DRIVER": 0.0,
+   "CAN_P2_DRIVER": 0.0,
+   "CAN_D1_PROTOCOL": 1.0,
+   "CAN_D2_PROTOCOL": 1.0,
+   "AFS_ENABLE": 0.0,
+   "FLOW_ENABLE": 0.0,
+   "FLOW_FXSCALER": 0.0,
+   "FLOW_FYSCALER": 0.0,
+   "FLOW_ORIENT_YAW": 0.0,
+   "FLOW_POS_X": 0.0,
+   "FLOW_POS_Y": 0.0,
+   "FLOW_POS_Z": 0.0,
+   "FLOW_ADDR": 0.0,
+   "MIS_TOTAL": 12.0,
+   "MIS_RESTART": 0.0,
+   "MIS_OPTIONS": 0.0,
+   "RALLY_TOTAL": 0.0,
+   "RALLY_LIMIT_KM": 5.0,
+   "RALLY_INCL_HOME": 0.0,
+   "EK2_ENABLE": 1.0,
+   "EK2_GPS_TYPE": 0.0,
+   "EK2_VELNE_M_NSE": 0.5,
+   "EK2_VELD_M_NSE": 0.699999988079071,
+   "EK2_VEL_I_GATE": 500.0,
+   "EK2_POSNE_M_NSE": 1.0,
+   "EK2_POS_I_GATE": 500.0,
+   "EK2_GLITCH_RAD": 25.0,
+   "EK2_GPS_DELAY": 220.0,
+   "EK2_ALT_SOURCE": 0.0,
+   "EK2_ALT_M_NSE": 3.0,
+   "EK2_HGT_I_GATE": 500.0,
+   "EK2_HGT_DELAY": 60.0,
+   "EK2_MAG_M_NSE": 0.05000000074505806,
+   "EK2_MAG_CAL": 0.0,
+   "EK2_MAG_I_GATE": 300.0,
+   "EK2_EAS_M_NSE": 1.399999976158142,
+   "EK2_EAS_I_GATE": 400.0,
+   "EK2_RNG_M_NSE": 0.5,
+   "EK2_RNG_I_GATE": 500.0,
+   "EK2_MAX_FLOW": 2.5,
+   "EK2_FLOW_M_NSE": 0.25,
+   "EK2_FLOW_I_GATE": 300.0,
+   "EK2_FLOW_DELAY": 10.0,
+   "EK2_GYRO_P_NSE": 0.029999999329447746,
+   "EK2_ACC_P_NSE": 0.6000000238418579,
+   "EK2_GBIAS_P_NSE": 9.999999747378752e-05,
+   "EK2_GSCL_P_NSE": 0.0005000000237487257,
+   "EK2_ABIAS_P_NSE": 0.004999999888241291,
+   "EK2_WIND_P_NSE": 0.10000000149011612,
+   "EK2_WIND_PSCALE": 0.5,
+   "EK2_GPS_CHECK": 31.0,
+   "EK2_IMU_MASK": 3.0,
+   "EK2_CHECK_SCALE": 150.0,
+   "EK2_NOAID_M_NSE": 10.0,
+   "EK2_LOG_MASK": 1.0,
+   "EK2_YAW_M_NSE": 0.5,
+   "EK2_YAW_I_GATE": 300.0,
+   "EK2_TAU_OUTPUT": 25.0,
+   "EK2_MAGE_P_NSE": 0.0010000000474974513,
+   "EK2_MAGB_P_NSE": 9.999999747378752e-05,
+   "EK2_RNG_USE_HGT": -1.0,
+   "EK2_TERR_GRAD": 0.10000000149011612,
+   "EK2_BCN_M_NSE": 1.0,
+   "EK2_BCN_I_GTE": 500.0,
+   "EK2_BCN_DELAY": 50.0,
+   "EK2_RNG_USE_SPD": 2.0,
+   "EK2_MAG_MASK": 0.0,
+   "EK2_OGN_HGT_MASK": 0.0,
+   "EK3_ENABLE": 0.0,
+   "RPM_TYPE": 0.0,
+   "RPM_SCALING": 1.0,
+   "RPM_MAX": 100000.0,
+   "RPM_MIN": 10.0,
+   "RPM_MIN_QUAL": 0.5,
+   "RPM_PIN": 54.0,
+   "RPM2_TYPE": 0.0,
+   "RPM2_SCALING": 1.0,
+   "RPM2_PIN": -1.0,
+   "RSSI_TYPE": 1.0,
+   "RSSI_ANA_PIN": 11.0,
+   "RSSI_PIN_LOW": 0.0,
+   "RSSI_PIN_HIGH": 3.299999952316284,
+   "RSSI_CHANNEL": 0.0,
+   "RSSI_CHAN_LOW": 1000.0,
+   "RSSI_CHAN_HIGH": 2000.0,
+   "NTF_LED_BRIGHT": 3.0,
+   "NTF_BUZZ_ENABLE": 1.0,
+   "NTF_LED_OVERRIDE": 0.0,
+   "NTF_DISPLAY_TYPE": 0.0,
+   "NTF_OREO_THEME": 0.0,
+   "BTN_ENABLE": 0.0,
+   "ICE_ENABLE": 0.0,
+   "SYSID_ENFORCE": 0.0,
+   "STAT_BOOTCNT": 23.0,
+   "STAT_FLTTIME": 2907.0,
+   "STAT_RUNTIME": 16882.0,
+   "STAT_RESET": -504921600.0,
+   "SERVO1_MIN": 1000.0,
+   "SERVO1_MAX": 2000.0,
+   "SERVO1_TRIM": 1557.0,
+   "SERVO1_REVERSED": 1.0,
+   "SERVO1_FUNCTION": 4.0,
+   "SERVO2_MIN": 1000.0,
+   "SERVO2_MAX": 2000.0,
+   "SERVO2_TRIM": 1401.0,
+   "SERVO2_REVERSED": 1.0,
+   "SERVO2_FUNCTION": 19.0,
+   "SERVO3_MIN": 1100.0,
+   "SERVO3_MAX": 1900.0,
+   "SERVO3_TRIM": 1100.0,
+   "SERVO3_REVERSED": 0.0,
+   "SERVO3_FUNCTION": 70.0,
+   "SERVO4_MIN": 1100.0,
+   "SERVO4_MAX": 1900.0,
+   "SERVO4_TRIM": 1200.0,
+   "SERVO4_REVERSED": 1.0,
+   "SERVO4_FUNCTION": 21.0,
+   "SERVO5_MIN": 1100.0,
+   "SERVO5_MAX": 1650.0,
+   "SERVO5_TRIM": 1650.0,
+   "SERVO5_REVERSED": 1.0,
+   "SERVO5_FUNCTION": 2.0,
+   "SERVO6_MIN": 1100.0,
+   "SERVO6_MAX": 1900.0,
+   "SERVO6_TRIM": 1579.0,
+   "SERVO6_REVERSED": 0.0,
+   "SERVO6_FUNCTION": 19.0,
+   "SERVO7_MIN": 1100.0,
+   "SERVO7_MAX": 1900.0,
+   "SERVO7_TRIM": 1500.0,
+   "SERVO7_REVERSED": 0.0,
+   "SERVO7_FUNCTION": 0.0,
+   "SERVO8_MIN": 1100.0,
+   "SERVO8_MAX": 1900.0,
+   "SERVO8_TRIM": 1500.0,
+   "SERVO8_REVERSED": 0.0,
+   "SERVO8_FUNCTION": 0.0,
+   "SERVO9_MIN": 1100.0,
+   "SERVO9_MAX": 1900.0,
+   "SERVO9_TRIM": 1500.0,
+   "SERVO9_REVERSED": 0.0,
+   "SERVO9_FUNCTION": 0.0,
+   "SERVO10_MIN": 1100.0,
+   "SERVO10_MAX": 1900.0,
+   "SERVO10_TRIM": 1500.0,
+   "SERVO10_REVERSED": 0.0,
+   "SERVO10_FUNCTION": 0.0,
+   "SERVO11_MIN": 1100.0,
+   "SERVO11_MAX": 1900.0,
+   "SERVO11_TRIM": 1500.0,
+   "SERVO11_REVERSED": 0.0,
+   "SERVO11_FUNCTION": 0.0,
+   "SERVO12_MIN": 1100.0,
+   "SERVO12_MAX": 1900.0,
+   "SERVO12_TRIM": 1500.0,
+   "SERVO12_REVERSED": 0.0,
+   "SERVO12_FUNCTION": 0.0,
+   "SERVO13_MIN": 1100.0,
+   "SERVO13_MAX": 1900.0,
+   "SERVO13_TRIM": 1500.0,
+   "SERVO13_REVERSED": 0.0,
+   "SERVO13_FUNCTION": 0.0,
+   "SERVO14_MIN": 1100.0,
+   "SERVO14_MAX": 1900.0,
+   "SERVO14_TRIM": 1500.0,
+   "SERVO14_REVERSED": 0.0,
+   "SERVO14_FUNCTION": 0.0,
+   "SERVO15_MIN": 1100.0,
+   "SERVO15_MAX": 1900.0,
+   "SERVO15_TRIM": 1500.0,
+   "SERVO15_REVERSED": 0.0,
+   "SERVO15_FUNCTION": 0.0,
+   "SERVO16_MIN": 1100.0,
+   "SERVO16_MAX": 1900.0,
+   "SERVO16_TRIM": 1500.0,
+   "SERVO16_REVERSED": 0.0,
+   "SERVO16_FUNCTION": 0.0,
+   "SERVO_AUTO_TRIM": 1.0,
+   "SERVO_RATE": 50.0,
+   "RC1_MIN": 968.0,
+   "RC1_TRIM": 1511.0,
+   "RC1_MAX": 2047.0,
+   "RC1_REVERSED": 1.0,
+   "RC1_DZ": 30.0,
+   "RC2_MIN": 970.0,
+   "RC2_TRIM": 1511.0,
+   "RC2_MAX": 2050.0,
+   "RC2_REVERSED": 1.0,
+   "RC2_DZ": 30.0,
+   "RC3_MIN": 968.0,
+   "RC3_TRIM": 968.0,
+   "RC3_MAX": 2036.0,
+   "RC3_REVERSED": 0.0,
+   "RC3_DZ": 30.0,
+   "RC4_MIN": 1002.0,
+   "RC4_TRIM": 1017.0,
+   "RC4_MAX": 2060.0,
+   "RC4_REVERSED": 1.0,
+   "RC4_DZ": 30.0,
+   "RC5_MIN": 1100.0,
+   "RC5_TRIM": 1500.0,
+   "RC5_MAX": 1900.0,
+   "RC5_REVERSED": 0.0,
+   "RC5_DZ": 0.0,
+   "RC6_MIN": 1100.0,
+   "RC6_TRIM": 1500.0,
+   "RC6_MAX": 1900.0,
+   "RC6_REVERSED": 0.0,
+   "RC6_DZ": 0.0,
+   "RC7_MIN": 1100.0,
+   "RC7_TRIM": 1500.0,
+   "RC7_MAX": 1900.0,
+   "RC7_REVERSED": 0.0,
+   "RC7_DZ": 0.0,
+   "RC8_MIN": 1100.0,
+   "RC8_TRIM": 1500.0,
+   "RC8_MAX": 1900.0,
+   "RC8_REVERSED": 0.0,
+   "RC8_DZ": 0.0,
+   "RC9_MIN": 1100.0,
+   "RC9_TRIM": 1500.0,
+   "RC9_MAX": 1900.0,
+   "RC9_REVERSED": 0.0,
+   "RC9_DZ": 0.0,
+   "RC10_MIN": 1100.0,
+   "RC10_TRIM": 1500.0,
+   "RC10_MAX": 1900.0,
+   "RC10_REVERSED": 0.0,
+   "RC10_DZ": 0.0,
+   "RC11_MIN": 1100.0,
+   "RC11_TRIM": 1500.0,
+   "RC11_MAX": 1900.0,
+   "RC11_REVERSED": 0.0,
+   "RC11_DZ": 0.0,
+   "RC12_MIN": 1100.0,
+   "RC12_TRIM": 1500.0,
+   "RC12_MAX": 1900.0,
+   "RC12_REVERSED": 0.0,
+   "RC12_DZ": 0.0,
+   "RC13_MIN": 1100.0,
+   "RC13_TRIM": 1500.0,
+   "RC13_MAX": 1900.0,
+   "RC13_REVERSED": 0.0,
+   "RC13_DZ": 0.0,
+   "RC14_MIN": 1100.0,
+   "RC14_TRIM": 1500.0,
+   "RC14_MAX": 1900.0,
+   "RC14_REVERSED": 0.0,
+   "RC14_DZ": 0.0,
+   "RC15_MIN": 1100.0,
+   "RC15_TRIM": 1500.0,
+   "RC15_MAX": 1900.0,
+   "RC15_REVERSED": 0.0,
+   "RC15_DZ": 0.0,
+   "RC16_MIN": 1100.0,
+   "RC16_TRIM": 1500.0,
+   "RC16_MAX": 1900.0,
+   "RC16_REVERSED": 0.0,
+   "RC16_DZ": 0.0,
+   "SOAR_ENABLE": 0.0,
+   "RUDD_DT_GAIN": 10.0,
+   "MANUAL_RCMASK": 0.0,
+   "HOME_RESET_ALT": 0.0,
+   "LAND_SLOPE_RCALC": 2.0,
+   "LAND_ABORT_DEG": 0.0,
+   "LAND_PITCH_CD": 0.0,
+   "LAND_FLARE_ALT": 3.0,
+   "LAND_FLARE_SEC": 2.0,
+   "LAND_PF_ALT": 10.0,
+   "LAND_PF_SEC": 6.0,
+   "LAND_PF_ARSPD": 0.0,
+   "LAND_THR_SLEW": 0.0,
+   "LAND_DISARMDELAY": 20.0,
+   "LAND_THEN_NEUTRL": 0.0,
+   "LAND_ABORT_THR": 0.0,
+   "LAND_FLAP_PERCNT": 0.0,
+   "LAND_TYPE": 0.0,
+   "LAND_DS_V_FWD": 1.0,
+   "LAND_DS_SLOPE_A": 1.0,
+   "LAND_DS_SLOPE_B": 1.0,
+   "LAND_DS_APP_EXT": 50.0,
+   "LAND_DS_V_DWN": 2.0,
+   "LAND_DS_SLEW_SPD": 0.5,
+   "LAND_DS_ELEV_PWM": 1500.0,
+   "LAND_DS_ARSP_MAX": 15.0,
+   "LAND_DS_ARSP_MIN": 10.0,
+   "LAND_DS_L1": 30.0,
+   "LAND_DS_L1_I": 0.0,
+   "LAND_DS_YAW_LIM": 10.0,
+   "LAND_DS_L1_TCON": 0.4000000059604645,
+   "LAND_DS_P": 0.0,
+   "LAND_DS_I": 0.0,
+   "LAND_DS_D": 0.0,
+   "LAND_DS_IMAX": 0.0,
+   "LAND_DS_ABORTALT": 0.0,
+   "LAND_DS_AIL_SCL": 1.0
+  },
+  "records": {
+   "FORMAT_VERSION": {
+    "value": 13.0,
+    "first_value": 13.0,
+    "time_us": 81718843,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SYSID_SW_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81718863,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SYSID_THISMAV": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81718883,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SYSID_MYGCS": {
+    "value": 255.0,
+    "first_value": 255.0,
+    "time_us": 81718903,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL0_BAUD": {
+    "value": 115.0,
+    "first_value": 115.0,
+    "time_us": 81718925,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL0_PROTOCOL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81718995,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL1_PROTOCOL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81719029,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL1_BAUD": {
+    "value": 57.0,
+    "first_value": 57.0,
+    "time_us": 81719054,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL2_PROTOCOL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81719083,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL2_BAUD": {
+    "value": 57.0,
+    "first_value": 57.0,
+    "time_us": 81719110,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL3_PROTOCOL": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81719140,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL3_BAUD": {
+    "value": 38.0,
+    "first_value": 38.0,
+    "time_us": 81719168,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL4_PROTOCOL": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81719200,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL4_BAUD": {
+    "value": 38.0,
+    "first_value": 38.0,
+    "time_us": 81719299,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL5_PROTOCOL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81719334,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERIAL5_BAUD": {
+    "value": 921600.0,
+    "first_value": 921600.0,
+    "time_us": 81719386,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AUTOTUNE_LEVEL": {
+    "value": 6.0,
+    "first_value": 6.0,
+    "time_us": 81719413,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TELEM_DELAY": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81719434,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GCS_PID_MASK": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81719454,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "KFF_RDDRMIX": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 81719601,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "KFF_THR2PTCH": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81719621,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STAB_PITCH_DOWN": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81719640,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GLIDE_SLOPE_MIN": {
+    "value": 15.0,
+    "first_value": 15.0,
+    "time_us": 81719660,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GLIDE_SLOPE_THR": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81719680,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STICK_MIXING": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81719701,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AUTO_FBW_STEER": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81719721,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_THR_MINSPD": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81719832,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_THR_MINACC": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81719851,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_THR_DELAY": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81719872,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_TDRAG_ELEV": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81719893,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_TDRAG_SPD1": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81719913,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_ROTATE_SPD": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81719932,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_THR_SLEW": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81719953,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_PLIM_SEC": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81720018,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_FLAP_PCNT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720047,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FBWA_TDRAG_CHAN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720067,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LEVEL_ROLL_LIMIT": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81720088,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "USE_REV_THRUST": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81720108,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NAV_CONTROLLER": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81720129,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ALT_CTRL_ALG": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720149,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ALT_OFFSET": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720169,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "WP_RADIUS": {
+    "value": 90.0,
+    "first_value": 90.0,
+    "time_us": 81720189,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "WP_MAX_RADIUS": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720208,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "WP_LOITER_RAD": {
+    "value": 60.0,
+    "first_value": 60.0,
+    "time_us": 81720300,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RTL_RADIUS": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720319,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FENCE_ACTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720340,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FENCE_TOTAL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720361,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FENCE_CHANNEL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720427,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FENCE_MINALT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720446,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FENCE_MAXALT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720596,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FENCE_RETALT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720616,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FENCE_AUTOENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720636,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FENCE_RET_RALLY": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720657,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STALL_PREVENTION": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81720678,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ARSPD_FBW_MIN": {
+    "value": 9.0,
+    "first_value": 9.0,
+    "time_us": 81720698,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ARSPD_FBW_MAX": {
+    "value": 22.0,
+    "first_value": 22.0,
+    "time_us": 81720717,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FBWB_ELEV_REV": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720738,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TERRAIN_FOLLOW": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720850,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TERRAIN_LOOKAHD": {
+    "value": 2000.0,
+    "first_value": 2000.0,
+    "time_us": 81720869,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FBWB_CLIMB_RATE": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81720890,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "THR_MIN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720911,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "THR_MAX": {
+    "value": 100.0,
+    "first_value": 100.0,
+    "time_us": 81720931,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TKOFF_THR_MAX": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81720952,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "THR_SLEWRATE": {
+    "value": 100.0,
+    "first_value": 100.0,
+    "time_us": 81720972,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLAP_SLEWRATE": {
+    "value": 75.0,
+    "first_value": 75.0,
+    "time_us": 81720993,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "THR_SUPP_MAN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721057,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "THR_PASS_STAB": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721086,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "THR_FAILSAFE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81721106,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "THR_FS_VALUE": {
+    "value": 950.0,
+    "first_value": 950.0,
+    "time_us": 81721126,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TRIM_THROTTLE": {
+    "value": 45.0,
+    "first_value": 45.0,
+    "time_us": 81721147,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "THROTTLE_NUDGE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81721168,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FS_SHORT_ACTN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721188,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FS_SHORT_TIMEOUT": {
+    "value": 1.5,
+    "first_value": 1.5,
+    "time_us": 81721208,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FS_LONG_ACTN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721300,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FS_LONG_TIMEOUT": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81721319,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FS_BATT_VOLTAGE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721339,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FS_BATT_MAH": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721359,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FS_GCS_ENABL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721382,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLTMODE_CH": {
+    "value": 8.0,
+    "first_value": 8.0,
+    "time_us": 81721403,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLTMODE1": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81721547,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLTMODE2": {
+    "value": 11.0,
+    "first_value": 11.0,
+    "time_us": 81721568,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLTMODE3": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81721589,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLTMODE4": {
+    "value": 8.0,
+    "first_value": 8.0,
+    "time_us": 81721609,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLTMODE5": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81721630,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLTMODE6": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721650,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INITIAL_MODE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721671,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LIM_ROLL_CD": {
+    "value": 6000.0,
+    "first_value": 6000.0,
+    "time_us": 81721781,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LIM_PITCH_MAX": {
+    "value": 3000.0,
+    "first_value": 3000.0,
+    "time_us": 81721801,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LIM_PITCH_MIN": {
+    "value": -3000.0,
+    "first_value": -3000.0,
+    "time_us": 81721821,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ACRO_ROLL_RATE": {
+    "value": 180.0,
+    "first_value": 180.0,
+    "time_us": 81721841,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ACRO_PITCH_RATE": {
+    "value": 180.0,
+    "first_value": 180.0,
+    "time_us": 81721860,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ACRO_LOCKING": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721881,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GROUND_STEER_ALT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721901,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GROUND_STEER_DPS": {
+    "value": 90.0,
+    "first_value": 90.0,
+    "time_us": 81721920,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TRIM_AUTO": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721941,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MIXING_GAIN": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 81721961,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RUDDER_ONLY": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81721981,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MIXING_OFFSET": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722001,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "DSPOILR_RUD_RATE": {
+    "value": 100.0,
+    "first_value": 100.0,
+    "time_us": 81722029,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SYS_NUM_RESETS": {
+    "value": 23.0,
+    "first_value": 23.0,
+    "time_us": 81722048,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LOG_BITMASK": {
+    "value": 65535.0,
+    "first_value": 65535.0,
+    "time_us": 81722068,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RST_SWITCH_CH": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722155,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RST_MISSION_CH": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722245,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TRIM_ARSPD_CM": {
+    "value": 1200.0,
+    "first_value": 1200.0,
+    "time_us": 81722265,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SCALING_SPEED": {
+    "value": 15.0,
+    "first_value": 15.0,
+    "time_us": 81722285,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MIN_GNDSPD_CM": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722304,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TRIM_PITCH_CD": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722324,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ALT_HOLD_RTL": {
+    "value": 10000.0,
+    "first_value": 10000.0,
+    "time_us": 81722344,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ALT_HOLD_FBWCM": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722363,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MAG_ENABLE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81722387,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLAP_IN_CHANNEL": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81722588,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLAP_1_PERCNT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722609,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLAP_1_SPEED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722629,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLAP_2_PERCNT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722650,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLAP_2_SPEED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722671,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INVERTEDFLT_CH": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722692,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "HIL_MODE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722712,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "HIL_SERVOS": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722733,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "HIL_ERR_LIMIT": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81722843,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RTL_AUTOLAND": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81722864,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CRASH_ACC_THRESH": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722885,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CRASH_DETECT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81722905,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GND_ABS_PRESS": {
+    "value": 94144.53125,
+    "first_value": 94144.53125,
+    "time_us": 81722928,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GND_TEMP": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81796662,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GND_ALT_OFFSET": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81796686,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GND_PRIMARY": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81796753,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GND_EXT_BUS": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81796781,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GND_ABS_PRESS2": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81796988,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GND_ABS_PRESS3": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81797016,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_TYPE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81797053,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_TYPE2": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81797079,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_NAVFILTER": {
+    "value": 8.0,
+    "first_value": 8.0,
+    "time_us": 81797105,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_AUTO_SWITCH": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81797229,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_MIN_DGPS": {
+    "value": 100.0,
+    "first_value": 100.0,
+    "time_us": 81797258,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_SBAS_MODE": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81797287,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_MIN_ELEV": {
+    "value": -100.0,
+    "first_value": -100.0,
+    "time_us": 81797318,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_INJECT_TO": {
+    "value": 127.0,
+    "first_value": 127.0,
+    "time_us": 81797416,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_SBP_LOGMASK": {
+    "value": -256.0,
+    "first_value": -256.0,
+    "time_us": 81797445,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_RAW_DATA": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81797478,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_GNSS_MODE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81797512,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_SAVE_CFG": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81797547,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_GNSS_MODE2": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81797582,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_AUTO_CONFIG": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81797688,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_RATE_MS": {
+    "value": 200.0,
+    "first_value": 200.0,
+    "time_us": 81797723,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_RATE_MS2": {
+    "value": 200.0,
+    "first_value": 200.0,
+    "time_us": 81797756,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_POS1_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81797799,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_POS1_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81797958,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_POS1_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798044,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_POS2_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798087,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_POS2_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798216,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_POS2_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798250,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_DELAY_MS": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798285,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_DELAY_MS2": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798321,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_BLEND_MASK": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81798363,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "GPS_BLEND_TC": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81798400,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_TRIGG_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798435,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_DURATION": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81798461,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_SERVO_ON": {
+    "value": 1300.0,
+    "first_value": 1300.0,
+    "time_us": 81798485,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_SERVO_OFF": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81798510,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_TRIGG_DIST": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798536,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_RELAY_ON": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81798565,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_MIN_INTERVAL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798663,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_MAX_ROLL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798690,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_FEEDBACK_PIN": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81798726,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAM_FEEDBACK_POL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81798759,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ARMING_REQUIRE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81798794,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ARMING_CHECK": {
+    "value": 8191.0,
+    "first_value": 8191.0,
+    "time_us": 81798911,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ARMING_ACCTHRESH": {
+    "value": 0.75,
+    "first_value": 0.75,
+    "time_us": 81798939,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ARMING_VOLT_MIN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798968,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ARMING_VOLT2_MIN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81798998,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ARMING_RUDDER": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81799094,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RELAY_PIN": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81799124,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RELAY_PIN2": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81799150,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RELAY_PIN3": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81799177,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RELAY_PIN4": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81799205,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RELAY_DEFAULT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81799234,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CHUTE_ENABLED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81799351,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CHUTE_CHAN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81799375,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81799400,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_PIN": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81799426,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_SCALING": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81799450,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_OFFSET": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81799602,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81799630,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_MIN_CM": {
+    "value": 20.0,
+    "first_value": 20.0,
+    "time_us": 81799657,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_MAX_CM": {
+    "value": 700.0,
+    "first_value": 700.0,
+    "time_us": 81799684,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_STOP_PIN": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81799716,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_SETTLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81799767,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_RMETRIC": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81799800,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_PWRRNG": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81799830,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_GNDCLEAR": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81799998,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_ADDR": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81800047,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_POS_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81800130,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_POS_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81800163,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_POS_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81800195,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_ORIENT": {
+    "value": 25.0,
+    "first_value": 25.0,
+    "time_us": 81800232,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81800271,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_PIN": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81800310,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_SCALING": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81800345,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_OFFSET": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81800379,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81800491,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_MIN_CM": {
+    "value": 20.0,
+    "first_value": 20.0,
+    "time_us": 81800528,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_MAX_CM": {
+    "value": 700.0,
+    "first_value": 700.0,
+    "time_us": 81800565,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_STOP_PIN": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81800609,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_SETTLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81800816,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_RMETRIC": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81800863,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_GNDCLEAR": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81800910,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_ADDR": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81801067,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_POS_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81801165,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_POS_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81801206,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_POS_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81801248,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND2_ORIENT": {
+    "value": 25.0,
+    "first_value": 25.0,
+    "time_us": 81801297,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RNGFND_LANDING": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81801331,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TERRAIN_ENABLE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81801356,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TERRAIN_SPACING": {
+    "value": 100.0,
+    "first_value": 100.0,
+    "time_us": 81801380,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ADSB_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81801443,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AVD_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81801591,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "Q_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81803313,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TUNE_PARAM": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81815554,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TUNE_CHAN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81815584,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TUNE_CHAN_MIN": {
+    "value": 1000.0,
+    "first_value": 1000.0,
+    "time_us": 81815617,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TUNE_CHAN_MAX": {
+    "value": 2000.0,
+    "first_value": 2000.0,
+    "time_us": 81815646,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TUNE_SELECTOR": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81815679,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TUNE_RANGE": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81815709,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TUNE_MODE_REVERT": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81815817,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TUNE_ERR_THRESH": {
+    "value": 0.15000000596046448,
+    "first_value": 0.15000000596046448,
+    "time_us": 81815848,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RLL2SRV_TCONST": {
+    "value": 0.44999998807907104,
+    "first_value": 0.44999998807907104,
+    "time_us": 81815980,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RLL2SRV_P": {
+    "value": 1.600000023841858,
+    "first_value": 1.600000023841858,
+    "time_us": 81816003,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RLL2SRV_D": {
+    "value": 0.05988609418272972,
+    "first_value": 0.05988609418272972,
+    "time_us": 81816036,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RLL2SRV_I": {
+    "value": 0.20000000298023224,
+    "first_value": 0.20000000298023224,
+    "time_us": 81816061,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RLL2SRV_RMAX": {
+    "value": 75.0,
+    "first_value": 75.0,
+    "time_us": 81816087,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RLL2SRV_IMAX": {
+    "value": 3000.0,
+    "first_value": 3000.0,
+    "time_us": 81816113,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RLL2SRV_FF": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81816145,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "PTCH2SRV_TCONST": {
+    "value": 0.44999998807907104,
+    "first_value": 0.44999998807907104,
+    "time_us": 81816307,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "PTCH2SRV_P": {
+    "value": 0.8809988498687744,
+    "first_value": 0.8809988498687744,
+    "time_us": 81816331,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "PTCH2SRV_D": {
+    "value": 0.0660749152302742,
+    "first_value": 0.0660749152302742,
+    "time_us": 81816355,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "PTCH2SRV_I": {
+    "value": 0.10000000149011612,
+    "first_value": 0.10000000149011612,
+    "time_us": 81816380,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "PTCH2SRV_RMAX_UP": {
+    "value": 75.0,
+    "first_value": 75.0,
+    "time_us": 81816415,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "PTCH2SRV_RMAX_DN": {
+    "value": 75.0,
+    "first_value": 75.0,
+    "time_us": 81816441,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "PTCH2SRV_RLL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81816567,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "PTCH2SRV_IMAX": {
+    "value": 3000.0,
+    "first_value": 3000.0,
+    "time_us": 81816595,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "PTCH2SRV_FF": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81816633,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "YAW2SRV_SLIP": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81816665,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "YAW2SRV_INT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81816688,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "YAW2SRV_DAMP": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81816713,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "YAW2SRV_RLL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81816738,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "YAW2SRV_IMAX": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81816901,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_TCONST": {
+    "value": 0.75,
+    "first_value": 0.75,
+    "time_us": 81816928,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_P": {
+    "value": 1.7999999523162842,
+    "first_value": 1.7999999523162842,
+    "time_us": 81817034,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_I": {
+    "value": 0.20000000298023224,
+    "first_value": 0.20000000298023224,
+    "time_us": 81817058,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_D": {
+    "value": 0.004999999888241291,
+    "first_value": 0.004999999888241291,
+    "time_us": 81817083,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_IMAX": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81817109,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_MINSPD": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81817136,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_FF": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81817167,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_DRTSPD": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81817395,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_DRTFCT": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81817423,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STEER2SRV_DRTMIN": {
+    "value": 4500.0,
+    "first_value": 4500.0,
+    "time_us": 81817453,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFS_X": {
+    "value": -58.51350402832031,
+    "first_value": -58.51350402832031,
+    "time_us": 81817483,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFS_Y": {
+    "value": 57.09157180786133,
+    "first_value": 57.09157180786133,
+    "time_us": 81817604,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFS_Z": {
+    "value": 90.30577087402344,
+    "first_value": 90.30577087402344,
+    "time_us": 81817628,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DEC": {
+    "value": 0.2061450481414795,
+    "first_value": 0.2061450481414795,
+    "time_us": 81817652,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_LEARN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81817679,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_USE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81817711,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_AUTODEC": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81817741,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOTCT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81817771,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOT_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81817806,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOT_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81817834,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOT_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81817867,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ORIENT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81817942,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_EXTERNAL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81818060,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFS2_X": {
+    "value": -171.87391662597656,
+    "first_value": -171.87391662597656,
+    "time_us": 81818096,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFS2_Y": {
+    "value": 546.2582397460938,
+    "first_value": 546.2582397460938,
+    "time_us": 81818126,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFS2_Z": {
+    "value": -565.5618286132812,
+    "first_value": -565.5618286132812,
+    "time_us": 81818157,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOT2_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81818193,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOT2_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81818354,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOT2_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81818389,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_PRIMARY": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81818425,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFS3_X": {
+    "value": -78.1209716796875,
+    "first_value": -78.1209716796875,
+    "time_us": 81818464,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFS3_Y": {
+    "value": 316.3206787109375,
+    "first_value": 316.3206787109375,
+    "time_us": 81818641,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFS3_Z": {
+    "value": -241.25311279296875,
+    "first_value": -241.25311279296875,
+    "time_us": 81818674,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOT3_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81818714,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOT3_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81818751,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_MOT3_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81818784,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DEV_ID": {
+    "value": 466441.0,
+    "first_value": 466441.0,
+    "time_us": 81818819,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DEV_ID2": {
+    "value": 460042.0,
+    "first_value": 460042.0,
+    "time_us": 81818853,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DEV_ID3": {
+    "value": 263178.0,
+    "first_value": 263178.0,
+    "time_us": 81818886,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_USE2": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81818974,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ORIENT2": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81819016,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_EXTERN2": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81819146,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_USE3": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81819189,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ORIENT3": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81819233,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_EXTERN3": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81819282,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DIA_X": {
+    "value": 1.0176981687545776,
+    "first_value": 1.0176981687545776,
+    "time_us": 81819468,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DIA_Y": {
+    "value": 0.9811005592346191,
+    "first_value": 0.9811005592346191,
+    "time_us": 81819507,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DIA_Z": {
+    "value": 1.139333963394165,
+    "first_value": 1.139333963394165,
+    "time_us": 81819546,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ODI_X": {
+    "value": -0.009979741647839546,
+    "first_value": -0.009979741647839546,
+    "time_us": 81819694,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ODI_Y": {
+    "value": 0.006699814926832914,
+    "first_value": 0.006699814926832914,
+    "time_us": 81819733,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ODI_Z": {
+    "value": 0.014479503035545349,
+    "first_value": 0.014479503035545349,
+    "time_us": 81819777,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DIA2_X": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81819853,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DIA2_Y": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81819894,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DIA2_Z": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81819935,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ODI2_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81820053,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ODI2_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81820167,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ODI2_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81820208,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DIA3_X": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81820264,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DIA3_Y": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81820310,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_DIA3_Z": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81820485,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ODI3_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81820541,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ODI3_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81820583,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_ODI3_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81820724,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_CAL_FIT": {
+    "value": 16.0,
+    "first_value": 16.0,
+    "time_us": 81820766,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_OFFS_MAX": {
+    "value": 850.0,
+    "first_value": 850.0,
+    "time_us": 81820857,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "COMPASS_TYPEMASK": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81820901,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SCHED_DEBUG": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81820940,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SCHED_LOOP_RATE": {
+    "value": 50.0,
+    "first_value": 50.0,
+    "time_us": 81820963,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RCMAP_ROLL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81821053,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RCMAP_PITCH": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81821079,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RCMAP_THROTTLE": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81821106,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RCMAP_YAW": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821208,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_RAW_SENS": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821235,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_EXT_STAT": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821258,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_RC_CHAN": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821282,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_RAW_CTRL": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821308,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_POSITION": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821338,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_EXTRA1": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821493,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_EXTRA2": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821524,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_EXTRA3": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821552,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_PARAMS": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81821580,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR0_ADSB": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81821609,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_RAW_SENS": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821733,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_EXT_STAT": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821757,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_RC_CHAN": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821781,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_RAW_CTRL": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821806,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_POSITION": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821835,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_EXTRA1": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821866,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_EXTRA2": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821893,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_EXTRA3": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81821920,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_PARAMS": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81821948,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR1_ADSB": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81821977,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_RAW_SENS": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81822005,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_EXT_STAT": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81822093,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_RC_CHAN": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81822187,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_RAW_CTRL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81822217,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_POSITION": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81822243,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_EXTRA1": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81822269,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_EXTRA2": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81822296,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_EXTRA3": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81822505,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_PARAMS": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81856007,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR2_ADSB": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81856055,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_RAW_SENS": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81856083,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_EXT_STAT": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81856107,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_RC_CHAN": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81856131,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_RAW_CTRL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81856296,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_POSITION": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81856322,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_EXTRA1": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81856349,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_EXTRA2": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81856376,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_EXTRA3": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81856416,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_PARAMS": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81856444,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SR3_ADSB": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81856516,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_PRODUCT_ID": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81856544,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYROFFS_X": {
+    "value": -0.07990042120218277,
+    "first_value": -0.07990042120218277,
+    "time_us": 81856575,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYROFFS_Y": {
+    "value": -0.005997729022055864,
+    "first_value": -0.005997729022055864,
+    "time_us": 81856600,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYROFFS_Z": {
+    "value": 0.00634012371301651,
+    "first_value": 0.00634012371301651,
+    "time_us": 81856624,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR2OFFS_X": {
+    "value": 0.0170903280377388,
+    "first_value": 0.0170903280377388,
+    "time_us": 81856652,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR2OFFS_Y": {
+    "value": 0.012941292487084866,
+    "first_value": 0.012941292487084866,
+    "time_us": 81856753,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR2OFFS_Z": {
+    "value": 0.006737963296473026,
+    "first_value": 0.006737963296473026,
+    "time_us": 81856778,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR3OFFS_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81856808,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR3OFFS_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81856834,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR3OFFS_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81856860,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACCSCAL_X": {
+    "value": 0.999653160572052,
+    "first_value": 0.999653160572052,
+    "time_us": 81856891,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACCSCAL_Y": {
+    "value": 0.9025073051452637,
+    "first_value": 0.9025073051452637,
+    "time_us": 81857120,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACCSCAL_Z": {
+    "value": 1.0012799501419067,
+    "first_value": 1.0012799501419067,
+    "time_us": 81857147,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACCOFFS_X": {
+    "value": -0.03169693425297737,
+    "first_value": -0.03169693425297737,
+    "time_us": 81857178,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACCOFFS_Y": {
+    "value": 2.4852089881896973,
+    "first_value": 2.4852089881896973,
+    "time_us": 81857206,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACCOFFS_Z": {
+    "value": -0.29318252205848694,
+    "first_value": -0.29318252205848694,
+    "time_us": 81857451,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC2SCAL_X": {
+    "value": 0.9992037415504456,
+    "first_value": 0.9992037415504456,
+    "time_us": 81857526,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC2SCAL_Y": {
+    "value": 1.0004595518112183,
+    "first_value": 1.0004595518112183,
+    "time_us": 81857555,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC2SCAL_Z": {
+    "value": 0.9905006885528564,
+    "first_value": 0.9905006885528564,
+    "time_us": 81857583,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC2OFFS_X": {
+    "value": 0.04508588835597038,
+    "first_value": 0.04508588835597038,
+    "time_us": 81857622,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC2OFFS_Y": {
+    "value": 0.24372582137584686,
+    "first_value": 0.24372582137584686,
+    "time_us": 81857650,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC2OFFS_Z": {
+    "value": 0.07323608547449112,
+    "first_value": 0.07323608547449112,
+    "time_us": 81857679,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC3SCAL_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81857715,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC3SCAL_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81857744,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC3SCAL_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81857848,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC3OFFS_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81857884,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC3OFFS_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81857915,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC3OFFS_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81857945,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYRO_FILTER": {
+    "value": 20.0,
+    "first_value": 20.0,
+    "time_us": 81858123,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACCEL_FILTER": {
+    "value": 20.0,
+    "first_value": 20.0,
+    "time_us": 81858163,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_USE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81858200,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_USE2": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81858237,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_USE3": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81858275,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_STILL_THRESH": {
+    "value": 0.10000000149011612,
+    "first_value": 0.10000000149011612,
+    "time_us": 81858455,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR_CAL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81858499,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_TRIM_OPTION": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81858606,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC_BODYFIX": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81858652,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_POS1_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81858698,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_POS1_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81858735,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_POS1_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81858771,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_POS2_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81858818,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_POS2_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81858932,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_POS2_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81858970,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_POS3_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81859034,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_POS3_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81859071,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_POS3_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81859245,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR_ID": {
+    "value": 2164234.0,
+    "first_value": 2164234.0,
+    "time_us": 81859283,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR2_ID": {
+    "value": 2360330.0,
+    "first_value": 2360330.0,
+    "time_us": 81859321,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_GYR3_ID": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81859364,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC_ID": {
+    "value": 1246730.0,
+    "first_value": 1246730.0,
+    "time_us": 81859497,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC2_ID": {
+    "value": 1442826.0,
+    "first_value": 1442826.0,
+    "time_us": 81859542,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_ACC3_ID": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81859627,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_FAST_SAMPLE": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81859677,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "INS_NOTCH_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81859803,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_GPS_GAIN": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81859842,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_GPS_USE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81859873,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_YAW_P": {
+    "value": 0.20000000298023224,
+    "first_value": 0.20000000298023224,
+    "time_us": 81859967,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_RP_P": {
+    "value": 0.20000000298023224,
+    "first_value": 0.20000000298023224,
+    "time_us": 81860014,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_WIND_MAX": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81860056,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_TRIM_X": {
+    "value": 0.04817604646086693,
+    "first_value": 0.04817604646086693,
+    "time_us": 81860087,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_TRIM_Y": {
+    "value": -0.0030614794231951237,
+    "first_value": -0.0030614794231951237,
+    "time_us": 81860246,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_TRIM_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81860273,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_ORIENTATION": {
+    "value": 8.0,
+    "first_value": 8.0,
+    "time_us": 81860304,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_COMP_BETA": {
+    "value": 0.10000000149011612,
+    "first_value": 0.10000000149011612,
+    "time_us": 81860332,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_GPS_MINSATS": {
+    "value": 6.0,
+    "first_value": 6.0,
+    "time_us": 81860365,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AHRS_EKF_TYPE": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81860402,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ARSPD_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81860571,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NAVL1_PERIOD": {
+    "value": 20.0,
+    "first_value": 20.0,
+    "time_us": 81860642,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NAVL1_DAMPING": {
+    "value": 0.75,
+    "first_value": 0.75,
+    "time_us": 81860665,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NAVL1_XTRACK_I": {
+    "value": 0.019999999552965164,
+    "first_value": 0.019999999552965164,
+    "time_us": 81860689,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NAVL1_LIM_BANK": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81860715,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_CLMB_MAX": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81860744,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_SINK_MIN": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81860768,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_TIME_CONST": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81860792,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_THR_DAMP": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 81860818,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_INTEG_GAIN": {
+    "value": 0.10000000149011612,
+    "first_value": 0.10000000149011612,
+    "time_us": 81860843,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_VERT_ACC": {
+    "value": 7.0,
+    "first_value": 7.0,
+    "time_us": 81860870,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_HGT_OMEGA": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81860971,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_SPD_OMEGA": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81861062,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_RLL2THR": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81861095,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_SPDWEIGHT": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81861256,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_PTCH_DAMP": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81861285,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_SINK_MAX": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81861316,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_ARSPD": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81861347,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_THR": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81861378,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_SPDWGT": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81861506,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_PITCH_MAX": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81861544,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_PITCH_MIN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81861584,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_SINK": {
+    "value": 0.25,
+    "first_value": 0.25,
+    "time_us": 81861622,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_TCONST": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81861708,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_DAMP": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 81861743,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_PMAX": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81861791,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_APPR_SMAX": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81861827,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_SRC": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81861864,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_TDAMP": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81861976,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_IGAIN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862018,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_TKOFF_IGAIN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862065,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_LAND_PDAMP": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862234,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "TECS_SYNAIRSPEED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862283,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_DEFLT_MODE": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81862325,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_RETRACT_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862352,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_RETRACT_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862376,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_RETRACT_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862548,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_NEUTRAL_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862576,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_NEUTRAL_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862601,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_NEUTRAL_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862626,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_STAB_ROLL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862659,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_STAB_TILT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862732,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_STAB_PAN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862761,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_RC_IN_ROLL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862792,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_ANGMIN_ROL": {
+    "value": -4500.0,
+    "first_value": -4500.0,
+    "time_us": 81862824,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_ANGMAX_ROL": {
+    "value": 4500.0,
+    "first_value": 4500.0,
+    "time_us": 81862853,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_RC_IN_TILT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81862886,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_ANGMIN_TIL": {
+    "value": -4500.0,
+    "first_value": -4500.0,
+    "time_us": 81862916,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_ANGMAX_TIL": {
+    "value": 4500.0,
+    "first_value": 4500.0,
+    "time_us": 81877447,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_RC_IN_PAN": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81877483,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_ANGMIN_PAN": {
+    "value": -4500.0,
+    "first_value": -4500.0,
+    "time_us": 81877515,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_ANGMAX_PAN": {
+    "value": 4500.0,
+    "first_value": 4500.0,
+    "time_us": 81877547,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_JSTICK_SPD": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81877590,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_LEAD_RLL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81877623,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_LEAD_PTCH": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81877658,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MNT_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81877773,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LOG_BACKEND_TYPE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81877806,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LOG_FILE_BUFSIZE": {
+    "value": 16.0,
+    "first_value": 16.0,
+    "time_us": 81877832,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LOG_DISARMED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81877859,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LOG_REPLAY": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81878016,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LOG_FILE_DSRMROT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81878059,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_MONITOR": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81878095,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_VOLT_PIN": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81878121,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_CURR_PIN": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81878148,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_VOLT_MULT": {
+    "value": 10.220000267028809,
+    "first_value": 10.220000267028809,
+    "time_us": 81878327,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_AMP_PERVOLT": {
+    "value": 22.0,
+    "first_value": 22.0,
+    "time_us": 81878353,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_AMP_OFFSET": {
+    "value": -0.05299999937415123,
+    "first_value": -0.05299999937415123,
+    "time_us": 81878380,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_CAPACITY": {
+    "value": 3300.0,
+    "first_value": 3300.0,
+    "time_us": 81878407,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_WATT_MAX": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81878481,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_SERIAL_NUM": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81878510,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT2_MONITOR": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81878543,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT2_VOLT_PIN": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81878577,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT2_CURR_PIN": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81878616,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT2_VOLT_MULT": {
+    "value": 10.100000381469727,
+    "first_value": 10.100000381469727,
+    "time_us": 81878647,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT2_AMP_PERVOL": {
+    "value": 17.0,
+    "first_value": 17.0,
+    "time_us": 81878679,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT2_AMP_OFFSET": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81878786,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT2_CAPACITY": {
+    "value": 3300.0,
+    "first_value": 3300.0,
+    "time_us": 81878819,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT2_WATT_MAX": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81878853,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT2_SERIAL_NUM": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81878887,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_LOW_TIMER": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81878928,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BATT_LOW_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81879123,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BRD_PWM_COUNT": {
+    "value": 6.0,
+    "first_value": 6.0,
+    "time_us": 81879162,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BRD_SER1_RTSCTS": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81879188,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BRD_SER2_RTSCTS": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81879215,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BRD_SAFETYENABLE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81879243,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BRD_SBUS_OUT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81879272,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BRD_SERIAL_NUM": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81879396,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BRD_SAFETY_MASK": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81879423,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BRD_TYPE": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81879454,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAN_P1_DRIVER": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81879571,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAN_P2_DRIVER": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81879628,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAN_D1_PROTOCOL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81879675,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "CAN_D2_PROTOCOL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81879724,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "AFS_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81879939,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLOW_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81879972,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLOW_FXSCALER": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880001,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLOW_FYSCALER": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880188,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLOW_ORIENT_YAW": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880213,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLOW_POS_X": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880243,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLOW_POS_Y": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880270,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLOW_POS_Z": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880296,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "FLOW_ADDR": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880421,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MIS_TOTAL": {
+    "value": 12.0,
+    "first_value": 12.0,
+    "time_us": 81880448,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MIS_RESTART": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880474,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MIS_OPTIONS": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880498,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RALLY_TOTAL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880573,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RALLY_LIMIT_KM": {
+    "value": 5.0,
+    "first_value": 5.0,
+    "time_us": 81880596,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RALLY_INCL_HOME": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880624,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_ENABLE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81880650,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_GPS_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880676,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_VELNE_M_NSE": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 81880705,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_VELD_M_NSE": {
+    "value": 0.699999988079071,
+    "first_value": 0.699999988079071,
+    "time_us": 81880730,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_VEL_I_GATE": {
+    "value": 500.0,
+    "first_value": 500.0,
+    "time_us": 81880756,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_POSNE_M_NSE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81880782,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_POS_I_GATE": {
+    "value": 500.0,
+    "first_value": 500.0,
+    "time_us": 81880885,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_GLITCH_RAD": {
+    "value": 25.0,
+    "first_value": 25.0,
+    "time_us": 81880916,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_GPS_DELAY": {
+    "value": 220.0,
+    "first_value": 220.0,
+    "time_us": 81880945,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_ALT_SOURCE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81880978,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_ALT_M_NSE": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81881008,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_HGT_I_GATE": {
+    "value": 500.0,
+    "first_value": 500.0,
+    "time_us": 81881241,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_HGT_DELAY": {
+    "value": 60.0,
+    "first_value": 60.0,
+    "time_us": 81881272,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_MAG_M_NSE": {
+    "value": 0.05000000074505806,
+    "first_value": 0.05000000074505806,
+    "time_us": 81881304,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_MAG_CAL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81881437,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_MAG_I_GATE": {
+    "value": 300.0,
+    "first_value": 300.0,
+    "time_us": 81881470,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_EAS_M_NSE": {
+    "value": 1.399999976158142,
+    "first_value": 1.399999976158142,
+    "time_us": 81881503,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_EAS_I_GATE": {
+    "value": 400.0,
+    "first_value": 400.0,
+    "time_us": 81881537,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_RNG_M_NSE": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 81881627,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_RNG_I_GATE": {
+    "value": 500.0,
+    "first_value": 500.0,
+    "time_us": 81881662,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_MAX_FLOW": {
+    "value": 2.5,
+    "first_value": 2.5,
+    "time_us": 81881698,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_FLOW_M_NSE": {
+    "value": 0.25,
+    "first_value": 0.25,
+    "time_us": 81881739,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_FLOW_I_GATE": {
+    "value": 300.0,
+    "first_value": 300.0,
+    "time_us": 81881776,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_FLOW_DELAY": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81881892,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_GYRO_P_NSE": {
+    "value": 0.029999999329447746,
+    "first_value": 0.029999999329447746,
+    "time_us": 81881934,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_ACC_P_NSE": {
+    "value": 0.6000000238418579,
+    "first_value": 0.6000000238418579,
+    "time_us": 81881974,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_GBIAS_P_NSE": {
+    "value": 9.999999747378752e-05,
+    "first_value": 9.999999747378752e-05,
+    "time_us": 81882013,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_GSCL_P_NSE": {
+    "value": 0.0005000000237487257,
+    "first_value": 0.0005000000237487257,
+    "time_us": 81882197,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_ABIAS_P_NSE": {
+    "value": 0.004999999888241291,
+    "first_value": 0.004999999888241291,
+    "time_us": 81882238,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_WIND_P_NSE": {
+    "value": 0.10000000149011612,
+    "first_value": 0.10000000149011612,
+    "time_us": 81882284,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_WIND_PSCALE": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 81882326,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_GPS_CHECK": {
+    "value": 31.0,
+    "first_value": 31.0,
+    "time_us": 81882527,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_IMU_MASK": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81882580,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_CHECK_SCALE": {
+    "value": 150.0,
+    "first_value": 150.0,
+    "time_us": 81882672,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_NOAID_M_NSE": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81882716,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_LOG_MASK": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81916089,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_YAW_M_NSE": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 81916136,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_YAW_I_GATE": {
+    "value": 300.0,
+    "first_value": 300.0,
+    "time_us": 81916182,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_TAU_OUTPUT": {
+    "value": 25.0,
+    "first_value": 25.0,
+    "time_us": 81916263,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_MAGE_P_NSE": {
+    "value": 0.0010000000474974513,
+    "first_value": 0.0010000000474974513,
+    "time_us": 81916311,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_MAGB_P_NSE": {
+    "value": 9.999999747378752e-05,
+    "first_value": 9.999999747378752e-05,
+    "time_us": 81916360,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_RNG_USE_HGT": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81916490,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_TERR_GRAD": {
+    "value": 0.10000000149011612,
+    "first_value": 0.10000000149011612,
+    "time_us": 81916583,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_BCN_M_NSE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81916633,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_BCN_I_GTE": {
+    "value": 500.0,
+    "first_value": 500.0,
+    "time_us": 81916851,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_BCN_DELAY": {
+    "value": 50.0,
+    "first_value": 50.0,
+    "time_us": 81916915,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_RNG_USE_SPD": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81916967,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_MAG_MASK": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81917141,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK2_OGN_HGT_MASK": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81917246,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "EK3_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81918348,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RPM_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81918395,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RPM_SCALING": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81918418,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RPM_MAX": {
+    "value": 100000.0,
+    "first_value": 100000.0,
+    "time_us": 81918443,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RPM_MIN": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 81918537,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RPM_MIN_QUAL": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 81918606,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RPM_PIN": {
+    "value": 54.0,
+    "first_value": 54.0,
+    "time_us": 81918636,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RPM2_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81918666,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RPM2_SCALING": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81918822,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RPM2_PIN": {
+    "value": -1.0,
+    "first_value": -1.0,
+    "time_us": 81918854,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RSSI_TYPE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81918883,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RSSI_ANA_PIN": {
+    "value": 11.0,
+    "first_value": 11.0,
+    "time_us": 81918909,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RSSI_PIN_LOW": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81918933,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RSSI_PIN_HIGH": {
+    "value": 3.299999952316284,
+    "first_value": 3.299999952316284,
+    "time_us": 81918958,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RSSI_CHANNEL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81919087,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RSSI_CHAN_LOW": {
+    "value": 1000.0,
+    "first_value": 1000.0,
+    "time_us": 81919114,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RSSI_CHAN_HIGH": {
+    "value": 2000.0,
+    "first_value": 2000.0,
+    "time_us": 81919141,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NTF_LED_BRIGHT": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 81919170,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NTF_BUZZ_ENABLE": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81919196,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NTF_LED_OVERRIDE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81919226,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NTF_DISPLAY_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81919254,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "NTF_OREO_THEME": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81919283,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "BTN_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81919344,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "ICE_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81919554,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SYSID_ENFORCE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81919645,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STAT_BOOTCNT": {
+    "value": 23.0,
+    "first_value": 23.0,
+    "time_us": 81919689,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STAT_FLTTIME": {
+    "value": 2907.0,
+    "first_value": 2907.0,
+    "time_us": 81919861,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STAT_RUNTIME": {
+    "value": 16882.0,
+    "first_value": 16882.0,
+    "time_us": 81919905,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "STAT_RESET": {
+    "value": -504921600.0,
+    "first_value": -504921600.0,
+    "time_us": 81919951,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO1_MIN": {
+    "value": 1000.0,
+    "first_value": 1000.0,
+    "time_us": 81920163,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO1_MAX": {
+    "value": 2000.0,
+    "first_value": 2000.0,
+    "time_us": 81920239,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO1_TRIM": {
+    "value": 1557.0,
+    "first_value": 1557.0,
+    "time_us": 81920292,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO1_REVERSED": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81920360,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO1_FUNCTION": {
+    "value": 4.0,
+    "first_value": 4.0,
+    "time_us": 81920429,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO2_MIN": {
+    "value": 1000.0,
+    "first_value": 1000.0,
+    "time_us": 81920486,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO2_MAX": {
+    "value": 2000.0,
+    "first_value": 2000.0,
+    "time_us": 81920615,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO2_TRIM": {
+    "value": 1401.0,
+    "first_value": 1401.0,
+    "time_us": 81920717,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO2_REVERSED": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81920923,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO2_FUNCTION": {
+    "value": 19.0,
+    "first_value": 19.0,
+    "time_us": 81921000,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO3_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81921170,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO3_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81921283,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO3_TRIM": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81921347,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO3_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81921432,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO3_FUNCTION": {
+    "value": 70.0,
+    "first_value": 70.0,
+    "time_us": 81921518,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO4_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81921656,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO4_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81921917,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO4_TRIM": {
+    "value": 1200.0,
+    "first_value": 1200.0,
+    "time_us": 81921988,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO4_REVERSED": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81922187,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO4_FUNCTION": {
+    "value": 21.0,
+    "first_value": 21.0,
+    "time_us": 81922283,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO5_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81922358,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO5_MAX": {
+    "value": 1650.0,
+    "first_value": 1650.0,
+    "time_us": 81922433,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO5_TRIM": {
+    "value": 1650.0,
+    "first_value": 1650.0,
+    "time_us": 81922631,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO5_REVERSED": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81922904,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO5_FUNCTION": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 81923006,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO6_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81923202,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO6_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81923286,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO6_TRIM": {
+    "value": 1579.0,
+    "first_value": 1579.0,
+    "time_us": 81923367,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO6_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81923476,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO6_FUNCTION": {
+    "value": 19.0,
+    "first_value": 19.0,
+    "time_us": 81923657,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO7_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81923743,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO7_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81924001,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO7_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81924191,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO7_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81924332,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO7_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81924451,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO8_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81924613,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO8_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81924705,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO8_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81924970,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO8_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81925310,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO8_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81925437,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO9_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81925534,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO9_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81925703,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO9_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81925929,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO9_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81926262,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO9_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81926397,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO10_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81926500,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO10_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81926675,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO10_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81926779,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO10_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81927103,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO10_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81927412,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO11_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81927521,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO11_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81927630,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO11_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81927810,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO11_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81928141,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO11_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81928409,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO12_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81928524,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO12_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81928709,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO12_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81956664,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO12_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81956961,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO12_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81957132,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO13_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81957323,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO13_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81957830,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO13_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81958003,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO13_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81958178,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO13_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81958544,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO14_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81958670,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO14_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81958889,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO14_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81959070,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO14_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81959315,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO14_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81959634,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO15_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81959857,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO15_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81960042,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO15_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81960245,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO15_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81960580,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO15_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81960856,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO16_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81961045,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO16_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81961253,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO16_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81961392,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO16_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81961902,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO16_FUNCTION": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81962147,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO_AUTO_TRIM": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81962414,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SERVO_RATE": {
+    "value": 50.0,
+    "first_value": 50.0,
+    "time_us": 81962735,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC1_MIN": {
+    "value": 968.0,
+    "first_value": 968.0,
+    "time_us": 81963007,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC1_TRIM": {
+    "value": 1511.0,
+    "first_value": 1511.0,
+    "time_us": 81963210,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC1_MAX": {
+    "value": 2047.0,
+    "first_value": 2047.0,
+    "time_us": 81963431,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC1_REVERSED": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81963765,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC1_DZ": {
+    "value": 30.0,
+    "first_value": 30.0,
+    "time_us": 81964006,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC2_MIN": {
+    "value": 970.0,
+    "first_value": 970.0,
+    "time_us": 81964233,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC2_TRIM": {
+    "value": 1511.0,
+    "first_value": 1511.0,
+    "time_us": 81964479,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC2_MAX": {
+    "value": 2050.0,
+    "first_value": 2050.0,
+    "time_us": 81964761,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC2_REVERSED": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81965081,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC2_DZ": {
+    "value": 30.0,
+    "first_value": 30.0,
+    "time_us": 81965280,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC3_MIN": {
+    "value": 968.0,
+    "first_value": 968.0,
+    "time_us": 81965647,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC3_TRIM": {
+    "value": 968.0,
+    "first_value": 968.0,
+    "time_us": 81965991,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC3_MAX": {
+    "value": 2036.0,
+    "first_value": 2036.0,
+    "time_us": 81966208,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC3_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81966504,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC3_DZ": {
+    "value": 30.0,
+    "first_value": 30.0,
+    "time_us": 81966794,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC4_MIN": {
+    "value": 1002.0,
+    "first_value": 1002.0,
+    "time_us": 81967065,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC4_TRIM": {
+    "value": 1017.0,
+    "first_value": 1017.0,
+    "time_us": 81967274,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC4_MAX": {
+    "value": 2060.0,
+    "first_value": 2060.0,
+    "time_us": 81967571,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC4_REVERSED": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 81967962,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC4_DZ": {
+    "value": 30.0,
+    "first_value": 30.0,
+    "time_us": 81968276,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC5_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81968539,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC5_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81968838,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC5_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81969109,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC5_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81969392,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC5_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81969795,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC6_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81970071,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC6_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81970247,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC6_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81970549,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC6_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81971017,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC6_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81971203,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC7_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81971501,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC7_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81971812,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC7_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81972095,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC7_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81972351,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC7_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81972846,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC8_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81973134,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC8_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81973322,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC8_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81973662,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC8_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81974154,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC8_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81974345,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC9_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81974677,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC9_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81974999,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC9_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81975295,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC9_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81975684,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC9_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81976009,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC10_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81976357,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC10_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81976694,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC10_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81977037,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC10_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81977525,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC10_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81978006,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC11_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81978319,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC11_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81978528,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC11_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81978848,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC11_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81979417,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC11_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81979671,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC12_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81980089,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC12_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81980392,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC12_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81980628,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC12_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81981175,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC12_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81981481,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC13_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81981878,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC13_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81982232,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC13_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81982658,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC13_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81983214,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC13_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81983528,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC14_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81983793,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC14_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81984223,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC14_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81984561,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC14_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81985012,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC14_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81985548,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC15_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 81985775,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC15_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 81986266,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC15_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 81986592,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC15_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81987042,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC15_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 81987563,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC16_MIN": {
+    "value": 1100.0,
+    "first_value": 1100.0,
+    "time_us": 82011400,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC16_TRIM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 82011729,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC16_MAX": {
+    "value": 1900.0,
+    "first_value": 1900.0,
+    "time_us": 82012089,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC16_REVERSED": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82012716,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RC16_DZ": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82013073,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "SOAR_ENABLE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82016683,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "RUDD_DT_GAIN": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 82017110,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "MANUAL_RCMASK": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82017721,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "HOME_RESET_ALT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82018296,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_SLOPE_RCALC": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 82018588,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_ABORT_DEG": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82018612,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_PITCH_CD": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82018636,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_FLARE_ALT": {
+    "value": 3.0,
+    "first_value": 3.0,
+    "time_us": 82018661,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_FLARE_SEC": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 82018690,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_PF_ALT": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 82018716,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_PF_SEC": {
+    "value": 6.0,
+    "first_value": 6.0,
+    "time_us": 82018743,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_PF_ARSPD": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82018770,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_THR_SLEW": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82018803,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DISARMDELAY": {
+    "value": 20.0,
+    "first_value": 20.0,
+    "time_us": 82018836,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_THEN_NEUTRL": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82018870,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_ABORT_THR": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82018905,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_FLAP_PERCNT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82018941,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_TYPE": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82019065,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_V_FWD": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 82019101,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_SLOPE_A": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 82019137,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_SLOPE_B": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 82019174,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_APP_EXT": {
+    "value": 50.0,
+    "first_value": 50.0,
+    "time_us": 82019421,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_V_DWN": {
+    "value": 2.0,
+    "first_value": 2.0,
+    "time_us": 82019459,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_SLEW_SPD": {
+    "value": 0.5,
+    "first_value": 0.5,
+    "time_us": 82019498,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_ELEV_PWM": {
+    "value": 1500.0,
+    "first_value": 1500.0,
+    "time_us": 82019537,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_ARSP_MAX": {
+    "value": 15.0,
+    "first_value": 15.0,
+    "time_us": 82019673,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_ARSP_MIN": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 82019714,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_L1": {
+    "value": 30.0,
+    "first_value": 30.0,
+    "time_us": 82019756,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_L1_I": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82019798,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_YAW_LIM": {
+    "value": 10.0,
+    "first_value": 10.0,
+    "time_us": 82019841,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_L1_TCON": {
+    "value": 0.4000000059604645,
+    "first_value": 0.4000000059604645,
+    "time_us": 82019884,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_P": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82019931,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_I": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82019979,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_D": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82020115,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_IMAX": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82020164,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_ABORTALT": {
+    "value": 0.0,
+    "first_value": 0.0,
+    "time_us": 82020213,
+    "changes": 0,
+    "recorded_default": null
+   },
+   "LAND_DS_AIL_SCL": {
+    "value": 1.0,
+    "first_value": 1.0,
+    "time_us": 82020263,
+    "changes": 0,
+    "recorded_default": null
+   }
+  },
+  "metadata_status": "not_available"
+ },
+ "diagnostics": [
+  {
+   "module": "imu.vibration",
+   "status": "not_applicable",
+   "reason": "vehicle not supported or unknown",
+   "findings": []
+  }
+ ]
+}

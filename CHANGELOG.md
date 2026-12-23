@@ -1,0 +1,9 @@
+# Changelog
+## 0.2.0 (2026-12-21)
+Streaming decoder, contract 1.1, SQLite export, CLI, real-log parity test.
+## 0.3.0 (2026-12-21)
+Android dashboard, import, offline decode, overview, graphs, timeline, data view. Not yet compiled.
+## 0.4.0 (2026-12-21)
+Deterministic diagnostics (9 modules), contract 1.2, Findings tab in Android (not compiled).
+## 0.5.0 (2026-12-23)
+Root-cause, recommendations, parameter lookup, offline PDF, comparison, AI backend with fallback; Android tabs (uncompiled).
