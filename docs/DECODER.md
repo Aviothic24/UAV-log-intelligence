@@ -1,5 +1,5 @@
 # DataFlash decoder
-Doc ULI-DEC-001 | Rev A | 2026-12-21 | Author: Mr. Dynamo
+Doc ULI-DEC-001 | Rev A | 2026-12-21 | Author: Rohit Kumar Rathore (RohitRathore.uavision@gmail.com)
 
 Run: `PYTHONPATH=engine python3 -m uavlog flight.bin --json out.json --db series.db`
 

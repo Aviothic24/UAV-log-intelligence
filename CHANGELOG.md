@@ -7,3 +7,5 @@ Android dashboard, import, offline decode, overview, graphs, timeline, data view
 Deterministic diagnostics (9 modules), contract 1.2, Findings tab in Android (not compiled).
 ## 0.5.0 (2026-12-23)
 Root-cause, recommendations, parameter lookup, offline PDF, comparison, AI backend with fallback; Android tabs (uncompiled).
+## 0.6.0 (2026-12-24)
+Branding and author update, intro animation and native splash, redesigned home, RATE/PID graphs, Engineering Flight Analysis, finding detail screens, office-format PDF.

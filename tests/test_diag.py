@@ -11,10 +11,11 @@ DEFS=(mk(128,"FMT","BBnNZ","Type,Length,Name,Format,Columns")+mk(1,"MSG","QZ","T
  +mk(5,"ATT","Qffffff","TimeUS,DesRoll,Roll,DesPitch,Pitch,DesYaw,Yaw")+mk(6,"GPS","QBBBf","TimeUS,I,Status,NSats,HDop")
  +mk(7,"XKF4","QBffffI","TimeUS,C,SV,SP,SH,SM,FS")+mk(8,"BAT","QBff","TimeUS,Inst,Volt,Curr")
  +mk(9,"RCOU","Q"+"H"*12,"TimeUS,"+",".join(f"C{i}" for i in range(1,13)))+mk(10,"ERR","QBB","TimeUS,Subsys,ECode")
- +mk(11,"MAG","QBfff","TimeUS,I,MagX,MagY,MagZ"))
+ +mk(11,"MAG","QBfff","TimeUS,I,MagX,MagY,MagZ")
+ +mk(12,"RATE","Q"+"f"*12,"TimeUS,RDes,R,ROut,PDes,P,POut,YDes,Y,YOut,ADes,A,AOut")+mk(13,"CTUN","Qff","TimeUS,DAlt,Alt"))
 U=lambda t:int(1e6*(1+t))
 def gen(veh=b"ArduCopter V4.5.7",frame=1,imus=1,vib=lambda t:(8,8,8),clip=lambda t,i:0,att=lambda t:(0,0),gps=lambda t:(3,16,.9),
-        ekf=lambda t:(.2,.2,.2,.2,0),volt=lambda t:24.,out=lambda t:[1500]*12,err=()):
+        ekf=lambda t:(.2,.2,.2,.2,0),volt=lambda t:24.,out=lambda t:[1500]*12,err=(),rate=None,alt=None):
     d=DEFS+rw(1,"QZ",U(0),veh)
     for k,v in dict(FRAME_CLASS=frame,MOT_PWM_MIN=1000,MOT_PWM_MAX=2000,BATT_LOW_VOLT=21,BATT_CRT_VOLT=19).items(): d+=rw(2,"QNf",U(0),k.encode(),v)
     ev=sorted([(5,"a"),(55,"b")]+[(e[0],"e",e) for e in err],key=lambda x:x[0]); ei=0
@@ -28,6 +29,8 @@ def gen(veh=b"ArduCopter V4.5.7",frame=1,imus=1,vib=lambda t:(8,8,8),clip=lambda
         d+=rw(5,"Qffffff",us,0,att(t)[0],0,att(t)[1],0,0)
         s,n,h=gps(t); d+=rw(6,"QBBBf",us,0,s,n,h)
         d+=rw(7,"QBffffI",us,0,*ekf(t)); d+=rw(8,"QBff",us,0,volt(t),10.0)
+        if rate: d+=rw(12,"Q"+"f"*12,us,*rate(t))
+        if alt: d+=rw(13,"Qff",us,*alt(t))
         d+=rw(9,"Q"+"H"*12,us,*out(t)); d+=rw(11,"QBfff",us,0,200.,100.,300.)
     return d
 def F(r,p): return [f for m in r["diagnostics"] for f in m["findings"] if f["rule_id"].startswith(p)]
@@ -36,7 +39,7 @@ def run(**k):
     r=analyze(gen(**k)); jsonschema.validate(r,SCHEMA); return r
 def test_normal_has_no_findings():
     r=run(); assert [f for m in r["diagnostics"] for f in m["findings"]]==[]
-    assert all(m["status"]=="evaluated" for m in r["diagnostics"] if m["module"]!="rc.link" or True)
+    assert all(m["status"]=="evaluated" for m in r["diagnostics"] if m["module"] not in ("control.oscillation","control.altitude"))
 def test_vibration_levels_and_prearm_ignored():
     f=F(run(vib=lambda t:(45,8,8) if 20<t<30 else (8,8,8)),"IMU-VIB"); assert len(f)==1 and f[0]["severity"]=="medium" and f[0]["source_verified"]
     assert F(run(vib=lambda t:(70,8,8) if 20<t<30 else (8,8,8)),"IMU-VIB")[0]["severity"]=="high"
@@ -80,7 +83,7 @@ def test_unknown_vehicle_and_no_params_reports_limitations():
     assert any("cannot be identified" in x for x in M(analyze(nm),"motor.outputs")["limitations"])
 def test_truncated_and_corrupted_logs_do_not_crash():
     d=gen(vib=lambda t:(45,8,8)); r=analyze(b"JUNK"+d[:len(d)//2]+b"\xa3\x95\xee\x01\x02"+d[len(d)//2+777:])
-    assert r["quality"]["status"]!="good"; jsonschema.validate(r,SCHEMA)
+    assert r["quality"]["skipped_bytes"]>0 and any("bytes skipped" in w for w in r["quality"]["warnings"]); jsonschema.validate(r,SCHEMA)
 def test_old_clip_fields_and_unknown_message():
     d=(mk(128,"FMT","BBnNZ","Type,Length,Name,Format,Columns")+mk(1,"MSG","QZ","TimeUS,Message")+mk(4,"VIBE","QfffIII","TimeUS,VibeX,VibeY,VibeZ,Clip0,Clip1,Clip2")
        +mk(40,"ZZZ","QB","TimeUS,X")+rw(1,"QZ",1000000,b"ArduCopter V3.6.0")+rw(4,"QfffIII",2000000,1,1,1,0,0,0)+rw(40,"QB",2500000,1)+rw(4,"QfffIII",3000000,1,1,1,0,5,0))

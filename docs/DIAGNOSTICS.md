@@ -1,5 +1,5 @@
 # Diagnostic engine (ruleset 1.0, contract 1.2)
-Doc ULI-DIA-001 | Rev A | 2026-12-21 | Author: Mr. Dynamo
+Doc ULI-DIA-001 | Rev A | 2026-12-21 | Author: Rohit Kumar Rathore (RohitRathore.uavision@gmail.com)
 
 Code: `engine/uavlog/diag.py`. Streaming: each module sees records once and keeps only counters and threshold episodes. Findings are anomalies only; plain statistics go in `measurements`. Missing data gives `unavailable`/`not_applicable` plus `limitations`.
 

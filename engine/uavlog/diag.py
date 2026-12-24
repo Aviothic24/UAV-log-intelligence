@@ -65,7 +65,7 @@ class Module:
             if not e: continue
             if c==0:
                 o=open_.pop(k,None)
-                if o: o["end_us"]=t
+                if o: o["end_us"]=t; o["explanation"]=o["explanation"].replace("A resolution (ECode 0) was not recorded.","The firmware later logged a resolution (ECode 0).")
             elif k not in open_:
                 name,sev,codes,ver=e; known=codes is None or c in codes
                 f=s.F(f"ERR-{k}",f"{name}"+("" if known else f" (ECode {c} not documented in the retrieved table)"),
@@ -305,7 +305,51 @@ class Events(Module):
     def on(s,n,r,t): s.modes+=1
     def fin(s): s.meas={"mode_records":s.modes}; s.lim.append("unexpected mode-transition detection is not implemented; flight phases beyond prearm/armed/disarmed are not identified")
 
-MODS=[Imu,Ekf,Gps,Compass,Motor,Battery,Attitude,Rc,Events]
+class Oscillation(Module):
+    ID="control.oscillation";CAT="oscillation";VEH={"ArduCopter"};MSGS={"RATE"};NEED={"RATE"}
+    AX=(("Roll","RDes","R"),("Pitch","PDes","P"),("Yaw","YDes","Y")); H=2.0; A=10.0
+    def __init__(s,c):
+        super().__init__(c); s.st={a:{"sg":0,"x":collections.deque(),"pk":0.0,"pt":0,"w":Watch(5,1e6,1e6),"mx":0} for a,_,_ in s.AX}
+    def on(s,n,r,t):
+        if s.ctx.armed is False: return
+        for a,d,v in s.AX:
+            if r.get(d) is None or r.get(v) is None: continue
+            e=r[d]-r[v]; st=s.st[a]; sg=1 if e>s.H else -1 if e<-s.H else 0
+            if sg and st["sg"] and sg!=st["sg"]: st["x"].append(t)
+            if sg: st["sg"]=sg
+            while st["x"] and t-st["x"][0]>2e6: st["x"].popleft()
+            if abs(e)>=st["pk"] or t-st["pt"]>2e6: st["pk"]=abs(e); st["pt"]=t
+            st["mx"]=max(st["mx"],abs(e)); st["w"].add(t,len(st["x"]) if st["pk"]>=s.A else 0)
+    def fin(s):
+        s.meas={a:{"max_abs_rate_error":st["mx"],"unit":"deg/s (assumed; unit metadata is not in the log)"} for a,st in s.st.items() if st["mx"]}
+        s.lim.append("indicator = sign changes of (desired - actual rate) inside a 2 s window; no spectrum/frequency analysis; cause is never inferred here")
+        for a,st in s.st.items():
+            for e in st["w"].top(5):
+                s.out.append(s.F(f"OSC-{a}",f"Rate-loop oscillation indicator on {a.lower()} axis","medium",e["t0"],e["t1"],e["pv"],"sign changes in 2 s",
+                  ">=6 sign changes of rate error within 2 s with |error| >= 10 deg/s, sustained >=1 s (deadband 2 deg/s)","Project heuristic, not an ArduPilot threshold; needs calibration on real logs",
+                  "RATE",{"Roll":"RDes/R","Pitch":"PDes/P","Yaw":"YDes/Y"}[a],e["n"],
+                  ["Excessive gains or tuning","Vibration or noise entering the rate loop","Actuator saturation or ESC/motor response limits","Mechanical looseness"],
+                  ["Deliberate rapid commands","Wind gusts","Logging rate aliasing"],"Review vibration and motor-saturation findings for the same interval; inspect mechanics before any tuning change.",
+                  "Fly a gentle hover and confirm the rate error stays small without repeated sign changes.",
+                  f"The {a.lower()} rate error changed sign repeatedly. This describes the observed behaviour only; the cause is not established.",heur=True,pt=e["pt"],ev=[]))
+class AltTrack(Module):
+    ID="control.altitude";CAT="drift";VEH={"ArduCopter"};MSGS={"CTUN"};NEED={"CTUN"}
+    def __init__(s,c): super().__init__(c); s.w=Watch(2.0,1e6,3e6); s.mx=0
+    def on(s,n,r,t):
+        if s.ctx.armed is False or r.get("DAlt") is None or r.get("Alt") is None: return
+        e=abs(r["DAlt"]-r["Alt"]); s.mx=max(s.mx,e); s.w.add(t,e)
+    def fin(s):
+        s.meas={"max_altitude_error_m":s.mx}; s.lim.append("position, attitude and estimator-based drift analysis are not implemented; altitude error does not separate commanded movement from drift")
+        for e in s.w.top(5):
+            s.out.append(s.F("ALT-TRK","Sustained altitude tracking error","medium",e["t0"],e["t1"],round(e["pv"],2),"m","|desired - actual altitude| > 2 m for >= 3 s",
+              "Project heuristic, not an ArduPilot threshold","CTUN","DAlt/Alt",e["n"],["Insufficient thrust or battery sag","Barometer or vibration problems","Poor altitude-control tuning"],
+              ["Large deliberate altitude command","Barometer drift from temperature/airflow"],"Check battery, vibration and barometer-related findings at the same time.",
+              "Hover at constant altitude and confirm actual altitude follows desired.","Actual altitude stayed away from the desired value for an extended period; commanded changes are not excluded.",heur=True,pt=e["pt"],extra_msgs=("CTUN",)))
+
+MODS=[Imu,Ekf,Gps,Compass,Motor,Battery,Attitude,Oscillation,AltTrack,Rc,Events]
+GRAPHS=[("IMU-",["Vibration"]),("EKF-",["EKF test ratios"]),("GPS-",["GPS satellites","GPS HDop"]),("BAT-",["Battery voltage","Current"]),("MOT-",["Motor / servo outputs"]),
+ ("ATT-TRK-Roll",["Roll"]),("ATT-TRK-Pitch",["Pitch"]),("ATT-TRK-Yaw",["Yaw"]),("OSC-Roll",["Roll rate","Rate tracking error"]),("OSC-Pitch",["Pitch rate","Rate tracking error"]),
+ ("OSC-Yaw",["Yaw rate","Rate tracking error"]),("ALT-TRK",["Altitude"])]
 def build(ctx):
     mods=[M(ctx) for M in MODS]; route={}
     for m in mods:
@@ -327,6 +371,7 @@ def finalize(mods,ctx,vehicle,events,lo):
         f["start_s"]=round((f["start_us"]-lo)/1e6,3) if lo is not None else None
         f["end_s"]=round((f["end_us"]-lo)/1e6,3) if lo is not None and f["end_us"] else None
         f["phase"]=ctx.phase(f["start_us"])
+        f["graph_groups"]=next((g for p,g in GRAPHS if f["rule_id"].startswith(p)),[])
     for f in allf:
         f["temporally_coincident"]=sorted(g["id"] for g in allf if g is not f and g["category"]!=f["category"] and
           g["start_us"]-5e6<=(f["end_us"] or f["start_us"]) and f["start_us"]<=(g["end_us"] or g["start_us"])+5e6)

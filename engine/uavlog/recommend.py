@@ -23,6 +23,10 @@ FAM=[
   R("hardware","Check centre of gravity, propellers and motors before suspecting any motor","Unequal or maximum outputs have many non-fault causes","Balanced outputs in hover","None significant","Hover and compare per-motor outputs"),
   R("software","Check ESC calibration matches the configured PWM range","Saturation is judged against the recorded range","Outputs use the range expected","Recalibration needs care","Review MOT_PWM_MIN/MAX against ESC setup")],
   [("MOT_PWM_MIN","Defines the output range used for saturation and balance"),("MOT_PWM_MAX","Defines the output range used for saturation and balance"),("FRAME_CLASS","Used to identify motor channels when SERVOn_FUNCTION is absent")]),
+ ("oscillation",("OSC-",),[
+  R("hardware","Inspect for vibration sources and mechanical looseness before any tuning change","Rate-loop oscillation can come from mechanics or noise as well as gains","Quiet rate response in hover","Tuning changes made first can mask a mechanical fault","Compare RATE desired/actual and VIBE in a hover")],[]),
+ ("altitude",("ALT-TRK",),[
+  R("operational","Constant-altitude hover test","Altitude error may be commanded or a genuine tracking problem","Actual follows desired altitude","Barometer drift can mimic tracking error","Compare CTUN DAlt/Alt in hover")],[]),
  ("attitude",("ATT-TRK",),[
   R("operational","Step-input hover test after vibration and power are ruled out","Tracking error has several possible causes","Actual follows desired","Do not change tuning before other causes are excluded","Compare ATT desired and actual")],[]),
  ("radio_link",("ERR-2","ERR-5","ERR-8"),[
@@ -42,6 +46,8 @@ def recommend(r):
             if name in seen: continue
             seen.add(name); rec=name in pv
             obsv.append({"name":name,"recorded_value":pv.get(name) if rec else None,"value_status":"recorded_in_log" if rec else "not_recorded_in_this_log",
-              "relevance":rel,"addresses":sorted(f["id"] for f in hit),"metadata":STORE.lookup(name,fw["vehicle"],fw["version"]),"proposed_value":None,
+              "relevance":rel,"addresses":sorted(f["id"] for f in hit),"metadata":STORE.lookup(name,fw["vehicle"],fw["version"]),"proposed_value":None,"firmware_verified":STORE.lookup(name,fw["vehicle"],fw["version"])["status"]=="verified",
+              "hardware_inspection_may_be_required":fam in("vibration","motor","battery","gps","ekf","radio_link","crash","oscillation"),
+              "risks":"Changing parameters alters flight behaviour; any change needs qualified engineer review and controlled testing",
               "note":"No value is proposed: none can be justified or validated from this log."})
     return recs,obsv

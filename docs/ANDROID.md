@@ -1,5 +1,5 @@
 # Android app
-Doc ULI-AND-001 | Rev A | 2026-12-21 | Author: Mr. Dynamo
+Doc ULI-AND-001 | Rev A | 2026-12-21 | Author: Rohit Kumar Rathore (RohitRathore.uavision@gmail.com)
 
 Build and install: see APK_BUILD_GUIDE.md. **Not yet compiled.**
 

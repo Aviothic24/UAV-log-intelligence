@@ -1,5 +1,5 @@
 # Technical feasibility
-Doc ULI-FEA-001 | Rev A | 2026-12-21 | Author: Mr. Dynamo
+Doc ULI-FEA-001 | Rev A | 2026-12-21 | Author: Rohit Kumar Rathore (RohitRathore.uavision@gmail.com)
 
 **Verdict: feasible.**
 - BIN is self-describing (`0xA3 0x95`, id, payload; `FMT` defines layouts).

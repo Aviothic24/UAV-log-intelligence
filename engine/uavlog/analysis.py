@@ -3,6 +3,7 @@ from .decoder import Log
 from .diag import Ctx, build, finalize
 from .rootcause import investigate
 from .recommend import recommend
+from .engsum import engineering_summary
 FW=re.compile(r"(ArduCopter|APM:Copter|ArduPlane|ArduRover|APMrover2|ArduSub|AntennaTracker|ArduBlimp|Blimp)\s+[Vv](\d+\.\d+(?:\.\d+)?[\w\-]*)")
 ALIAS={"APM:Copter":"ArduCopter","APMrover2":"ArduRover","Blimp":"ArduBlimp"}
 EXPECTED="FMT FMTU PARM MSG ERR EV MODE ATT RATE PID IMU VIBE GPS GPA BAT POWR MOT RCOU RCIN CTUN NTUN XKF NKF PM DSF".split()
@@ -23,7 +24,7 @@ def analyze(data,progress=None,cancelled=None,sink=None):
         if sink: sink(name,row)
         t=row.get("TimeUS")
         if t is not None and name not in ("FMTU","UNIT","MULT","PARM"):
-            key=(name,row.get("I",row.get("Instance",row.get("C"))))
+            key=(name,None if name.startswith("PID") else row.get("I",row.get("Instance",row.get("C"))))
             if t<last.get(key,0): back[name]+=1
             last[key]=t
             if prev is not None and t-prev>10e6: gaps+=1
@@ -88,6 +89,7 @@ def analyze(data,progress=None,cancelled=None,sink=None):
         "records":params,"metadata_status":"not_available"},
       "diagnostics":diags}
     res["investigations"]=investigate(res); res["recommendations"],res["parameter_observations"]=recommend(res)
+    res["engineering_summary"]=engineering_summary(res)
     return res
 
 def analyze_file(path,**kw):

@@ -1,5 +1,5 @@
 # Architecture
-Doc ULI-ARC-001 | Rev A | 2026-12-21 | Author: Mr. Dynamo
+Doc ULI-ARC-001 | Rev A | 2026-12-21 | Author: Rohit Kumar Rathore (RohitRathore.uavision@gmail.com)
 
 - **Android:** Compose UI → ViewModel → repository (Room, later) → Chaquopy → `engine/uavlog`. WorkManager for long imports.
 - **Backend:** FastAPI → job queue → worker running the same engine; PostgreSQL; S3-compatible object storage.

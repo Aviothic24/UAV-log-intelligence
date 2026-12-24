@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Theme.UavLog" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">#0B1220</item>
+    <item name="android:statusBarColor">#0B1220</item>
+    <item name="android:navigationBarColor">#0B1220</item>
+  </style>
+  <style name="Theme.UavLog.Splash" parent="Theme.SplashScreen">
+    <item name="windowSplashScreenBackground">#0B1220</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/logo</item>
+    <item name="postSplashScreenTheme">@style/Theme.UavLog</item>
+  </style>
+</resources>

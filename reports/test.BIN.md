@@ -1,5 +1,5 @@
 # Decoder report: pymavlink tests/test.BIN
-Doc ULI-RPT-001 | Rev A | 2026-12-21 | Author: Mr. Dynamo
+Doc ULI-RPT-001 | Rev A | 2026-12-21 | Author: Rohit Kumar Rathore (RohitRathore.uavision@gmail.com)
 
 - SHA-256: a51f040b2ad7f55185c1da5705f226f51469b86562c4ff76d05c99e0e52c2bf4
 - Firmware: ArduPlane 3.8.2-dev

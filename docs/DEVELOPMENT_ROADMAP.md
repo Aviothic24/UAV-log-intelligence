@@ -1,5 +1,5 @@
 # Roadmap
-Doc ULI-PLN-001 | Rev A | 2026-12-21 | Author: Mr. Dynamo
+Doc ULI-PLN-001 | Rev A | 2026-12-21 | Author: Rohit Kumar Rathore (RohitRathore.uavision@gmail.com)
 
 1. M0: green CI, APK installs, one real log decodes.
 2. M1: decoder hardening (units, instances, streaming), real-log parity.

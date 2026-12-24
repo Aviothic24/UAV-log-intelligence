@@ -1,5 +1,5 @@
 # APK build guide
-Doc ULI-BLD-001 | Rev A | 2026-12-21 | Author: Mr. Dynamo
+Doc ULI-BLD-001 | Rev A | 2026-12-21 | Author: Rohit Kumar Rathore (RohitRathore.uavision@gmail.com)
 
 **GitHub Actions:** push this folder to a private GitHub repo → Actions → *build* → download `uavlog-debug-apk` → unzip → install on the phone (allow unknown sources).
 

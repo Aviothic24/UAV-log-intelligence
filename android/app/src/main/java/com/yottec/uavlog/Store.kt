@@ -16,7 +16,7 @@ class Listener(private val onProgress: (Float) -> Unit) {
   fun progress(f: Double) = onProgress(f.toFloat())
   fun cancelled() = stop
 }
-data class Flight(val dir: File, val name: String, val summary: String)
+data class Flight(val dir: File, val name: String, val summary: String, val counts: String)
 
 class Store(app: Application) : AndroidViewModel(app) {
   private val root = File(app.filesDir, "flights").apply { mkdirs() }
@@ -28,12 +28,15 @@ class Store(app: Application) : AndroidViewModel(app) {
   var cursor by mutableStateOf<Float?>(null)
   var tab by mutableStateOf(0)
   var openDir: File? = null
+  var screen by mutableStateOf("home")
+  var detail by mutableStateOf<JSONObject?>(null)
+  var focus by mutableStateOf<List<String>>(emptyList())
   private var listener: Listener? = null
   init { File(root, "incoming").deleteRecursively(); refresh() }
   private fun refresh() {
     flights = root.listFiles().orEmpty().filter { File(it, "meta.txt").exists() }
       .sortedByDescending { it.lastModified() }
-      .map { val l = File(it, "meta.txt").readLines(); Flight(it, l[0], l.getOrElse(1) { "" }) }
+      .map { val l = File(it, "meta.txt").readLines(); Flight(it, l[0], l.getOrElse(1) { "" }, l.getOrElse(2) { "" }) }
   }
   fun exportPdf(uri: Uri) {
     val d = openDir ?: return
@@ -49,10 +52,15 @@ class Store(app: Application) : AndroidViewModel(app) {
       } catch (e: Throwable) { "Report failed: ${e.message}" }
     }
   }
+  private fun countsOf(j: JSONObject): String {
+    val c = j.getJSONObject("report").optJSONObject("engineering_summary")?.optJSONObject("counts") ?: return ""
+    return "critical ${c.optInt("critical")}, high ${c.optInt("high")}, medium ${c.optInt("medium")}, low ${c.optInt("low")}"
+  }
+  fun deleteAll() { root.listFiles().orEmpty().forEach { it.deleteRecursively() }; open = null; refresh() }
   fun cancel() { listener?.stop = true }
   fun delete(f: Flight) { f.dir.deleteRecursively(); refresh() }
-  fun show(f: Flight) = viewModelScope.launch {
-    try { val j = withContext(Dispatchers.IO) { JSONObject(File(f.dir, "result.json").readText()) }; openDir = f.dir; present(j) }
+  fun show(f: Flight, tab: Int = 0) = viewModelScope.launch {
+    try { val j = withContext(Dispatchers.IO) { JSONObject(File(f.dir, "result.json").readText()) }; openDir = f.dir; present(j); this@Store.tab = tab }
     catch (e: Exception) { status = "Could not open: ${e.message}" }
   }
   private fun present(j: JSONObject) {
@@ -60,7 +68,7 @@ class Store(app: Application) : AndroidViewModel(app) {
     val ch = j.getJSONObject("channels")
     for (g in ch.keys()) { val a = ch.getJSONArray(g); for (i in 0 until a.length()) {
       val t = a.getJSONObject(i).getJSONArray("t"); max = maxOf(max, t.getDouble(t.length() - 1)) } }
-    end = max.toFloat(); from = 0f; to = end; cursor = null; tab = 0; open = j
+    end = max.toFloat(); from = 0f; to = end; cursor = null; tab = 0; detail = null; focus = emptyList(); open = j
   }
   fun importLog(uri: Uri) {
     if (progress != null) return
@@ -93,6 +101,7 @@ class Store(app: Application) : AndroidViewModel(app) {
           val j = JSONObject(text); val fw = j.getJSONObject("report").getJSONObject("firmware")
           File(tmp, "result.json").writeText(text)
           File(tmp, "meta.txt").writeText("$name\n${if (fw.isNull("vehicle")) "Unknown vehicle" else fw.getString("vehicle")} ${if (fw.isNull("version")) "" else fw.getString("version")}")
+          File(tmp, "meta.txt").appendText("\n" + countsOf(j))
           val dest = File(root, sha.digest().joinToString("") { "%02x".format(it) })
           if (dest.exists()) {  // keep the earlier analysis instead of overwriting it
             val old = File(dest, "result.json")
