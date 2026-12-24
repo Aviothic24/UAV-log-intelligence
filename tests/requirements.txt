@@ -1,4 +1,5 @@
 pytest
 httpx
 jsonschema
+pypdf
 pymavlink==2.4.50
