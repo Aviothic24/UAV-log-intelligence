@@ -1,6 +1,13 @@
 name: build
 on: [push, workflow_dispatch]
 jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.10'}
+      - run: pip install -r backend/requirements.txt -r tests/requirements.txt && pytest
   apk:
     runs-on: ubuntu-latest
     steps:
@@ -9,21 +16,26 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: actions/setup-python@v5
         with: {python-version: '3.10'}
-      - name: Python tests (reported, does not block the APK build for now)
-        continue-on-error: true
-        run: pip install -r backend/requirements.txt -r tests/requirements.txt && pytest
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.11.1'}
       - name: Build debug APK
         shell: bash
         run: gradle -p android :app:assembleDebug --stacktrace 2>&1 | tee build.log
-      - name: Check Python engine is packaged
+      - name: Check Python engine and branding are packaged
+        shell: bash
         run: |
-          unzip -l android/app/build/outputs/apk/debug/app-debug.apk | tee apk-contents.txt | grep -E "chaquopy|libpython"
-          ls -l android/app/build/outputs/apk/debug/app-debug.apk
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          unzip -l $APK > apk-contents.txt
+          grep -E "chaquopy|libpython" apk-contents.txt | head -5
+          grep -i "logo" apk-contents.txt || { echo "logo resource missing from APK"; exit 1; }
+          ls -l $APK
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: build-logs, path: "build.log\napk-contents.txt"}
+        with:
+          name: build-logs
+          path: |
+            build.log
+            apk-contents.txt
       - uses: actions/upload-artifact@v4
         with: {name: uavlog-debug-apk, path: android/app/build/outputs/apk/debug/app-debug.apk}
   smoke:
@@ -35,7 +47,22 @@ jobs:
         with: {name: uavlog-debug-apk, path: apk}
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
-        with: {api-level: 34, arch: x86_64, script: bash .github/smoke.sh}
+        with:
+          api-level: 34
+          arch: x86_64
+          script: |
+            adb install -r apk/app-debug.apk
+            adb logcat -c
+            adb shell am start -n com.yottec.uavlog/.MainActivity
+            sleep 30
+            adb exec-out screencap -p > smoke.png
+            adb logcat -d > smoke-logcat.txt
+            adb shell pidof com.yottec.uavlog
+            ! grep -q "FATAL EXCEPTION" smoke-logcat.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: smoke-results, path: "smoke.png\nsmoke-logcat.txt"}
+        with:
+          name: smoke-results
+          path: |
+            smoke.png
+            smoke-logcat.txt
