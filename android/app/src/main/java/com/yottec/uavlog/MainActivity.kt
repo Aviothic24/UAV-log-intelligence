@@ -341,3 +341,21 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
       if (groups.isEmpty()) Text("No graph is linked to this finding.", color = Muted) }
   }
 }
+
+@Composable fun App(s: Store) {
+  val j = s.open; val d = s.detail
+  when {
+    j != null && d != null -> { BackHandler { s.detail = null }; FindingDetail(s, j, d) }
+    j != null -> {
+      BackHandler { s.open = null }
+      Column {
+        ScrollableTabRow(s.tab, edgePadding = 0.dp) { listOf("Overview", "Summary", "Analysis", "Findings", "Root cause", "Actions", "Graphs", "Timeline", "Data", "Reports").forEachIndexed { i, n ->
+          Tab(s.tab == i, { s.tab = i }, text = { Text(n, maxLines = 1) }) } }
+        when (s.tab) { 0 -> Overview(j); 1 -> Summary(j); 2 -> Analysis(s, j); 3 -> Findings(s, j); 4 -> RootCause(j); 5 -> Actions(j)
+          6 -> Graphs(s, j.getJSONObject("channels"), j.optJSONObject("missing")); 7 -> Timeline(s, j); 8 -> Data(j); else -> Reports(s) }
+      }
+    }
+    s.screen == "settings" -> { BackHandler { s.screen = "home" }; SettingsScreen(s) }
+    else -> Home(s)
+  }
+}
