@@ -133,12 +133,13 @@ class Ekf(Module):
         if s.ctx.armed is False: return
         for f in("SV","SP","SH","SM"):
             v=r.get(f)
-            if v is not None: s.w.setdefault((n,r.get("C",0),f),Watch(s.th,1e6,1e6)).add(t,v)
+            if v is not None and s.th>0: s.w.setdefault((n,r.get("C",0),f),Watch(s.th,1e6,1e6)).add(t,v)
         if r.get("FS"):
             x=s.fs.setdefault((n,r.get("C",0)),[t,t,0,r["FS"]]); x[1]=t; x[2]+=1
     def fin(s):
         if s.th is None: return
         s.meas={"threshold":s.th,"threshold_from_recorded_parameter":s.rec}
+        if s.th<=0: s.lim.append("FS_EKF_THRESH is 0 (EKF failsafe disabled): test ratios were not checked against a threshold")
         s.lim.append("innovation values, EKF resets, yaw/position anomalies and AHRS-EKF comparison are not implemented")
         src="Recorded FS_EKF_THRESH" if s.rec else "EKF failsafe default 0.8 (ArduPilot Copter EKF failsafe docs; not re-verified; FS_EKF_THRESH not recorded)"
         for (n,c,f),w in sorted(s.w.items()):

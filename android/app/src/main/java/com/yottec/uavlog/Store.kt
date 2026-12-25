@@ -31,12 +31,14 @@ class Store(app: Application) : AndroidViewModel(app) {
   var screen by mutableStateOf("home")
   var detail by mutableStateOf<JSONObject?>(null)
   var focus by mutableStateOf<List<String>>(emptyList())
+  var selected by mutableStateOf<Set<String>?>(null)
   private var listener: Listener? = null
   init { File(root, "incoming").deleteRecursively(); refresh() }
   private fun refresh() {
     flights = root.listFiles().orEmpty().filter { File(it, "meta.txt").exists() }
       .sortedByDescending { it.lastModified() }
-      .map { val l = File(it, "meta.txt").readLines(); Flight(it, l[0], l.getOrElse(1) { "" }, l.getOrElse(2) { "" }) }
+      .mapNotNull { val l = File(it, "meta.txt").readLines()
+        l.firstOrNull()?.let { n -> Flight(it, n, l.getOrElse(1) { "" }, l.getOrElse(2) { "" }) } }
   }
   fun exportPdf(uri: Uri) {
     val d = openDir ?: return
@@ -56,7 +58,7 @@ class Store(app: Application) : AndroidViewModel(app) {
     val c = j.getJSONObject("report").optJSONObject("engineering_summary")?.optJSONObject("counts") ?: return ""
     return "critical ${c.optInt("critical")}, high ${c.optInt("high")}, medium ${c.optInt("medium")}, low ${c.optInt("low")}"
   }
-  fun deleteAll() { root.listFiles().orEmpty().forEach { it.deleteRecursively() }; open = null; refresh() }
+  fun deleteAll() { if (progress != null) return; root.listFiles().orEmpty().forEach { it.deleteRecursively() }; open = null; refresh() }
   fun cancel() { listener?.stop = true }
   fun delete(f: Flight) { f.dir.deleteRecursively(); refresh() }
   fun show(f: Flight, tab: Int = 0) = viewModelScope.launch {
@@ -68,7 +70,7 @@ class Store(app: Application) : AndroidViewModel(app) {
     val ch = j.getJSONObject("channels")
     for (g in ch.keys()) { val a = ch.getJSONArray(g); for (i in 0 until a.length()) {
       val t = a.getJSONObject(i).getJSONArray("t"); max = maxOf(max, t.getDouble(t.length() - 1)) } }
-    end = max.toFloat(); from = 0f; to = end; cursor = null; tab = 0; detail = null; focus = emptyList(); open = j
+    end = max.toFloat(); from = 0f; to = end; cursor = null; tab = 0; detail = null; focus = emptyList(); selected = null; open = j
   }
   fun importLog(uri: Uri) {
     if (progress != null) return
@@ -106,8 +108,7 @@ class Store(app: Application) : AndroidViewModel(app) {
           if (dest.exists()) {  // keep the earlier analysis instead of overwriting it
             val old = File(dest, "result.json")
             if (old.exists()) old.renameTo(File(dest, "result.${old.lastModified()}.json"))
-            File(tmp, "result.json").copyTo(File(dest, "result.json"), true)
-            File(tmp, "meta.txt").copyTo(File(dest, "meta.txt"), true)
+            for (n in listOf("result.json", "meta.txt")) check(File(tmp, n).renameTo(File(dest, n))) { "Could not save" }
             tmp.deleteRecursively()
           } else check(tmp.renameTo(dest)) { "Could not save" }
           openDir = dest

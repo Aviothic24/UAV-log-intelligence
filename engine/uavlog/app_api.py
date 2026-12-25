@@ -39,11 +39,11 @@ def build(path,listener=None):
         i=inst_of(name,row); sfx=f" #{i}" if i else ""
         for g,f in want.get(name,()):
             v=row.get(f)
-            if v is not None: add(g,f"{name}.{f}{sfx}",t,v)
+            if isinstance(v,(int,float)): add(g,f"{name}.{f}{sfx}",t,v)
         for g,(m,prs) in COMPUTED.items():
             if name==m:
                 for a,b in prs:
-                    if row.get(a) is not None and row.get(b) is not None: add(g,f"{m}.{a}-{b}{sfx}",t,row[a]-row[b])
+                    if isinstance(row.get(a),(int,float)) and isinstance(row.get(b),(int,float)): add(g,f"{m}.{a}-{b}{sfx}",t,row[a]-row[b])
     kw={"progress":listener.progress,"cancelled":listener.cancelled} if listener else {}
     r=analyze_file(path,sink=sink,**kw); defs=r.pop("definitions")
     ev=[(e["time_us"],e["type"].title()) for e in r["events"]]

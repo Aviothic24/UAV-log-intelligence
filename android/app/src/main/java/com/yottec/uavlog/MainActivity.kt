@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.painterResource
@@ -33,7 +34,7 @@ class MainActivity : ComponentActivity() {
     super.onCreate(b)
     if (!Python.isStarted()) Python.start(AndroidPlatform(applicationContext))
     setContent { MaterialTheme(colorScheme = darkColorScheme(primary = Blue, secondary = Cyan, background = Navy, surface = Navy, onSurface = Color(0xFFE6EDF7), surfaceVariant = Panel)) {
-      var intro by remember { mutableStateOf(true) }
+      var intro by rememberSaveable { mutableStateOf(true) }
       Surface(Modifier.fillMaxSize(), color = Navy) {
         if (intro) Intro { intro = false } else Box(Modifier.safeDrawingPadding().padding(12.dp)) { App(viewModel()) } } } }
   }
@@ -49,7 +50,7 @@ val Navy = Color(0xFF0B1220); val Panel = Color(0xFF111A2B); val Cyan = Color(0x
       s.progress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth())
         TextButton(s::cancel) { Text("Cancel") } }
       Text(s.status) } }
-    items(s.flights) { f -> Card(Modifier.fillMaxWidth().clickable { s.show(f) }) { Row(Modifier.padding(12.dp)) {
+    items(s.flights, key = { it.dir.name }) { f -> Card(Modifier.fillMaxWidth().clickable { s.show(f) }) { Row(Modifier.padding(12.dp)) {
       Column(Modifier.weight(1f)) { Text(f.name); Text(f.summary) }
       var sure by remember { mutableStateOf(false) }
       TextButton({ if (sure) s.delete(f) else sure = true }) { Text(if (sure) "Confirm" else "Delete") } } } }
@@ -98,12 +99,12 @@ fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
 
 @Composable fun Graphs(s: Store, ch: JSONObject, missing: JSONObject?) {
   val groups = remember(ch) { ch.keys().asSequence().toList() }
-  var chosen by remember(ch, s.focus) { mutableStateOf(if (s.focus.isNotEmpty()) groups.filter { it in s.focus }.toSet() else groups.take(3).toSet()) }
+  val chosen = s.selected ?: (if (s.focus.isNotEmpty()) groups.filter { it in s.focus } else groups.take(3)).toSet()
   fun window(a: Float, width: Float) { val w = width.coerceIn(minOf(0.5f, s.end), s.end)
     s.from = a.coerceIn(0f, s.end - w); s.to = s.from + w }
   Column {
     Row(Modifier.horizontalScroll(rememberScrollState())) { groups.forEach { g ->
-      FilterChip(g in chosen, { chosen = if (g in chosen) chosen - g else chosen + g }, { Text(g) }) } }
+      FilterChip(g in chosen, { s.selected = if (g in chosen) chosen - g else chosen + g }, { Text(g) }) } }
     if (missing != null && missing.length() > 0) Text("Not available in this log: " + missing.keys().asSequence().joinToString(", "), color = Muted, style = MaterialTheme.typography.labelSmall)
     Row { listOf("Zoom +" to 0.5f, "Zoom −" to 2f).forEach { (n, k) -> TextButton({
         val w = (s.to - s.from) * k; window((s.from + s.to) / 2 - w / 2, w) }) { Text(n) } }
@@ -235,7 +236,7 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
       Text(s.status, color = Muted) } } }
     item { Text("Recent flight analyses and findings summary", style = MaterialTheme.typography.titleMedium) }
     if (s.flights.isEmpty()) item { Text("No flights yet. Import an ArduPilot .bin log to begin.", color = Muted) }
-    items(s.flights) { f -> Card(Modifier.fillMaxWidth().clickable { s.show(f) }, colors = CardDefaults.cardColors(containerColor = Panel)) { Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    items(s.flights, key = { it.dir.name }) { f -> Card(Modifier.fillMaxWidth().clickable { s.show(f) }, colors = CardDefaults.cardColors(containerColor = Panel)) { Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
       Column(Modifier.weight(1f)) { Text(f.name, fontWeight = FontWeight.Medium); Text(f.summary, color = Muted)
         Text(if (f.counts.isEmpty()) "Findings: re-import to compute" else "Findings: ${f.counts}", color = Blue, style = MaterialTheme.typography.labelMedium) }
       var sure by remember { mutableStateOf(false) }
@@ -260,7 +261,7 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
       Text("Privacy and data handling", style = MaterialTheme.typography.titleMedium)
       Text("All decoding, diagnostics, graphs and PDF reports run on this device. Flight logs are copied into private app storage and are never uploaded. Cloud AI explanations are not part of this app version.")
       Text("Stored data", style = MaterialTheme.typography.titleMedium)
-      Button({ if (sure) { s.deleteAll(); sure = false } else sure = true }) { Text(if (sure) "Confirm: delete ALL stored flights" else "Delete all stored flights") } }
+      Button({ if (sure) { s.deleteAll(); sure = false } else sure = true }, enabled = s.progress == null) { Text(if (sure) "Confirm: delete ALL stored flights" else "Delete all stored flights") } }
   }
 }
 
@@ -336,7 +337,7 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
       Text("Related findings (temporal coincidence only, not causation)", style = MaterialTheme.typography.titleSmall) }
     items((f.optJSONArray("temporally_coincident")?.strs() ?: emptyList())) { rid -> all[rid]?.let { g -> TextButton({ s.detail = g }) { Text("${g.getString("severity")}: ${g.getString("title")}") } } }
     item { Button({
-        s.focus = groups; s.from = maxOf(0f, (st - 10).toFloat()); s.to = minOf(s.end, ((en ?: st) + 10).toFloat()); s.cursor = st.toFloat(); s.detail = null; s.tab = 6 },
+        s.focus = groups; s.selected = null; s.from = maxOf(0f, (st - 10).toFloat()); s.to = minOf(s.end, ((en ?: st) + 10).toFloat()); s.cursor = st.toFloat(); s.detail = null; s.tab = 6 },
         enabled = groups.isNotEmpty()) { Text("View Evidence Graph") }
       if (groups.isEmpty()) Text("No graph is linked to this finding.", color = Muted) }
   }

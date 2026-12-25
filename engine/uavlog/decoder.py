@@ -16,6 +16,7 @@ class Log:
         self.formats={}; self._c={}
         self._define(128,"FMT",89,"BBnNZ",["Type","Length","Name","Format","Columns"])
     def _define(self,t,name,length,fmt,cols):
+        if t!=128 and name=="FMT": name=f"FMT_{t}"  # only type 128 describes formats
         self.formats[t]=(name,length,fmt,cols)
         try:
             s=struct.Struct("<"+"".join(CODE[c] for c in fmt))
@@ -47,7 +48,7 @@ class Log:
                 elif c in SCALE: v=v*SCALE[c]
                 elif c in "fdg" and not math.isfinite(v): v=None
                 row[key]=v
-            if name=="FMT" and row["Length"]>=3:
+            if t==128 and row["Type"]!=128 and row["Length"]>=3:
                 self._define(row["Type"],row["Name"],row["Length"],row["Format"],row["Columns"].split(","))
             yield name,row
             i+=length

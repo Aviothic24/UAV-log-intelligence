@@ -17,12 +17,16 @@ def analyze(data,progress=None,cancelled=None,sink=None):
     counts=collections.Counter(); series=collections.defaultdict(list)
     params={}; found=set(); frames=set(); events=[]; modes=[]; errors=[]
     units={}; mults={}; fmtu={}; last={}; back=collections.Counter(); gaps=0
-    lo=hi=prev=None
+    lo=hi=prev=None; untimed=damaged=0
     ctx=Ctx(); mods,route=build(ctx)
     for name,row in log.records():
+        if name=="PARM" and not (isinstance(row.get("Name"),str) and "Value" in row and isinstance(row["Value"],(int,float,type(None)))):
+            damaged+=1; continue
         counts[name]+=1
         if sink: sink(name,row)
         t=row.get("TimeUS")
+        if t is None and name in ("ARM","EV","MODE","ERR"):  # damaged record: no timestamp to place it
+            untimed+=1; continue
         if t is not None and name not in ("FMTU","UNIT","MULT","PARM"):
             key=(name,None if name.startswith("PID") else row.get("I",row.get("Instance",row.get("C"))))
             if t<last.get(key,0): back[name]+=1
@@ -70,6 +74,8 @@ def analyze(data,progress=None,cancelled=None,sink=None):
     if log.truncated: warnings.append("final record truncated")
     if log.unknown: warnings.append("records with undefined message IDs (bytes remain in original file)")
     if log.undecodable: warnings.append("some defined formats could not be decoded")
+    if untimed: warnings.append(f"{untimed} event records without a timestamp skipped")
+    if damaged: warnings.append(f"{damaged} damaged parameter records skipped")
     if back: warnings.append("timestamps go backwards")
     if gaps: warnings.append(f"{gaps} time gaps over 10 s")
     size=len(data)
