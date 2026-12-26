@@ -49,67 +49,12 @@ fun statusColor(s: String) = when (s) { "good", "evaluated" -> Okc; "degraded" -
   }
 }
 
-fun DrawScope.sketch(kind: String, c: Offset, r: Float, col: Color) {
-  val st = Stroke(1.dp.toPx()); val u = r
-  when (kind) {
-    "airframe" -> {
-      for (i in 0 until 8) { val a = i * PI / 4 + PI / 8; val e = Offset(c.x + cos(a).toFloat() * u * 1.7f, c.y + sin(a).toFloat() * u * 1.7f)
-        drawLine(col, c, e, 1.dp.toPx()); drawCircle(col, u * 0.18f, e, style = st); drawCircle(col, u * 0.5f, e, style = Stroke(0.6.dp.toPx())) }
-      drawCircle(col, u * 0.4f, c, style = st); drawRoundRect(col, Offset(c.x - u * .7f, c.y - u * .25f), Size(u * 1.4f, u * .5f), CornerRadius(4f), style = st)
-    }
-    "fc" -> {
-      drawRoundRect(col, Offset(c.x - u * 1.3f, c.y - u * .9f), Size(u * 2.6f, u * 1.8f), CornerRadius(6f), style = st)
-      for (sx in listOf(-1f, 1f)) for (sy in listOf(-1f, 1f)) drawCircle(col, u * .1f, Offset(c.x + sx * u * 1.1f, c.y + sy * u * .7f), style = st)
-      drawRect(col, Offset(c.x - u * .4f, c.y - u * .35f), Size(u * .8f, u * .7f), style = st)
-      for (k in 0 until 7) drawLine(col, Offset(c.x - u * 1.0f + k * u * .33f, c.y - u * .9f), Offset(c.x - u * 1.0f + k * u * .33f, c.y - u * 1.15f), st.width)
-    }
-    "motor" -> {
-      drawCircle(col, u * .9f, c, style = st); drawCircle(col, u * .62f, c, style = st); drawCircle(col, u * .2f, c, style = st)
-      for (k in 0 until 12) { val a = k * PI / 6; drawLine(col, Offset(c.x + cos(a).toFloat() * u * .25f, c.y + sin(a).toFloat() * u * .25f), Offset(c.x + cos(a).toFloat() * u * .62f, c.y + sin(a).toFloat() * u * .62f), .6.dp.toPx()) }
-      drawLine(col, Offset(c.x - u * 1.6f, c.y), Offset(c.x + u * 1.6f, c.y), .6.dp.toPx())
-      drawRect(col, Offset(c.x + u * 1.5f, c.y - u * .35f), Size(u * 1.1f, u * .7f), style = st)
-      for (k in -1..1) drawLine(col, Offset(c.x + u * .9f, c.y + k * u * .15f), Offset(c.x + u * 1.5f, c.y + k * u * .2f), .6.dp.toPx())
-    }
-    "power" -> {
-      drawRoundRect(col, Offset(c.x - u * 1.5f, c.y - u * .55f), Size(u * 2.2f, u * 1.1f), CornerRadius(5f), style = st)
-      for (k in 1..3) drawLine(col, Offset(c.x - u * 1.5f + k * u * .55f, c.y - u * .55f), Offset(c.x - u * 1.5f + k * u * .55f, c.y + u * .55f), .6.dp.toPx())
-      drawRect(col, Offset(c.x + u * .7f, c.y - u * .2f), Size(u * .15f, u * .4f), style = st)
-      drawRect(col, Offset(c.x + u * 1.3f, c.y - u * .6f), Size(u * 1.2f, u * 1.2f), style = st); drawCircle(col, u * .25f, Offset(c.x + u * 1.9f, c.y), style = st)
-      drawLine(col, Offset(c.x + u * .85f, c.y), Offset(c.x + u * 1.3f, c.y), st.width)
-    }
-    "gps" -> {
-      drawCircle(col, u * .85f, c, style = st); drawCircle(col, u * .55f, c, style = st)
-      drawLine(col, Offset(c.x - u * .85f, c.y), Offset(c.x + u * .85f, c.y), .6.dp.toPx()); drawLine(col, Offset(c.x, c.y - u * .85f), Offset(c.x, c.y + u * .85f), .6.dp.toPx())
-      for (k in 1..3) drawArc(col, -50f, 100f, false, Offset(c.x + u * 1.2f - k * u * .3f, c.y - k * u * .3f), Size(k * u * .6f, k * u * .6f), style = Stroke(.7.dp.toPx()))
-    }
-    else -> { // rc transmitter
-      drawRoundRect(col, Offset(c.x - u * 1.5f, c.y - u * .7f), Size(u * 3f, u * 1.4f), CornerRadius(10f), style = st)
-      drawCircle(col, u * .3f, Offset(c.x - u * .7f, c.y + u * .1f), style = st); drawCircle(col, u * .3f, Offset(c.x + u * .7f, c.y + u * .1f), style = st)
-      drawLine(col, Offset(c.x - u * 1.2f, c.y - u * .7f), Offset(c.x - u * 1.5f, c.y - u * 1.3f), st.width); drawLine(col, Offset(c.x + u * 1.2f, c.y - u * .7f), Offset(c.x + u * 1.5f, c.y - u * 1.3f), st.width)
-      for (k in 0 until 4) drawLine(col, Offset(c.x - u * .4f + k * u * .27f, c.y - u * .55f), Offset(c.x - u * .4f + k * u * .27f, c.y - u * .3f), st.width)
-    }
-  }
-}
-val BP = mapOf("airframe" to "MULTIROTOR AIRFRAME - TOP VIEW", "fc" to "FLIGHT CONTROLLER - AVIONICS", "motor" to "BLDC MOTOR - ESC - PROPELLER",
-  "power" to "BATTERY - POWER DISTRIBUTION", "gps" to "GNSS - TELEMETRY LINK", "rc" to "RC TRANSMITTER - CONTROL LINK")
-/** Compact blueprint-style schematic banner (generic illustration, not a drawing of a specific product). Not used on the Graphs page. */
-@Composable fun Blueprint(kind: String) {
-  Box(Modifier.fillMaxWidth().height(60.dp).clip(RoundedCornerShape(10.dp)).background(Panel)) {
-    Canvas(Modifier.fillMaxSize()) {
-      var gx = 0f; while (gx < size.width) { drawLine(Color(0x1022D3EE), Offset(gx, 0f), Offset(gx, size.height), 1f); gx += 16.dp.toPx() }
-      var gy = 0f; while (gy < size.height) { drawLine(Color(0x1022D3EE), Offset(0f, gy), Offset(size.width, gy), 1f); gy += 16.dp.toPx() }
-      sketch(kind, Offset(size.height * 1.5f, size.height / 2), size.height * 0.27f, Color(0xAA38BDF8))
-    }
-    Text("${BP[kind] ?: ""}\nSCHEMATIC", Modifier.align(Alignment.CenterEnd).padding(end = 12.dp), color = Cyan.copy(alpha = .8f), style = MaterialTheme.typography.labelSmall)
-  }
-}
-
 @Composable fun Overview(j: JSONObject) {
   val r = j.getJSONObject("report"); val fw = r.getJSONObject("firmware"); val q = r.getJSONObject("quality"); val sensors = r.getJSONObject("sensors")
   val ch = j.getJSONObject("channels")
   LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
     item { Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel)) { Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-      Image(painterResource(R.drawable.drone), "Drone", Modifier.weight(0.42f).height(84.dp), contentScale = ContentScale.Fit)
+      DroneArt(Modifier.weight(0.42f).height(84.dp))
       Column(Modifier.weight(0.58f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(if (fw.isNull("vehicle")) "Vehicle unknown" else fw.getString("vehicle"), style = MaterialTheme.typography.titleMedium)
         Text("Firmware " + (if (fw.isNull("version")) "unknown" else fw.getString("version")), color = Muted)

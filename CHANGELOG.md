@@ -11,3 +11,5 @@ Root-cause, recommendations, parameter lookup, offline PDF, comparison, AI backe
 Branding and author update, intro animation and native splash, redesigned home, RATE/PID graphs, Engineering Flight Analysis, finding detail screens, office-format PDF.
 ## 0.7.0 (2026-12-25)
 Interactive cursor/tooltip graphs, expandable UI sections, blueprint banners, 7 s start-up with owner drone asset.
+## 0.7.1 (2026-12-25)
+Owner drone photo removed; original vector start-up (flying drone, falling drone, crashed airframe, Loading… loader); pen sketches replace header banners; graph tooltip shows time and values only.

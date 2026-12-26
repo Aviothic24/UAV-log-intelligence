@@ -230,7 +230,7 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
         Text("Rohit Kumar Rathore", color = Muted) }
       TextButton({ s.screen = "settings" }) { Text("Settings") } } }
     item { Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel)) { Column(Modifier.padding(16.dp)) {
-      Image(painterResource(R.drawable.drone), "Operator drone", Modifier.fillMaxWidth().height(140.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit)
+      DroneArt(Modifier.fillMaxWidth().height(120.dp))
       Text("OFFLINE ANALYSIS ENGINE", color = Cyan, style = MaterialTheme.typography.labelSmall)
       Text("${s.flights.size} flight log(s) stored on this device. Nothing is uploaded.", color = Muted)
       Spacer(Modifier.height(8.dp))
@@ -259,7 +259,7 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
     item { TextButton({ s.screen = "home" }) { Text("< Back") }
       Image(painterResource(R.drawable.logo), "Office logo", Modifier.height(72.dp))
       Text("UAV Log Intelligence", style = MaterialTheme.typography.headlineSmall)
-      Text("Version 0.7.0 (analysis engine 0.6.0, ruleset 1.0)", color = Muted)
+      Text("Version 0.7.1 (analysis engine 0.6.0, ruleset 1.0)", color = Muted)
       Text("About and credits", style = MaterialTheme.typography.titleMedium)
       Text("Author: Rohit Kumar Rathore\nEmail: RohitRathore.uavision@gmail.com\nOrganisation: YOTTEC SYSTEMS PVT LTD.")
       Text("Privacy and data handling", style = MaterialTheme.typography.titleMedium)
@@ -350,18 +350,20 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
 @Composable fun App(s: Store) {
   val j = s.open; val d = s.detail
   when {
-    j != null && d != null -> { BackHandler { s.detail = null }; FindingDetail(s, j, d) }
+    j != null && d != null -> { BackHandler { s.detail = null }; Box(Modifier.fillMaxSize()) { PenSketch("rc"); FindingDetail(s, j, d) } }
     j != null -> {
       BackHandler { s.open = null }
       Column {
         ScrollableTabRow(s.tab, edgePadding = 0.dp) { listOf("Overview", "Summary", "Analysis", "Findings", "Root cause", "Actions", "Graphs", "Timeline", "Data", "Reports").forEachIndexed { i, n ->
           Tab(s.tab == i, { s.tab = i }, text = { Text(n, maxLines = 1) }) } }
-        if (s.tab != 6) Blueprint(listOf("airframe", "fc", "motor", "gps", "power", "rc", "gps", "rc", "fc", "airframe")[s.tab])
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+        if (s.tab != 6) PenSketch(listOf("airframe", "fc", "motor", "gps", "power", "rc", "gps", "rc", "fc", "airframe")[s.tab])
         when (s.tab) { 0 -> Overview(j); 1 -> Summary(j); 2 -> Analysis(s, j); 3 -> Findings(s, j); 4 -> RootCause(j); 5 -> Actions(j)
           6 -> Graphs(s, j.getJSONObject("channels"), j.optJSONObject("missing")); 7 -> Timeline(s, j); 8 -> Data(j); else -> Reports(s) }
+        }
       }
     }
-    s.screen == "settings" -> { BackHandler { s.screen = "home" }; SettingsScreen(s) }
-    else -> Home(s)
+    s.screen == "settings" -> { BackHandler { s.screen = "home" }; Box(Modifier.fillMaxSize()) { PenSketch("fc"); SettingsScreen(s) } }
+    else -> Box(Modifier.fillMaxSize()) { PenSketch("airframe"); Home(s) }
   }
 }

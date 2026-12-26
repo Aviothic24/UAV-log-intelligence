@@ -134,11 +134,8 @@ fun buildPath(sr: Ser, from: Float, to: Float, lo: Float, hi: Float, w: Float, h
           val k = nearestIdx(sr.t, c)
           if (k < 0) Text("${sr.name}: no data", color = Muted, style = MaterialTheme.typography.labelSmall)
           else {
-            val dt = (sr.t[k] - c) * 1000f
-            val u = units[sr.name]?.let { " $it" } ?: " (unit not in log)"
+            val u = units[sr.name]?.let { " $it" } ?: ""
             Text("${sr.name} = ${"%.4g".format(sr.v[k])}$u", color = palette[i % palette.size], style = MaterialTheme.typography.labelSmall)
-            Text("  recorded sample at %.3f s".format(sr.t[k]) + (if (abs(dt) < 0.5f) "" else ", %.0f ms from cursor (nearest sample, not interpolated)".format(dt)),
-              color = Muted, style = MaterialTheme.typography.labelSmall)
           }
         }
       }
