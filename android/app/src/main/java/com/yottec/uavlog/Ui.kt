@@ -38,14 +38,13 @@ fun statusColor(s: String) = when (s) { "good", "evaluated" -> Okc; "degraded" -
 /** Expandable technical section: everything stays available, important parts open first. */
 @Composable fun Section(title: String, startOpen: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
   var open by rememberSaveable(title) { mutableStateOf(startOpen) }
-  Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel)) {
-    Column(Modifier.padding(12.dp)) {
-      Row(Modifier.fillMaxWidth().clickable { open = !open }, verticalAlignment = Alignment.CenterVertically) {
-        Text(title, Modifier.weight(1f), color = Cyan, style = MaterialTheme.typography.titleSmall)
-        Text(if (open) "−" else "+", color = Cyan, style = MaterialTheme.typography.titleMedium)
-      }
-      if (open) { Spacer(Modifier.height(8.dp)); content() }
+  Column(Modifier.fillMaxWidth()) {
+    HorizontalDivider()
+    Row(Modifier.fillMaxWidth().clickable { open = !open }.padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+      Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+      Text(if (open) "−" else "+", color = Orange, style = MaterialTheme.typography.titleLarge)
     }
+    if (open) { content(); Spacer(Modifier.height(12.dp)) }
   }
 }
 

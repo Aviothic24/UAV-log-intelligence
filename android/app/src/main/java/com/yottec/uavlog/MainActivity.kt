@@ -33,13 +33,13 @@ class MainActivity : ComponentActivity() {
     installSplashScreen()
     super.onCreate(b)
     if (!Python.isStarted()) Python.start(AndroidPlatform(applicationContext))
-    setContent { MaterialTheme(colorScheme = darkColorScheme(primary = Blue, secondary = Cyan, background = Navy, surface = Navy, onSurface = Color(0xFFE6EDF7), surfaceVariant = Panel)) {
+    setContent { Skin {
       var intro by rememberSaveable { mutableStateOf(true) }
       Surface(Modifier.fillMaxSize(), color = Navy) {
         if (intro) Intro { intro = false } else Box(Modifier.safeDrawingPadding().padding(12.dp)) { App(viewModel()) } } } }
   }
 }
-val Navy = Color(0xFF0B1220); val Panel = Color(0xFF111A2B); val Cyan = Color(0xFF22D3EE); val Blue = Color(0xFF38BDF8); val Muted = Color(0xFF93A4BD)
+val Navy = Night; val Panel = Color(0xFF1F2636); val Cyan = Color(0xFFFF9A6B); val Blue = Color(0xFFA9BEFF); val Muted = Color(0xFFA3ADC2)
 
 @Composable fun Dashboard(s: Store) {
   val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(s::importLog) }
@@ -219,40 +219,6 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
   }
 }
 
-@Composable fun Home(s: Store) {
-  val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(s::importLog) }
-  LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-    item { Row(verticalAlignment = Alignment.CenterVertically) {
-      Image(painterResource(R.drawable.logo), "Office logo", Modifier.height(52.dp))
-      Spacer(Modifier.width(12.dp))
-      Column(Modifier.weight(1f)) {
-        Text("UAV Log Intelligence", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-        Text("Rohit Kumar Rathore", color = Muted) }
-      TextButton({ s.screen = "settings" }) { Text("Settings") } } }
-    item { Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel)) { Column(Modifier.padding(16.dp)) {
-      DroneArt(Modifier.fillMaxWidth().height(120.dp))
-      Text("OFFLINE ANALYSIS ENGINE", color = Cyan, style = MaterialTheme.typography.labelSmall)
-      Text("${s.flights.size} flight log(s) stored on this device. Nothing is uploaded.", color = Muted)
-      Spacer(Modifier.height(8.dp))
-      Button({ pick.launch(arrayOf("*/*")) }, enabled = s.progress == null) { Text("Import Flight Log") }
-      s.progress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
-        TextButton(s::cancel) { Text("Cancel") } }
-      Text(s.status, color = Muted) } } }
-    item { Text("Recent flight analyses and findings summary", style = MaterialTheme.typography.titleMedium) }
-    if (s.flights.isEmpty()) item { Text("No flights yet. Import an ArduPilot .bin log to begin.", color = Muted) }
-    items(s.flights, key = { it.dir.name }) { f -> Card(Modifier.fillMaxWidth().clickable { s.show(f) }, colors = CardDefaults.cardColors(containerColor = Panel)) { Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-      Column(Modifier.weight(1f)) { Text(f.name, fontWeight = FontWeight.Medium); Text(f.summary, color = Muted)
-        Text(if (f.counts.isEmpty()) "Findings: re-import to compute" else "Findings: ${f.counts}", color = Blue, style = MaterialTheme.typography.labelMedium) }
-      var sure by remember { mutableStateOf(false) }
-      TextButton({ if (sure) s.delete(f) else sure = true }) { Text(if (sure) "Confirm" else "Delete") } } } }
-    item { val latest = s.flights.firstOrNull()
-      Text("Quick access (latest flight)", style = MaterialTheme.typography.titleMedium)
-      Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf("Graphs" to 6, "Engineering analysis" to 2, "Findings" to 3, "Reports" to 9).forEach { (n, t) ->
-          OutlinedButton({ latest?.let { s.show(it, t) } }, enabled = latest != null) { Text(n) } } } }
-  }
-}
-
 @Composable fun SettingsScreen(s: Store) {
   var sure by remember { mutableStateOf(false) }
   LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -353,17 +319,13 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
     j != null && d != null -> { BackHandler { s.detail = null }; Box(Modifier.fillMaxSize()) { PenSketch("rc"); FindingDetail(s, j, d) } }
     j != null -> {
       BackHandler { s.open = null }
-      Column {
-        ScrollableTabRow(s.tab, edgePadding = 0.dp) { listOf("Overview", "Summary", "Analysis", "Findings", "Root cause", "Actions", "Graphs", "Timeline", "Data", "Reports").forEachIndexed { i, n ->
-          Tab(s.tab == i, { s.tab = i }, text = { Text(n, maxLines = 1) }) } }
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+      FlightShell(s.tab, { s.tab = it }) {
         if (s.tab != 6) PenSketch(listOf("airframe", "fc", "motor", "gps", "power", "rc", "gps", "rc", "fc", "airframe")[s.tab])
         when (s.tab) { 0 -> Overview(j); 1 -> Summary(j); 2 -> Analysis(s, j); 3 -> Findings(s, j); 4 -> RootCause(j); 5 -> Actions(j)
           6 -> Graphs(s, j.getJSONObject("channels"), j.optJSONObject("missing")); 7 -> Timeline(s, j); 8 -> Data(j); else -> Reports(s) }
-        }
       }
     }
     s.screen == "settings" -> { BackHandler { s.screen = "home" }; Box(Modifier.fillMaxSize()) { PenSketch("fc"); SettingsScreen(s) } }
-    else -> Box(Modifier.fillMaxSize()) { PenSketch("airframe"); Home(s) }
+    else -> Home(s)
   }
 }
