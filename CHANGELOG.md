@@ -9,3 +9,5 @@ Deterministic diagnostics (9 modules), contract 1.2, Findings tab in Android (no
 Root-cause, recommendations, parameter lookup, offline PDF, comparison, AI backend with fallback; Android tabs (uncompiled).
 ## 0.6.0 (2026-12-24)
 Branding and author update, intro animation and native splash, redesigned home, RATE/PID graphs, Engineering Flight Analysis, finding detail screens, office-format PDF.
+## 0.7.0 (2026-12-25)
+Interactive cursor/tooltip graphs, expandable UI sections, blueprint banners, 7 s start-up with owner drone asset.

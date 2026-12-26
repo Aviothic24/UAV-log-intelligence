@@ -28,6 +28,10 @@ class Store(app: Application) : AndroidViewModel(app) {
   var cursor by mutableStateOf<Float?>(null)
   var tab by mutableStateOf(0)
   var openDir: File? = null
+  var panMode by mutableStateOf(false)
+  var fullWin by mutableStateOf<Pair<Float, Float>?>(null)
+  var fullData by mutableStateOf<Map<String, List<Triple<String, FloatArray, FloatArray>>>>(emptyMap())
+  var fullBusy by mutableStateOf(false)
   var screen by mutableStateOf("home")
   var detail by mutableStateOf<JSONObject?>(null)
   var focus by mutableStateOf<List<String>>(emptyList())
@@ -59,6 +63,26 @@ class Store(app: Application) : AndroidViewModel(app) {
     return "critical ${c.optInt("critical")}, high ${c.optInt("high")}, medium ${c.optInt("medium")}, low ${c.optInt("low")}"
   }
   fun deleteAll() { if (progress != null) return; root.listFiles().orEmpty().forEach { it.deleteRecursively() }; open = null; refresh() }
+  /** Re-reads the ORIGINAL log at full sample rate for the visible window (max 120 s) for the selected graphs. */
+  fun loadFull(groups: Set<String>) {
+    val d = openDir ?: return; val t0 = open?.getDouble("t0_s") ?: return; val a = from; val b = to
+    if (b - a > 120f) { status = "Zoom in to 120 s or less, then load full-rate data"; return }
+    fullBusy = true; status = "Loading full-rate data..."
+    viewModelScope.launch {
+      try {
+        val m = withContext(Dispatchers.IO) {
+          val py = Python.getInstance().getModule("uavlog.app_api"); val out = HashMap<String, List<Triple<String, FloatArray, FloatArray>>>()
+          for (g in groups) {
+            val o = JSONObject(py.callAttr("full_series", File(d, "log.bin").path, g, t0, a.toDouble(), b.toDouble()).toString())
+            out[g] = o.keys().asSequence().map { k -> val sr = o.getJSONObject(k); val t = sr.getJSONArray("t"); val v = sr.getJSONArray("v")
+              Triple(k, FloatArray(t.length()) { t.getDouble(it).toFloat() }, FloatArray(v.length()) { v.getDouble(it).toFloat() }) }.toList()
+          }
+          out
+        }
+        fullData = m; fullWin = Pair(a, b); status = "Full-rate data loaded for %.1f-%.1f s".format(a, b)
+      } catch (e: Throwable) { status = "Full-rate load failed: ${e.message}" } finally { fullBusy = false }
+    }
+  }
   fun cancel() { listener?.stop = true }
   fun delete(f: Flight) { f.dir.deleteRecursively(); refresh() }
   fun show(f: Flight, tab: Int = 0) = viewModelScope.launch {
@@ -70,7 +94,7 @@ class Store(app: Application) : AndroidViewModel(app) {
     val ch = j.getJSONObject("channels")
     for (g in ch.keys()) { val a = ch.getJSONArray(g); for (i in 0 until a.length()) {
       val t = a.getJSONObject(i).getJSONArray("t"); max = maxOf(max, t.getDouble(t.length() - 1)) } }
-    end = max.toFloat(); from = 0f; to = end; cursor = null; tab = 0; detail = null; focus = emptyList(); selected = null; open = j
+    end = max.toFloat(); from = 0f; to = end; cursor = null; tab = 0; detail = null; focus = emptyList(); fullData = emptyMap(); fullWin = null; selected = null; open = j
   }
   fun importLog(uri: Uri) {
     if (progress != null) return

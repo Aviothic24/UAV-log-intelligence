@@ -60,7 +60,7 @@ val Navy = Color(0xFF0B1220); val Panel = Color(0xFF111A2B); val Cyan = Color(0x
 fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
 @Composable fun Lines(l: List<String>) = LazyColumn { items(l) { Text(it, Modifier.padding(vertical = 4.dp)) } }
 
-@Composable fun Overview(j: JSONObject) {
+@Composable fun OverviewOld(j: JSONObject) {
   val r = j.getJSONObject("report"); val fw = r.getJSONObject("firmware"); val q = r.getJSONObject("quality")
   val sensors = r.getJSONObject("sensors")
   val out = mutableListOf(
@@ -106,9 +106,12 @@ fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
     Row(Modifier.horizontalScroll(rememberScrollState())) { groups.forEach { g ->
       FilterChip(g in chosen, { s.selected = if (g in chosen) chosen - g else chosen + g }, { Text(g) }) } }
     if (missing != null && missing.length() > 0) Text("Not available in this log: " + missing.keys().asSequence().joinToString(", "), color = Muted, style = MaterialTheme.typography.labelSmall)
-    Row { listOf("Zoom +" to 0.5f, "Zoom −" to 2f).forEach { (n, k) -> TextButton({
+    Row(Modifier.horizontalScroll(rememberScrollState())) { listOf("Zoom +" to 0.5f, "Zoom −" to 2f).forEach { (n, k) -> TextButton({
         val w = (s.to - s.from) * k; window((s.from + s.to) / 2 - w / 2, w) }) { Text(n) } }
-      TextButton({ window(0f, s.end) }) { Text("All") } }
+      TextButton({ window(0f, s.end) }) { Text("All") }
+      OutlinedButton({ s.panMode = !s.panMode }) { Text(if (s.panMode) "Mode: Pan" else "Mode: Cursor") }
+      TextButton({ s.loadFull(chosen) }, enabled = !s.fullBusy) { Text("Full-rate data") } }
+    if (s.status.isNotEmpty()) Text(s.status, color = Muted, style = MaterialTheme.typography.labelSmall)
     Text("%.1f–%.1f s".format(s.from, s.to) + (s.cursor?.let { "  cursor %.2f s".format(it) } ?: ""))
     LazyColumn { items(groups.filter { it in chosen }) { g -> Chart(s, g, ch.getJSONArray(g), ::window) } }
   }
@@ -116,7 +119,7 @@ fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
 
 val palette = listOf(Color(0xFF4FC3F7), Color(0xFFFFB74D), Color(0xFF81C784), Color(0xFFE57373), Color(0xFFBA68C8), Color(0xFFFFF176))
 
-@Composable fun Chart(s: Store, title: String, a: JSONArray, window: (Float, Float) -> Unit) {
+@Composable fun ChartOld(s: Store, title: String, a: JSONArray, window: (Float, Float) -> Unit) {
   val series = remember(a) { a.objects().map { o -> val t = o.getJSONArray("t"); val v = o.getJSONArray("v")
     o.getString("name") to List(t.length()) { t.getDouble(it).toFloat() to v.getDouble(it).toFloat() } } }
   val shown = series.flatMap { it.second }.filter { it.first in s.from..s.to }
@@ -158,9 +161,9 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
       if (items.isEmpty()) Text("No findings were raised by the implemented rules. This is not a statement that the aircraft is healthy.") }
     items(items) { f ->
       val t = (f.getDouble("start_us") / 1e6 - t0).toFloat()
-      Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).clickable { s.detail = f }) {
+      Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).clickable { s.detail = f }, colors = CardDefaults.cardColors(containerColor = Panel)) {
         Column(Modifier.padding(12.dp)) {
-          Text("${f.getString("severity").uppercase()} - ${f.getString("title")}", style = MaterialTheme.typography.titleSmall)
+          Row(verticalAlignment = Alignment.CenterVertically) { SevChip(f.getString("severity")); Spacer(Modifier.width(8.dp)); Text(f.getString("title"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall) }
           Text("%.1f s, phase %s, confidence %s".format(t, f.getString("phase"), f.getJSONObject("confidence").getString("level")))
           Text(f.getString("explanation"))
           Text("Evidence: " + f.getJSONArray("evidence").objects().joinToString { "${it.getString("message")}.${it.getString("field")}=${it.get("value")} ${it.getString("unit")}" })
@@ -227,6 +230,7 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
         Text("Rohit Kumar Rathore", color = Muted) }
       TextButton({ s.screen = "settings" }) { Text("Settings") } } }
     item { Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel)) { Column(Modifier.padding(16.dp)) {
+      Image(painterResource(R.drawable.drone), "Operator drone", Modifier.fillMaxWidth().height(140.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit)
       Text("OFFLINE ANALYSIS ENGINE", color = Cyan, style = MaterialTheme.typography.labelSmall)
       Text("${s.flights.size} flight log(s) stored on this device. Nothing is uploaded.", color = Muted)
       Spacer(Modifier.height(8.dp))
@@ -255,7 +259,7 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
     item { TextButton({ s.screen = "home" }) { Text("< Back") }
       Image(painterResource(R.drawable.logo), "Office logo", Modifier.height(72.dp))
       Text("UAV Log Intelligence", style = MaterialTheme.typography.headlineSmall)
-      Text("Version 0.6.0 (analysis engine 0.6.0, ruleset 1.0)", color = Muted)
+      Text("Version 0.7.0 (analysis engine 0.6.0, ruleset 1.0)", color = Muted)
       Text("About and credits", style = MaterialTheme.typography.titleMedium)
       Text("Author: Rohit Kumar Rathore\nEmail: RohitRathore.uavision@gmail.com\nOrganisation: YOTTEC SYSTEMS PVT LTD.")
       Text("Privacy and data handling", style = MaterialTheme.typography.titleMedium)
@@ -305,7 +309,7 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
   }
 }
 
-@Composable fun FindingDetail(s: Store, j: JSONObject, f: JSONObject) {
+@Composable fun FindingDetailOld(s: Store, j: JSONObject, f: JSONObject) {
   val r = j.getJSONObject("report"); val t0 = j.getDouble("t0_s"); val id = f.getString("id")
   val st = f.getDouble("start_us") / 1e6 - t0
   val en: Double? = if (f.isNull("end_us")) null else f.getDouble("end_us") / 1e6 - t0
@@ -352,6 +356,7 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
       Column {
         ScrollableTabRow(s.tab, edgePadding = 0.dp) { listOf("Overview", "Summary", "Analysis", "Findings", "Root cause", "Actions", "Graphs", "Timeline", "Data", "Reports").forEachIndexed { i, n ->
           Tab(s.tab == i, { s.tab = i }, text = { Text(n, maxLines = 1) }) } }
+        if (s.tab != 6) Blueprint(listOf("airframe", "fc", "motor", "gps", "power", "rc", "gps", "rc", "fc", "airframe")[s.tab])
         when (s.tab) { 0 -> Overview(j); 1 -> Summary(j); 2 -> Analysis(s, j); 3 -> Findings(s, j); 4 -> RootCause(j); 5 -> Actions(j)
           6 -> Graphs(s, j.getJSONObject("channels"), j.optJSONObject("missing")); 7 -> Timeline(s, j); 8 -> Data(j); else -> Reports(s) }
       }
