@@ -52,13 +52,15 @@ fun statusColor(s: String) = when (s) { "good", "evaluated" -> Okc; "degraded" -
   val r = j.getJSONObject("report"); val fw = r.getJSONObject("firmware"); val q = r.getJSONObject("quality"); val sensors = r.getJSONObject("sensors")
   val ch = j.getJSONObject("channels")
   LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-    item { Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel)) { Column(Modifier.padding(12.dp)) {
+    item { Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
       Hud(j)
-      Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(if (fw.isNull("vehicle")) "Vehicle unknown" else fw.getString("vehicle"), style = MaterialTheme.typography.titleMedium)
-        Text("Firmware " + (if (fw.isNull("version")) "unknown" else fw.getString("version")), color = Muted)
-        Text("Log span " + (if (r.isNull("duration_s")) "unavailable" else "%.1f s".format(r.getDouble("duration_s"))), color = Muted)
-        Chip("DATA " + q.getString("status").uppercase(), statusColor(q.getString("status"))) } } } }
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf("Vehicle" to if (fw.isNull("vehicle")) "Unknown" else fw.getString("vehicle"),
+          "Firmware" to if (fw.isNull("version")) "Unknown" else fw.getString("version"),
+          "Log span" to if (r.isNull("duration_s")) "Unavailable" else "%.1f s".format(r.getDouble("duration_s"))).forEach { (label, value) ->
+          Card(Modifier.weight(1f), colors = CardDefaults.cardColors(containerColor = Panel)) { Column(Modifier.padding(10.dp)) {
+            Text(label, color = Muted, style = MaterialTheme.typography.labelSmall); Text(value, style = MaterialTheme.typography.titleMedium, maxLines = 1) } } } }
+      Chip("DATA " + q.getString("status").uppercase(), statusColor(q.getString("status"))) } }
     item { Section("Data quality and warnings", true) {
       Text("Records: ${q.getInt("records")}   Skipped bytes: ${q.getInt("skipped_bytes")}   Truncated: ${q.getBoolean("truncated")}")
       val w = q.getJSONArray("warnings").strs(); Text(if (w.isEmpty()) "No decoder warnings." else w.joinToString("\n") { "- $it" }, color = if (w.isEmpty()) Okc else Warn) } }
@@ -70,7 +72,7 @@ fun statusColor(s: String) = when (s) { "good", "evaluated" -> Okc; "degraded" -
       val rows = mutableListOf<String>()
       for (g in listOf("Altitude", "GPS speed", "GPS satellites", "Battery voltage", "Current", "Vibration")) {
         if (!ch.has(g)) rows += "$g: unavailable" else ch.getJSONArray(g).objects().forEach { rows += "${it.getString("name")}: min %.2f, max %.2f".format(it.getDouble("min"), it.getDouble("max")) } }
-      Text(rows.joinToString("\n")) } }
+      rows.forEach { row -> Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) { Text(row.substringBefore(": "), Modifier.weight(1f)); Text(row.substringAfter(": "), color = Blue) } } } }
     item { Section("Diagnostic modules", false) {
       r.getJSONArray("diagnostics").objects().forEach { d -> Row(verticalAlignment = Alignment.CenterVertically) {
         Chip(d.getString("status").uppercase().replace('_', ' '), statusColor(d.getString("status"))); Spacer(Modifier.width(8.dp))

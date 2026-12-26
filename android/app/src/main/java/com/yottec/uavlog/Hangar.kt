@@ -7,6 +7,7 @@ import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.pointer.*
 import kotlin.math.*
+import kotlin.random.Random
 
 private class V(val x: Float, val y: Float, val z: Float) {
   operator fun plus(o: V) = V(x+o.x, y+o.y, z+o.z)
@@ -24,6 +25,11 @@ private val kinds = listOf(Kind(0xFFF2F4F7,0xFFFF6B2C,2,.27f,.09f,.13f,.05f), Ki
   Kind(0xFFF2F4F7,0xFF3E63DD,3,.26f,.07f,.14f,.045f, true), Kind(0xFF46A758,0xFFF2F4F7,2,.26f,.095f,.095f,.06f),
   Kind(0xFF9B6BDF,0xFF20242C,4,.28f,.08f,.13f,.04f))
 private class Drone(val i: Int, var p: V) { var v = V(0f,0f,0f); var down = 0f; var safe = 2.5f; var spark = 0f; var at = Offset.Zero }
+private class Spark(var p: V, var v: V, val life: Float, val w: Float) { var age = 0f }
+private fun MutableList<Spark>.burst(at: V, n: Int) = repeat(n) {
+  if (size < 450) { val a = Random.nextFloat()*6.283f; val s = .3f + Random.nextFloat()*Random.nextFloat()*2.4f
+    add(Spark(at, V(cos(a)*s, sin(a)*s - .55f, (Random.nextFloat() - .5f)*s), .25f + Random.nextFloat()*.8f, .003f + Random.nextFloat()*.007f)) }
+}
 private fun shell(k: Kind): List<List<V>> {
   val rings = listOf(.5f to k.h, 1f to .01f, .85f to -k.h*.7f, .4f to -k.h).map { (r, y) -> (0 until 10).map { val a = (it*PI/5).toFloat(); V(k.w*r*cos(a), y, k.l*r*sin(a)) } }
   return (0 until 3).flatMap { n -> (0 until 10).map { listOf(rings[n][it], rings[n][(it+1)%10], rings[n+1][(it+1)%10], rings[n+1][it]) } } + listOf(rings[3])
@@ -35,6 +41,7 @@ private fun shell(k: Kind): List<List<V>> {
   val bodies = remember { kinds.map(::shell) }
   val scene = remember { floatArrayOf(1f, 1f, 1f, 1f) }   // half width, half height, unit, floor
   val finger = remember { arrayOfNulls<Offset>(1) }
+  val sparks = remember { mutableListOf<Spark>() }
   var time by remember { mutableFloatStateOf(0f) }
   LaunchedEffect(Unit) {
     var last = withFrameNanos { it }
@@ -63,6 +70,10 @@ private fun shell(k: Kind): List<List<V>> {
           if (a.safe <= 0f && b.safe <= 0f && drones.count { it.down > 0f } < 3) { val hit = if ((time*10).toInt() % 2 == 0) a else b; hit.down = 14f; a.safe = 2f; b.safe = 2f }
         }
       }
+      drones.forEach { if (it.spark > .5f && Random.nextFloat() < .28f) sparks.burst(it.p, 3 + Random.nextInt(12)) }   // irregular crackle
+      sparks.forEach { q -> q.age += dt; q.v = V(q.v.x*(1f - 1.8f*dt), q.v.y*(1f - 1.8f*dt) + 3.2f*dt, q.v.z*(1f - 1.8f*dt)); q.p += q.v*dt
+        if (q.p.y > floor + .13f && q.v.y > 0f) { q.p = V(q.p.x, floor + .13f, q.p.z); q.v = V(q.v.x*.6f, -q.v.y*.4f, q.v.z*.6f) } }
+      sparks.removeAll { it.age >= it.life }
       time += dt
     }
   }
@@ -70,7 +81,7 @@ private fun shell(k: Kind): List<List<V>> {
     awaitPointerEventScope { while (true) { val e = awaitPointerEvent()
       val at = e.changes.firstOrNull { it.pressed || it.type == PointerType.Mouse }?.position
       finger[0] = if (e.type == PointerEventType.Exit) null else at
-      if (e.type == PointerEventType.Press && at != null) drones.filter { it.down > 0f && (it.at - at).getDistance() < scene[2]*.35f }.forEach { it.spark = 1.2f } } }
+      if (e.type == PointerEventType.Press && at != null) drones.filter { it.down > 0f && (it.at - at).getDistance() < scene[2]*.35f }.forEach { it.spark = 1.2f; sparks.burst(it.p, 70) } } }
   }) {
     val t = time
     val u = min(size.width, size.height*1.4f)/2.3f
@@ -106,11 +117,15 @@ private fun shell(k: Kind): List<List<V>> {
       drawLine(accent, at(V(0f,-k.h - .004f,-k.l*.3f)), at(V(0f,-k.h - .004f,k.l*.3f)), .022f*px, StrokeCap.Round)
       val cam = at(V(0f, k.h + .02f, -k.l*.8f)); drawCircle(Color(0xFF242A36), .033f*px, cam); drawCircle(Color(0xFF39D0FF), .012f*px, cam)
       order.filter { it.second <= d.p.z }.forEach { arm(it.first) }
-      if (d.spark > 0f) repeat(9) { n ->
-        var from = d.at; val a = n*.7f + t*13f
-        repeat(3) { step -> val to = from + Offset(cos(a + sin(t*47f + n + step)), sin(a + cos(t*39f + n*step)))*(.08f*px)
-          drawLine(if (n % 2 == 0) Color(0xFF7FE7FF) else Color(0xFFFFE27A), from, to, .012f*px, StrokeCap.Round); from = to }
-      }
+    }
+    drones.filter { it.spark > .5f }.forEach { d -> val o = project(d.p); val r = u*(.1f + Random.nextFloat()*.12f)
+      drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = .8f), Color(0x66FFB347), Color.Transparent), o, r), r, o, blendMode = BlendMode.Plus) }
+    sparks.forEach { q ->
+      val left = 1f - q.age/q.life
+      val hot = if (left > .65f) lerp(Color(0xFFFFD45A), Color.White, (left - .65f)/.35f) else lerp(Color(0xFFC2320A), Color(0xFFFFD45A), left/.65f)
+      val head = project(q.p); val tail = project(q.p - q.v*(.05f*left + .012f))
+      drawLine(Color(0xFFFF7A18).copy(alpha = .28f*left), tail, head, q.w*u*3.5f, StrokeCap.Round, blendMode = BlendMode.Plus)
+      drawLine(Brush.linearGradient(listOf(Color.Transparent, hot), tail, head), tail, head, q.w*u*(.5f + left), StrokeCap.Round, blendMode = BlendMode.Plus)
     }
   }
 }
