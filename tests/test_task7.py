@@ -18,9 +18,9 @@ def test_header_banners_removed_and_pen_sketches_not_on_graph_page():
     g=m[m.index("@Composable fun Graphs("):]; g=g[:g.index("\n}\n")]; assert "PenSketch" not in g
     assert m.count("PenSketch(")>=3 and 'PenSketch("airframe")' in src("Look.kt")    # tabs, settings, finding detail, home
     assert "fun BoxScope.PenSketch" in src("Sketches.kt")
-def test_intro_spec():                                    # drones only: about 9 seconds, no text, not skippable
+def test_intro_spec():                                    # about 9 seconds, progress slider and "Loading..." only
     i=src("Intro.kt")
-    assert "INTRO_MS = 9000" in i and "Hangar(" in i and "Text(" not in i and ".clickable {" not in i
+    assert "INTRO_MS = 9000" in i and "Hangar(" in i and 'Text("Loading..."' in i and i.count("Text(")==1 and ".clickable {" not in i
 def test_resources_branding_version():
     for f in("drawable-nodpi/logo.png","values/themes.xml"): assert (RES/f).exists(),f
     assert "installSplashScreen" in src("MainActivity.kt") and 'versionName="0.7.1"' in pathlib.Path("android/app/build.gradle.kts").read_text()
