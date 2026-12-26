@@ -1,4 +1,5 @@
 package com.yottec.uavlog
+import androidx.compose.foundation.background
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.*
@@ -238,24 +239,28 @@ fun JSONArray.strs() = (0 until length()).map { getString(it) }
 @Composable fun Summary(j: JSONObject) {
   val sm = j.getJSONObject("report").optJSONObject("engineering_summary")
   if (sm == null) { Text("Summary is not available for this stored analysis. Re-import the log."); return }
-  val t0 = j.getDouble("t0_s"); val c = sm.getJSONObject("counts")
-  fun lst(k: String) = sm.getJSONArray(k).strs().joinToString("\n") { "- $it" }.ifEmpty { "none" }
-  LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-    item { Text("Engineering analysis summary", style = MaterialTheme.typography.titleMedium)
-      Text("Data quality: ${sm.getString("data_quality")}")
-      Text("Findings: ${sm.getInt("total")} - " + c.keys().asSequence().joinToString { "$it ${c.getInt(it)}" }.ifEmpty { "none" })
-      Text("Affected subsystems: " + sm.getJSONArray("affected_subsystems").strs().joinToString().ifEmpty { "none" })
-      Text("Primary observed anomalies", style = MaterialTheme.typography.titleSmall) }
-    items(sm.getJSONArray("primary_anomalies").objects()) { a ->
-      Text("[${a.getString("severity")}] ${a.getString("title")} (${a.getString("id")}, %.1f s)".format(a.getDouble("start_us") / 1e6 - t0)) }
-    item { Text("Best-supported explanations (evidence grades, not confirmed faults)", style = MaterialTheme.typography.titleSmall)
-      Text(sm.getJSONArray("strongest_explanations").objects().joinToString("\n") { "- ${it.getString("hypothesis")} [${it.getString("label")}]" }.ifEmpty { "none" })
-      Text("Alternative explanations", style = MaterialTheme.typography.titleSmall)
-      Text(sm.getJSONArray("alternative_explanations").objects().joinToString("\n") { "- ${it.getString("hypothesis")} [${it.getString("label")}]" }.ifEmpty { "none" })
-      Text("Required inspections", style = MaterialTheme.typography.titleSmall); Text(lst("required_inspections"))
-      Text("Missing data and limitations", style = MaterialTheme.typography.titleSmall); Text(lst("missing_data"))
-      Text("Recommended verification", style = MaterialTheme.typography.titleSmall); Text(lst("verification_steps"))
-      Text(sm.getString("safety_statement"), fontWeight = FontWeight.Bold) }
+  val t0 = j.getDouble("t0_s"); val c = sm.getJSONObject("counts"); val total = sm.getInt("total")
+  var technical by remember { mutableStateOf(false) }
+  val names = mapOf("imu" to "Vibration and motion sensors", "ekf" to "Position estimator", "gps" to "GPS", "compass" to "Compass",
+    "attitude" to "Attitude control", "control" to "Flight control", "rc" to "Radio link", "events" to "Failsafe events", "power" to "Battery and power")
+  val block: @Composable (String, List<String>, String) -> Unit = { title, lines, empty ->
+    Column(Modifier.fillMaxWidth().background(Panel.copy(alpha = .92f)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+      Text(title, style = MaterialTheme.typography.titleMedium, color = Cyan)
+      if (lines.isEmpty()) Text(empty, color = Muted) else lines.forEach { Text("•  $it") } } }
+  val causes: (String) -> List<String> = { k -> sm.getJSONArray(k).objects().map { "${it.getString("hypothesis")} (evidence: ${it.getString("label")})" } }
+  val missing = sm.getJSONArray("missing_data").strs().toList()
+  LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    item { block(if (total == 0) "No problems flagged by the automatic checks" else "$total item(s) need your attention",
+      listOf("Log data quality: ${sm.getString("data_quality")}") + c.keys().asSequence().map { "${it.replaceFirstChar(Char::uppercase)} severity: ${c.getInt(it)}" }.toList(), "") }
+    item { block("What we noticed", sm.getJSONArray("primary_anomalies").objects().map { "${it.getString("title")}, at %.0f s (${it.getString("severity")})".format(it.getDouble("start_us")/1e6 - t0) }, "Nothing unusual was flagged.") }
+    item { block("Possible reasons (not confirmed)", causes("strongest_explanations"), "No explanation needed.") }
+    item { block("Other possible reasons", causes("alternative_explanations"), "None.") }
+    item { block("What to inspect", sm.getJSONArray("required_inspections").strs().toList(), "No specific inspection suggested.") }
+    item { block("How to confirm", sm.getJSONArray("verification_steps").strs().toList(), "No extra steps suggested.") }
+    item { block("Not fully checked", missing.map { val key = it.substringBefore('.'); names[key] ?: key.replaceFirstChar(Char::uppercase) }.distinct(), "Nothing listed.")
+      TextButton({ technical = !technical }) { Text(if (technical) "Hide technical detail" else "Show technical detail") }
+      if (technical) block("Missing data and limitations", missing, "None.") }
+    item { Text(sm.getString("safety_statement"), fontWeight = FontWeight.Bold) }
   }
 }
 

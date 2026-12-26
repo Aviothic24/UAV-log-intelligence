@@ -52,9 +52,9 @@ fun statusColor(s: String) = when (s) { "good", "evaluated" -> Okc; "degraded" -
   val r = j.getJSONObject("report"); val fw = r.getJSONObject("firmware"); val q = r.getJSONObject("quality"); val sensors = r.getJSONObject("sensors")
   val ch = j.getJSONObject("channels")
   LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-    item { Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel)) { Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-      DroneArt(Modifier.weight(0.42f).height(84.dp))
-      Column(Modifier.weight(0.58f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    item { Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Panel)) { Column(Modifier.padding(12.dp)) {
+      Hud(j)
+      Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(if (fw.isNull("vehicle")) "Vehicle unknown" else fw.getString("vehicle"), style = MaterialTheme.typography.titleMedium)
         Text("Firmware " + (if (fw.isNull("version")) "unknown" else fw.getString("version")), color = Muted)
         Text("Log span " + (if (r.isNull("duration_s")) "unavailable" else "%.1f s".format(r.getDouble("duration_s"))), color = Muted)

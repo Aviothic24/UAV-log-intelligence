@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.*
@@ -66,9 +67,11 @@ private val Head = FontFamily(android.graphics.Typeface.create("sans-serif-conde
             OutlinedButton({ latest?.let { s.show(it, t) } }, enabled = latest != null) { Text(n) } } } }
     }
   }
+  Box(Modifier.fillMaxSize()) { PenSketch("airframe")
   BoxWithConstraints(Modifier.fillMaxSize()) {
     if (maxWidth > 700.dp) Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) { stage(Modifier.weight(1.4f).fillMaxHeight()); ledger(Modifier.weight(1f)) }
     else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { stage(Modifier.fillMaxWidth().weight(1.2f)); ledger(Modifier.weight(1f)) }
+  }
   }
 }
 
@@ -80,9 +83,9 @@ private val Head = FontFamily(android.graphics.Typeface.create("sans-serif-conde
       Column(Modifier.width(160.dp).verticalScroll(rememberScrollState())) { names.forEachIndexed { i, n ->
         Text(n, Modifier.fillMaxWidth().background(if (i == tab) Orange else Color.Transparent, RoundedCornerShape(2.dp)).clickable { pick(i) }.padding(12.dp),
           color = if (i == tab) Night else Muted, style = MaterialTheme.typography.titleMedium) } }
-      Box(Modifier.weight(1f).padding(start = 20.dp)) { content() } }
+      Box(Modifier.weight(1f).padding(start = 20.dp).clipToBounds()) { content() } }
     else Column {
       ScrollableTabRow(tab, edgePadding = 0.dp) { names.forEachIndexed { i, n -> Tab(tab == i, { pick(i) }, text = { Text(n, maxLines = 1) }) } }
-      Box(Modifier.weight(1f).fillMaxWidth()) { content() } }
+      Box(Modifier.weight(1f).fillMaxWidth().clipToBounds()) { content() } }
   }
 }

@@ -1,96 +1,41 @@
 package com.yottec.uavlog
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.lerp
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.unit.dp
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.random.Random
+import androidx.compose.ui.geometry.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.*
+import kotlin.math.*
 
-/** Wobbly, double-pass strokes that imitate a ball-point pen. Seeded, so a page always shows the same sketch. */
-private class Pen(val ds: DrawScope, val col: Color, val rnd: Random, val w: Float) {
-  fun j(a: Float) = (rnd.nextFloat() - 0.5f) * a
-  fun stroke(p: Path) = ds.drawPath(p, col, style = Stroke(w, cap = StrokeCap.Round, join = StrokeJoin.Round))
-  fun line(a: Offset, b: Offset, amp: Float = 2.4f) {
-    repeat(2) {
-      val p = Path(); p.moveTo(a.x + j(amp), a.y + j(amp))
-      p.quadraticBezierTo((a.x + b.x) / 2f + j(amp * 2f), (a.y + b.y) / 2f + j(amp * 2f), b.x + j(amp), b.y + j(amp)); stroke(p)
-    }
-  }
-  fun dash(a: Offset, b: Offset, n: Int = 16) { var i = 0; while (i < n) { line(lerp(a, b, i / n.toFloat()), lerp(a, b, (i + 1) / n.toFloat()), 0.8f); i += 2 } }
-  fun arc(c: Offset, r: Float, from: Float, sweep: Float) {
-    repeat(2) {
-      val p = Path(); val n = 26
-      for (i in 0..n) { val a = (from + sweep * i / n) * PI / 180; val rr = r * (1f + j(0.04f)); val x = c.x + (cos(a) * rr).toFloat(); val y = c.y + (sin(a) * rr).toFloat(); if (i == 0) p.moveTo(x, y) else p.lineTo(x, y) }
-      stroke(p)
-    }
-  }
-  fun circle(c: Offset, r: Float) = arc(c, r, -12f, 380f)
-  fun rect(x: Float, y: Float, w: Float, h: Float) {
-    line(Offset(x - 4f, y), Offset(x + w + 3f, y)); line(Offset(x + w, y - 3f), Offset(x + w + 1f, y + h + 4f))
-    line(Offset(x + w + 3f, y + h), Offset(x - 3f, y + h)); line(Offset(x, y + h + 3f), Offset(x - 1f, y - 4f))
-  }
-  fun dim(a: Offset, b: Offset) { line(a, b); line(Offset(a.x, a.y - 8f), Offset(a.x, a.y + 8f), 1f); line(Offset(b.x, b.y - 8f), Offset(b.x, b.y + 8f), 1f) }
-}
-
-private fun DrawScope.pen(kind: String, c: Offset, u: Float) {
-  val pen = Pen(this, Color(0xFF7DD3FC).copy(alpha = 0.15f), Random(kind.hashCode()), 1.3.dp.toPx())
+private fun DrawScope.sketch(kind: Int, c: Offset, r: Float) {
+  val ink = Color(0xFF7FB4E0).copy(alpha = .2f); val pen = Stroke(2.5f, cap = StrokeCap.Round)
+  fun p(x: Float, y: Float) = c + Offset(x*r, y*r)
+  fun line(a: Float, b: Float, x: Float, y: Float) = drawLine(ink, p(a, b), p(x, y), 2.5f, StrokeCap.Round)
+  fun ring(x: Float, y: Float, q: Float) = drawCircle(ink, q*r, p(x, y), style = pen)
+  fun box(x: Float, y: Float, w: Float, h: Float) = drawRect(ink, p(x, y), Size(w*r, h*r), style = pen)
+  fun spoke(deg: Int, from: Float, to: Float) { val a = deg*PI.toFloat()/180f; line(from*cos(a), from*sin(a), to*cos(a), to*sin(a)) }
   when (kind) {
-    "airframe" -> {
-      for (i in 0 until 6) { val a = i * PI / 3 + PI / 6; val e = Offset(c.x + (cos(a) * u * 1.5f).toFloat(), c.y + (sin(a) * u * 1.2f).toFloat())
-        pen.line(c, e); pen.circle(e, u * 0.12f); pen.arc(e, u * 0.42f, 20f, 140f); pen.arc(e, u * 0.42f, 200f, 140f) }
-      pen.circle(c, u * 0.36f); pen.rect(c.x - u * 0.3f, c.y - u * 0.18f, u * 0.6f, u * 0.36f)
-      pen.dash(Offset(c.x, c.y - u * 1.5f), Offset(c.x, c.y + u * 1.5f)); pen.dim(Offset(c.x - u * 1.6f, c.y + u * 1.7f), Offset(c.x + u * 1.6f, c.y + u * 1.7f))
-    }
-    "fc" -> {
-      pen.rect(c.x - u * 1.2f, c.y - u * 0.8f, u * 2.4f, u * 1.6f)
-      for (sx in listOf(-1f, 1f)) for (sy in listOf(-1f, 1f)) pen.circle(Offset(c.x + sx * u * 1.0f, c.y + sy * u * 0.62f), u * 0.08f)
-      pen.rect(c.x - u * 0.45f, c.y - u * 0.35f, u * 0.5f, u * 0.5f); pen.rect(c.x + u * 0.25f, c.y - u * 0.3f, u * 0.4f, u * 0.3f)
-      for (k in 0 until 7) pen.line(Offset(c.x - u * 0.9f + k * u * 0.3f, c.y - u * 0.8f), Offset(c.x - u * 0.9f + k * u * 0.3f, c.y - u * 1.05f), 1f)
-      pen.circle(Offset(c.x + u * 1.9f, c.y), u * 0.4f); pen.circle(Offset(c.x + u * 1.9f, c.y), u * 0.25f); pen.dash(Offset(c.x + u * 1.2f, c.y), Offset(c.x + u * 1.5f, c.y), 6)
-    }
-    "motor" -> {
-      pen.circle(c, u * 0.9f); pen.circle(c, u * 0.6f); pen.circle(c, u * 0.18f)
-      for (k in 0 until 12) { val a = k * PI / 6; pen.line(Offset(c.x + (cos(a) * u * 0.25f).toFloat(), c.y + (sin(a) * u * 0.25f).toFloat()), Offset(c.x + (cos(a) * u * 0.6f).toFloat(), c.y + (sin(a) * u * 0.6f).toFloat()), 1f) }
-      pen.dash(Offset(c.x - u * 1.8f, c.y), Offset(c.x + u * 1.2f, c.y)); pen.rect(c.x + u * 1.3f, c.y - u * 0.35f, u * 1.0f, u * 0.7f)
-      for (k in -1..1) pen.line(Offset(c.x + u * 0.9f, c.y + k * u * 0.12f), Offset(c.x + u * 1.3f, c.y + k * u * 0.18f), 1f)
-      pen.arc(Offset(c.x - u * 1.4f, c.y), u * 0.5f, 100f, 160f); pen.arc(Offset(c.x - u * 1.4f, c.y), u * 0.5f, 280f, 160f)
-    }
-    "power" -> {
-      pen.rect(c.x - u * 1.6f, c.y - u * 0.55f, u * 2.2f, u * 1.1f); for (k in 1..3) pen.line(Offset(c.x - u * 1.6f + k * u * 0.55f, c.y - u * 0.55f), Offset(c.x - u * 1.6f + k * u * 0.55f, c.y + u * 0.55f), 1f)
-      pen.rect(c.x + u * 0.6f, c.y - u * 0.2f, u * 0.2f, u * 0.4f); pen.rect(c.x + u * 1.3f, c.y - u * 0.7f, u * 1.3f, u * 1.4f)
-      pen.circle(Offset(c.x + u * 1.95f, c.y), u * 0.3f); pen.line(Offset(c.x + u * 0.8f, c.y), Offset(c.x + u * 1.3f, c.y)); pen.dim(Offset(c.x - u * 1.6f, c.y + u * 1.0f), Offset(c.x + u * 0.6f, c.y + u * 1.0f))
-    }
-    "gps" -> {
-      pen.circle(c, u * 0.8f); pen.circle(c, u * 0.5f); pen.line(Offset(c.x - u * 0.8f, c.y), Offset(c.x + u * 0.8f, c.y), 1f); pen.line(Offset(c.x, c.y - u * 0.8f), Offset(c.x, c.y + u * 0.8f), 1f)
-      pen.line(Offset(c.x, c.y + u * 0.8f), Offset(c.x, c.y + u * 1.5f)); for (k in 1..3) pen.arc(Offset(c.x + u * 0.9f, c.y - u * 0.9f), u * 0.35f * k, -90f, 90f)
-      pen.rect(c.x - u * 1.8f, c.y - u * 1.5f, u * 0.5f, u * 0.25f); pen.rect(c.x - u * 1.1f, c.y - u * 1.5f, u * 0.5f, u * 0.25f); pen.dash(Offset(c.x - u * 1.3f, c.y - u * 1.2f), Offset(c.x - u * 0.5f, c.y - u * 0.5f), 8)
-    }
-    else -> {
-      pen.rect(c.x - u * 1.5f, c.y - u * 0.7f, u * 3f, u * 1.4f); pen.circle(Offset(c.x - u * 0.7f, c.y + u * 0.1f), u * 0.3f); pen.circle(Offset(c.x + u * 0.7f, c.y + u * 0.1f), u * 0.3f)
-      pen.line(Offset(c.x - u * 1.2f, c.y - u * 0.7f), Offset(c.x - u * 1.5f, c.y - u * 1.4f)); pen.line(Offset(c.x + u * 1.2f, c.y - u * 0.7f), Offset(c.x + u * 1.5f, c.y - u * 1.4f))
-      for (k in 0 until 4) pen.line(Offset(c.x - u * 0.4f + k * u * 0.27f, c.y - u * 0.55f), Offset(c.x - u * 0.4f + k * u * 0.27f, c.y - u * 0.3f), 1f)
-      for (k in 1..3) pen.arc(Offset(c.x + u * 1.5f, c.y - u * 1.4f), u * 0.3f * k, -60f, 100f)
-    }
+    0 -> { ring(0f,0f,1f); line(-1f,.1f,1f,-.15f); line(-.5f,0f,-.15f,0f); line(.15f,0f,.5f,0f); line(-.15f,0f,0f,.15f); line(0f,.15f,.15f,0f); for (a in 210..330 step 20) spoke(a, .82f, 1f) }   // attitude
+    1 -> { ring(0f,0f,1f); ring(0f,0f,.72f); for (a in 0 until 360 step 15) spoke(a, if (a % 90 == 0) .72f else .88f, 1f); line(0f,-.65f,-.15f,.3f); line(0f,-.65f,.15f,.3f); line(-.15f,.3f,.15f,.3f) }   // compass
+    2 -> { val w = listOf(-1f to .7f, -.5f to -.5f, .2f to -.1f, .6f to -.8f, 1f to .4f); w.zipWithNext { a, b -> line(a.first,a.second,b.first,b.second) }; w.forEach { ring(it.first,it.second,.13f) }; box(-1.1f,.85f,.2f,.2f) }   // waypoints
+    3 -> { line(-.7f,-.7f,.7f,.7f); line(.7f,-.7f,-.7f,.7f); box(-.25f,-.25f,.5f,.5f); listOf(-.7f,.7f).forEach { x -> listOf(-.7f,.7f).forEach { y -> ring(x,y,.42f); ring(x,y,.08f) } } }   // quad
+    4 -> { box(-.25f,-.25f,.5f,.5f); box(-1.1f,-.18f,.7f,.36f); box(.4f,-.18f,.7f,.36f); line(-.4f,0f,-.25f,0f); line(.25f,0f,.4f,0f); ring(0f,.55f,.18f); ring(0f,.55f,.4f) }   // satellite
+    5 -> { box(-.9f,-.5f,1.8f,1.1f); ring(-.45f,.1f,.25f); ring(.45f,.1f,.25f); line(-.6f,-.5f,-.8f,-1f); line(.6f,-.5f,.8f,-1f); box(-.2f,-.35f,.4f,.25f) }   // transmitter
+    6 -> { var last = 0f; line(-1.1f,.6f,1.1f,.6f); line(-1.1f,-.6f,-1.1f,.6f); for (n in 1..22) { val y = .3f*sin(n*1.3f)*cos(n*.37f); line(-1.1f + (n-1)*.1f, last, -1.1f + n*.1f, y); last = y } }   // telemetry
+    7 -> { box(-.7f,-.7f,1.4f,1.4f); box(-.25f,-.25f,.5f,.5f); for (n in -2..2) { line(n*.2f,-.7f,n*.2f,-.95f); line(n*.2f,.7f,n*.2f,.95f) }; line(0f,.15f,0f,-.15f); line(0f,-.15f,.1f,-.03f) }   // flight controller
+    else -> { ring(0f,0f,.15f); for (a in listOf(0, 180)) { spoke(a - 8, .15f, 1f); spoke(a + 8, .15f, .9f); spoke(a, .9f, 1.1f) }; ring(0f,0f,1.15f) }   // propeller
   }
 }
 
-/** Subtle hand-drawn engineering sketch in the lower part of a page, behind the content. */
+/** Several avionics sketches spread over the whole page, arranged differently on each one. */
 @Composable fun BoxScope.PenSketch(kind: String) {
-  Canvas(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(0.5f)) {
-    pen(kind, Offset(size.width * 0.5f, size.height * 0.5f), minOf(size.width, size.height) * 0.2f)
+  val first = listOf("airframe", "fc", "motor", "gps", "power", "rc").indexOf(kind).coerceAtLeast(0)
+  Canvas(Modifier.matchParentSize()) {
+    for (row in 0..3) for (col in 0..1) {
+      val n = row*2 + col
+      val c = Offset(size.width*(if (col == 0) .24f else .76f), size.height*(.13f + row*.25f + col*.06f))
+      rotate(((n*37 + first*11) % 21 - 10).toFloat(), c) { sketch((n + first*2) % 9, c, min(size.width*.17f, size.height*.09f)) }
+    }
   }
 }
