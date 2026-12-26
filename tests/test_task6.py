@@ -68,7 +68,7 @@ def test_branding_has_no_outdated_author_strings():
             if p.is_file() and p.suffix in(".py",".md",".kt",".kts",".xml",".yml",".json",".txt") and "Dynamo" in p.read_text(errors="ignore"): bad.append(str(p))
     assert bad==[]
 def test_splash_sources_present():       # static checks only: the animation itself is not executed here
-    k=pathlib.Path("android/app/src/main/java/com/yottec/uavlog/Intro.kt").read_text(); assert "7000" in k and "clickable" in k and "Rohit Kumar Rathore" in k
+    k=pathlib.Path("android/app/src/main/java/com/yottec/uavlog/Intro.kt").read_text(); assert "9000" in k and "Hangar(" in k and "Text(" not in k
     assert "installSplashScreen" in pathlib.Path("android/app/src/main/java/com/yottec/uavlog/MainActivity.kt").read_text() and pathlib.Path("android/app/src/main/res/values/themes.xml").exists()
 def test_offline_operation(monkeypatch):
     def deny(*a,**k): raise OSError("network disabled")

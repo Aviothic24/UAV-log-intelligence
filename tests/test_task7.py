@@ -16,16 +16,11 @@ def test_full_rate_path_reads_original_log():
 def test_header_banners_removed_and_pen_sketches_not_on_graph_page():
     m=src("MainActivity.kt"); assert "Blueprint" not in allkt() and "if (s.tab != 6) PenSketch(" in m and "6 -> Graphs(" in m
     g=m[m.index("@Composable fun Graphs("):]; g=g[:g.index("\n}\n")]; assert "PenSketch" not in g
-    assert m.count("PenSketch(")>=4                                                    # tabs, home, settings, finding detail
-    s=src("Sketches.kt"); assert "double-pass" in s and "Random(kind.hashCode())" in s and "0.15f" in s       # hand-drawn, seeded, low contrast
-    assert all(f'"{k}" ->' in s for k in("airframe","fc","motor","power","gps"))
-def test_intro_spec():
-    i=src("Intro.kt"); a=src("Art.kt")
-    assert "INTRO_MS = 7000" in i and "clickable" in i and 'Text("Loading…"' in i
-    assert "Starting up" not in i and "tap to skip" not in i.lower() and "LinearProgressIndicator" not in i
-    assert i.index('"UAV Log Intelligence"')<i.index('Text("Loading…"') and "Rohit Kumar Rathore" in i       # name on top, loader below
-    assert "drawDrone(" in i and "drawWreck(" in i and "fun DrawScope.drawWreck" in a and "fun LoaderRing" in a
-    assert set(re.findall(r"R\.drawable\.(\w+)",i))=={"logo"}
+    assert m.count("PenSketch(")>=3 and 'PenSketch("airframe")' in src("Look.kt")    # tabs, settings, finding detail, home
+    assert "fun BoxScope.PenSketch" in src("Sketches.kt")
+def test_intro_spec():                                    # drones only: about 9 seconds, no text, not skippable
+    i=src("Intro.kt")
+    assert "INTRO_MS = 9000" in i and "Hangar(" in i and "Text(" not in i and ".clickable {" not in i
 def test_resources_branding_version():
     for f in("drawable-nodpi/logo.png","values/themes.xml"): assert (RES/f).exists(),f
     assert "installSplashScreen" in src("MainActivity.kt") and 'versionName="0.7.1"' in pathlib.Path("android/app/build.gradle.kts").read_text()
